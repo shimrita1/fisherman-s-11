@@ -4,5 +4,5 @@
 
 [node name="Main" type="Node2D" unique_id=327002930]
 
-[node name="Node2D" parent="." unique_id=1743987569 instance=ExtResource("1_jjgbg")]
-position = Vector2(556, 307)
+[node name="character" parent="." unique_id=1743987569 instance=ExtResource("1_jjgbg")]
+position = Vector2(330, 174)

@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bp6y8snfjypmi"]
 
-[ext_resource type="Texture2D" uid="uid://c6fo3nil8nyqt" path="res://Assets/scooba man.png" id="1_lkv7d"]
+[ext_resource type="Texture2D" uid="uid://11low4chnx7u" path="res://Assets/fisherman.png" id="1_lkv7d"]
 [ext_resource type="Script" uid="uid://cm760gvltvbyh" path="res://Scripts/movement.gd" id="1_ushfy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lkv7d"]
-size = Vector2(123, 29)
+size = Vector2(38, 78)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_owm7s"]
 animations = [{
@@ -17,14 +17,14 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Node2D" type="Node2D" unique_id=1743987569]
+[node name="character" type="Node2D" unique_id=1743987569]
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1169489911]
 motion_mode = 1
 script = ExtResource("1_ushfy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1172707197]
-position = Vector2(-1.5, 1.5)
+position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_lkv7d")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1046987376]
