@@ -45,4 +45,5 @@ autostart = true
 
 [connection signal="body_entered" from="detection zone" to="." method="_on_detection_zone_body_entered"]
 [connection signal="body_exited" from="detection zone" to="." method="_on_detection_zone_body_exited"]
+[connection signal="body_entered" from="bite hitbox" to="." method="_on_bite_hitbox_body_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

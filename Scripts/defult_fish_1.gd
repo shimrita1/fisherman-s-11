@@ -39,3 +39,7 @@ func _on_detection_zone_body_entered(body):
 func _on_detection_zone_body_exited(body):
 	if body.is_in_group("player"):
 		isInLOS = false
+
+func _on_bite_hitbox_body_entered(body):
+	if body.is_in_group("player"):
+		global.playerHP -= 1
