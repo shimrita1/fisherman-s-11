@@ -13,7 +13,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("1_lkv7d")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
@@ -24,7 +24,7 @@ script = ExtResource("1_ushfy")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2138791861]
 process_callback = 0
-limit_left = -4507
+limit_left = -11385
 limit_top = 0
 limit_right = 6429
 limit_bottom = 6037
