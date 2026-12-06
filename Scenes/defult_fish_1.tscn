@@ -3,9 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://d3l8lpyf06lg8" path="res://Assets/fishtemp.png" id="1_2w4ko"]
 [ext_resource type="Script" uid="uid://mp4edm6ivksf" path="res://Scripts/defult_fish_1.gd" id="1_op0a7"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_op0a7"]
-radius = 4.0
-height = 16.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_r2hor"]
+radius = 3.1249998
+height = 13.749999
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_r2hor"]
 radius = 121.56289
@@ -16,15 +16,16 @@ radius = 2.828427
 [node name="defult fish 1" type="CharacterBody2D" unique_id=685842448]
 scale = Vector2(3.2, 3.2)
 motion_mode = 1
-wall_min_slide_angle = 0.0
+safe_margin = 0.2
 script = ExtResource("1_op0a7")
 
 [node name="Fishtemp" type="Sprite2D" parent="." unique_id=642048170]
 texture = ExtResource("1_2w4ko")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1717752322]
+position = Vector2(8.881784e-16, 0.31249997)
 rotation = 1.5707964
-shape = SubResource("CapsuleShape2D_op0a7")
+shape = SubResource("CapsuleShape2D_r2hor")
 
 [node name="detection zone" type="Area2D" parent="." unique_id=69054012]
 
@@ -38,6 +39,8 @@ position = Vector2(-10, 0)
 shape = SubResource("CircleShape2D_tturi")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1002946835]
+path_desired_distance = 6.0
+debug_enabled = true
 
 [node name="Timer" type="Timer" parent="." unique_id=681350165]
 wait_time = 0.1
