@@ -24,10 +24,10 @@ script = ExtResource("1_ushfy")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2138791861]
 process_callback = 0
-limit_left = -1020
+limit_left = -4507
 limit_top = 0
-limit_right = 2942
-limit_bottom = 3226
+limit_right = 6429
+limit_bottom = 6037
 position_smoothing_enabled = true
 position_smoothing_speed = 7.0
 

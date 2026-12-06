@@ -8,7 +8,7 @@ radius = 4.0
 height = 16.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_r2hor"]
-radius = 137.25723
+radius = 121.56289
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tturi"]
 radius = 2.828427
