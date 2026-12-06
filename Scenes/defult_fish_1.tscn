@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://q6aqc7gp85hk"]
+
+[ext_resource type="Texture2D" uid="uid://d3l8lpyf06lg8" path="res://Assets/fishtemp.png" id="1_2w4ko"]
+[ext_resource type="Script" uid="uid://mp4edm6ivksf" path="res://Scripts/defult_fish_1.gd" id="1_op0a7"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_op0a7"]
+radius = 4.0
+height = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r2hor"]
+radius = 137.25723
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tturi"]
+radius = 2.828427
+
+[node name="defult fish 1" type="CharacterBody2D" unique_id=685842448]
+scale = Vector2(3.2, 3.2)
+motion_mode = 1
+wall_min_slide_angle = 0.0
+script = ExtResource("1_op0a7")
+
+[node name="Fishtemp" type="Sprite2D" parent="." unique_id=642048170]
+texture = ExtResource("1_2w4ko")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1717752322]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_op0a7")
+
+[node name="detection zone" type="Area2D" parent="." unique_id=69054012]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection zone" unique_id=1815063789]
+shape = SubResource("CircleShape2D_r2hor")
+
+[node name="bite hitbox" type="Area2D" parent="." unique_id=1762335383]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bite hitbox" unique_id=1010566354]
+position = Vector2(-10, 0)
+shape = SubResource("CircleShape2D_tturi")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1002946835]
+
+[node name="Timer" type="Timer" parent="." unique_id=681350165]
+wait_time = 0.1
+autostart = true
+
+[connection signal="body_entered" from="detection zone" to="." method="_on_detection_zone_body_entered"]
+[connection signal="body_exited" from="detection zone" to="." method="_on_detection_zone_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

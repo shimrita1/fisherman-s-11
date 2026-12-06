@@ -18,14 +18,12 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="character" type="Node2D" unique_id=1743987569]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=962262040 groups=["player"]]
 scale = Vector2(3.2, 3.2)
-
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1169489911]
-motion_mode = 1
 script = ExtResource("1_ushfy")
 
-[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=2088025180]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2138791861]
+process_callback = 0
 limit_left = -1020
 limit_top = 0
 limit_right = 2942
@@ -33,9 +31,9 @@ limit_bottom = 3226
 position_smoothing_enabled = true
 position_smoothing_speed = 7.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1172707197]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=164616620]
 position = Vector2(0, 1)
 shape = SubResource("CapsuleShape2D_ushfy")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1046987376]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1677258674]
 sprite_frames = SubResource("SpriteFrames_owm7s")

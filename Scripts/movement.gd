@@ -1,9 +1,9 @@
 extends CharacterBody2D
 
 
-@export var swim_speed: float = 250.0
-@export var acceleration: float = 5.0
-@export var deceleration: float = 5.0
+@export var swim_speed: float = 400.0
+@export var acceleration: float = 2.0
+@export var deceleration: float = 2.0
 
 func _physics_process(delta):
 

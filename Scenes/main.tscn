@@ -1,6 +1,13 @@
 [gd_scene format=4 uid="uid://f4wdsvtqavav"]
 
 [ext_resource type="PackedScene" uid="uid://bp6y8snfjypmi" path="res://Scenes/character.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://q6aqc7gp85hk" path="res://Scenes/defult_fish_1.tscn" id="2_bo1nx"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_bo1nx"]
+vertices = PackedVector2Array(16, 16, -16, 16, -16, -16, 16, -16)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)])
+agent_radius = 0.0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jjgbg"]
 load_path = "res://.godot/imported/tilemap temp.png-a812f90bb6df4940a0a7f93afcb1a15b.ctex"
@@ -11,6 +18,7 @@ texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 1:0/0 = 0
+1:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_bo1nx")
 2:0/0 = 0
 3:0/0 = 0
 4:0/0 = 0
@@ -37,6 +45,7 @@ texture_region_size = Vector2i(32, 32)
 [sub_resource type="TileSet" id="TileSet_8gbba"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
+navigation_layer_0/layers = 1
 sources/0 = SubResource("TileSetAtlasSource_bo1nx")
 
 [node name="Main" type="Node2D" unique_id=327002930]
@@ -49,3 +58,7 @@ tile_set = SubResource("TileSet_8gbba")
 
 [node name="character" parent="." unique_id=1743987569 instance=ExtResource("1_jjgbg")]
 position = Vector2(929, 148.00012)
+
+[node name="defult fish 1" parent="." unique_id=685842448 node_paths=PackedStringArray("player") instance=ExtResource("2_bo1nx")]
+position = Vector2(2340, 963)
+player = NodePath("../character")
