@@ -7,7 +7,7 @@ extends CharacterBody2D
 
 func _physics_process(delta):
 
-	var input_direction = Input.get_vector("ui_left", "ui_right","ui_up","ui_down")
+	var input_direction = Input.get_vector("swimLeft", "swimRight","swimUp","swimDown")
 	if input_direction != Vector2.ZERO:
 		velocity = velocity.lerp(input_direction * swim_speed, acceleration * delta)
 	else:
