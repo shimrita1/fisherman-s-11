@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bp6y8snfjypmi"]
 
-[ext_resource type="Script" uid="uid://cm760gvltvbyh" path="res://Scripts/movement.gd" id="1_ushfy"]
+[ext_resource type="Script" uid="uid://cm760gvltvbyh" path="res://Scripts/player.gd" id="1_ushfy"]
 [ext_resource type="Texture2D" uid="uid://jjqosg37tvyf" path="res://Assets/fisherman spritesheet.png" id="2_ushfy"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ushfy"]

@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bp6y8snfjypmi" path="res://Scenes/character.tscn" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://ds874ncra0yc8" path="res://Scenes/tile_map.scn" id="1_jjvhh"]
 [ext_resource type="Script" uid="uid://6kmir08r4jnd" path="res://Scripts/roam_zone_1.gd" id="2_8gbba"]
-[ext_resource type="PackedScene" uid="uid://q6aqc7gp85hk" path="res://Scenes/defult_fish_1.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://q6aqc7gp85hk" path="res://Scenes/defult_agressive_fish.tscn" id="2_bo1nx"]
 [ext_resource type="Script" uid="uid://coc3r8ni0muxn" path="res://Scripts/tile_map.gd" id="2_kry3j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pldf7"]

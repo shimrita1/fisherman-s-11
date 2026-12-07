@@ -23,15 +23,10 @@ func _physics_process(delta):
 		velocity = velocity.lerp(input_direction * swim_speed, acceleration * delta)
 		sprite.play("swim")
 
-		var old_flip = sprite.flip_h
 		if input_direction.x < -0.1:
 			sprite.flip_h = true
 		elif input_direction.x > 0.1:
 			sprite.flip_h = false
-
-		if sprite.flip_h != old_flip:
-			sprite.rotation = -sprite.rotation
-			col.rotation = -col.rotation
 
 		if sprite.flip_h:
 			target_sprite_rot = wrapf(input_direction.angle() - PI, -PI, PI)
@@ -45,8 +40,8 @@ func _physics_process(delta):
 		target_sprite_rot = 0.0
 		target_col_rot = 0.0
 
-	sprite.rotation = lerp_angle(sprite.rotation, target_sprite_rot, 15.0 * delta)
-	col.rotation = lerp_angle(col.rotation, target_col_rot, 15.0 * delta)
+	sprite.rotation = target_sprite_rot
+	col.rotation = target_col_rot
 
 	var s_offset = base_sprite_offset
 	var c_offset = base_col_offset
