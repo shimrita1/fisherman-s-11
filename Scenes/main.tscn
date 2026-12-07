@@ -28,7 +28,10 @@ scale = Vector2(3.1999998, 3.1999998)
 
 [node name="defult fish 1" parent="fishes" unique_id=685842448 node_paths=PackedStringArray("player") instance=ExtResource("2_bo1nx")]
 position = Vector2(-1017.1876, 197.5)
-scale = Vector2(1.0000001, 1.0000001)
+player = NodePath("../../character")
+
+[node name="defult fish 2" parent="fishes" unique_id=1535478331 node_paths=PackedStringArray("player") instance=ExtResource("2_bo1nx")]
+position = Vector2(-1212.1875, 502.50003)
 player = NodePath("../../character")
 
 [connection signal="body_entered" from="roam zone 1" to="roam zone 1" method="_on_body_entered"]
