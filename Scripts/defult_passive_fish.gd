@@ -1,0 +1,162 @@
+extends CharacterBody2D
+
+var hearts = 3
+var isdead = false
+
+#chasing and roaming stuff
+const SPEED = 200
+var speedFake = 20
+var isInLOS = false
+var is_chasing = false
+var last_chase_pos = Vector2.INF
+
+#stuck checking stuff
+var stuck_timer = 0.0
+var last_pos = Vector2.ZERO
+var stuckFlag = false
+
+#everything else
+var roam_zone = null
+var hit_cooldown = 0.0
+@export var knockbackforce: float = 500.0
+@export var player : Node2D
+@onready var nav_agent := $NavigationAgent2D as NavigationAgent2D
+@onready var detection_zone := $"detection zone" as Area2D
+
+func _ready():
+	if not player: player = get_tree().get_first_node_in_group("player")
+	last_pos = global_position
+
+	if has_node("Timer"):
+		$Timer.wait_time = max($Timer.wait_time, 0.25) + randf_range(0.0, 0.1)
+
+func _physics_process(delta: float) -> void:
+	if isdead:
+		move_and_slide()
+		return
+
+	if NavigationServer2D.map_get_iteration_id(nav_agent.get_navigation_map()) == 0:
+		return
+
+	if hit_cooldown > 0.0:
+		hit_cooldown -= delta
+		move_and_slide()
+		velocity = velocity.move_toward(Vector2.ZERO, 1500.0 * delta)
+		return
+
+	# resetting path if path is leading to 0, 0
+	if nav_agent.target_position == Vector2.ZERO:
+		nav_agent.target_position = global_position
+
+	if nav_agent.is_navigation_finished():
+		velocity = Vector2.ZERO
+		stuck_timer = 0.0
+		last_pos = global_position
+		var level_rot = PI if abs(wrapf(rotation, -PI, PI)) > PI / 2.0 else 0.0
+		rotation = lerp_angle(rotation, level_rot, 10.0 * delta)
+		$AnimatedSprite2D.flip_v = abs(wrapf(rotation, -PI, PI)) > PI / 2.0
+		detection_zone.global_rotation = 0.0
+		return
+
+	var was_inside_zone = roam_zone and roam_zone.clamp_point(global_position).is_equal_approx(global_position)
+
+	var dir = global_position.direction_to(nav_agent.get_next_path_position())
+	velocity = dir * speedFake
+	if roam_zone and not is_chasing and was_inside_zone:
+		global_position = roam_zone.clamp_point(global_position)
+	
+	move_and_slide()
+
+	if velocity.length() > 5.0:
+		var target_rot = wrapf(velocity.angle() - PI, -PI, PI) # -PI because sprite faces left by default
+		rotation = lerp_angle(rotation, target_rot, 12.0 * delta)
+	$AnimatedSprite2D.flip_v = abs(wrapf(rotation, -PI, PI)) > PI / 2.0
+	detection_zone.global_rotation = 0.0
+
+	# stuck handling
+	stuck_timer += delta
+	if stuck_timer >= 1.0:
+		if global_position.distance_to(last_pos) < 10.0:
+			stuckFlag = true
+			makepath()
+		last_pos = global_position
+		stuck_timer = 0.0
+
+func makepath() -> void:
+	# check if map loaded yet
+	var map = nav_agent.get_navigation_map()
+	if NavigationServer2D.map_get_iteration_id(map) == 0:
+		return
+
+	# check whether to chase the player or to roam and making the path
+	if isInLOS:
+		speedFake = SPEED
+		var target = player.global_position
+		if not is_chasing or stuckFlag or target.distance_to(last_chase_pos) > 16.0:
+			is_chasing = true
+			last_chase_pos = target
+			nav_agent.target_position = target
+		stuckFlag = false
+	else:
+		var was_chasing = is_chasing
+		is_chasing = false
+		last_chase_pos = Vector2.INF
+		speedFake = 100
+		if roam_zone and (was_chasing or nav_agent.is_navigation_finished() or not nav_agent.is_target_reachable() or stuckFlag):
+			var target = roam_zone.get_random_point()
+			nav_agent.target_position = NavigationServer2D.map_get_closest_point(map, target)
+			stuckFlag = false
+
+func takehit(from_position: Vector2):
+	if hit_cooldown > 0.0:
+		return
+	hit_cooldown = 0.3
+	hearts -= 1
+
+	var knockbackdir = (global_position - from_position).normalized()
+	if knockbackdir == Vector2.ZERO:
+		knockbackdir = Vector2.UP
+	velocity = knockbackdir * knockbackforce
+	
+	if hearts <= 0:
+		die()
+		return
+	
+	$AnimatedSprite2D.modulate = Color("ff4d3c")
+	await get_tree().create_timer(0.15).timeout
+	$AnimatedSprite2D.modulate = Color.WHITE
+
+func die():
+	collision_layer = 0
+	isdead = true
+
+	$AnimatedSprite2D.stop()
+	$AnimatedSprite2D.modulate = Color("434343")
+	
+	var tween = create_tween().set_parallel(true)
+	tween.tween_property(self, "velocity", Vector2(0, -50), 0.4)
+	tween.tween_property($AnimatedSprite2D, "modulate:a", 0.0, 1.5)
+
+	await tween.finished
+	queue_free()
+
+func _on_bite_hitbox_body_entered(body):
+	if isdead:
+		return
+
+	if body.is_in_group("player"):
+		global.playerishit = true
+		body.takebite(global_position)
+
+func _on_timer_timeout():
+	makepath()
+
+func _on_detection_zone_body_entered(body):
+	if body.is_in_group("player"):
+		isInLOS = true
+		makepath()
+
+func _on_detection_zone_body_exited(body):
+	if body.is_in_group("player"):
+		isInLOS = false
+		makepath()

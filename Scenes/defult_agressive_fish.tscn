@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://q6aqc7gp85hk"]
 
-[ext_resource type="Texture2D" uid="uid://d3l8lpyf06lg8" path="res://Assets/fishtemp.png" id="1_2w4ko"]
 [ext_resource type="Script" uid="uid://mp4edm6ivksf" path="res://Scripts/defult_agressive_fish.gd" id="1_7g4mq"]
+[ext_resource type="Texture2D" uid="uid://cidlxfnjqh2y0" path="res://Assets/passivefishtemp.png" id="2_7g4mq"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_pldf7"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_l6pnc"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_2w4ko")
+"texture": ExtResource("2_7g4mq")
 }],
 "loop": 1,
 "name": &"default",
@@ -31,8 +31,8 @@ wall_min_slide_angle = 0.5235988
 safe_margin = 0.2
 script = ExtResource("1_7g4mq")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1429358305]
-sprite_frames = SubResource("SpriteFrames_pldf7")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=166114444]
+sprite_frames = SubResource("SpriteFrames_l6pnc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1717752322]
 position = Vector2(-2.5, 0.625)

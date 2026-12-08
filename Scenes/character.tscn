@@ -5,7 +5,7 @@
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ushfy"]
 radius = 15.937498
-height = 71.12499
+height = 62.999992
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_owm7s"]
 atlas = ExtResource("2_ushfy")
@@ -173,6 +173,7 @@ scale = Vector2(3.2, 3.2)
 script = ExtResource("1_ushfy")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2138791861]
+zoom = Vector2(0.25, 0.25)
 process_callback = 0
 limit_left = -11385
 limit_top = 0

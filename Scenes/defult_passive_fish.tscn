@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dxoo6qu62wrjh"]
+
+[ext_resource type="Texture2D" uid="uid://d3l8lpyf06lg8" path="res://Assets/fishtemp.png" id="1_j27dn"]
+[ext_resource type="Script" uid="uid://itniy0r07g2s" path="res://Scripts/defult_passive_fish.gd" id="1_l6pnc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pldf7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_j27dn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_op0a7"]
+radius = 3.7499995
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pldf7"]
+radius = 3.7629983
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_op0a7"]
+radius = 35.0
+height = 105.0
+
+[node name="defult fish 1" type="CharacterBody2D" unique_id=685842448 groups=["fish"]]
+scale = Vector2(3.2, 3.2)
+motion_mode = 1
+wall_min_slide_angle = 0.5235988
+safe_margin = 0.2
+script = ExtResource("1_l6pnc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1429358305]
+sprite_frames = SubResource("SpriteFrames_pldf7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1717752322]
+position = Vector2(-2.5, 0.625)
+shape = SubResource("CircleShape2D_op0a7")
+
+[node name="hitbox" type="Area2D" parent="." unique_id=1399910228]
+position = Vector2(-2.4999993, 0.6249998)
+scale = Vector2(0.99999976, 0.99999976)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=511851684]
+position = Vector2(2.3841858e-07, 0)
+shape = SubResource("CircleShape2D_pldf7")
+
+[node name="detection zone" type="Area2D" parent="." unique_id=1055733040]
+position = Vector2(1.4901158e-07, -3.7252896e-08)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection zone" unique_id=1717863971]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_op0a7")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1002946835]
+path_desired_distance = 6.0
+
+[node name="Timer" type="Timer" parent="." unique_id=1697060556]
+wait_time = 0.1
+autostart = true

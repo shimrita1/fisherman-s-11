@@ -2,34 +2,53 @@
 
 [ext_resource type="PackedScene" uid="uid://bp6y8snfjypmi" path="res://Scenes/character.tscn" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://ds874ncra0yc8" path="res://Scenes/tile_map.scn" id="1_jjvhh"]
-[ext_resource type="Script" uid="uid://6kmir08r4jnd" path="res://Scripts/roam_zone_1.gd" id="2_8gbba"]
+[ext_resource type="Script" uid="uid://6kmir08r4jnd" path="res://Scripts/roam_zone.gd" id="2_8gbba"]
 [ext_resource type="PackedScene" uid="uid://q6aqc7gp85hk" path="res://Scenes/defult_agressive_fish.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://dxoo6qu62wrjh" path="res://Scenes/defult_passive_fish.tscn" id="4_kry3j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pldf7"]
 size = Vector2(2138, 3361)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f38vv"]
+size = Vector2(6843, 3727)
 
 [node name="Main" type="Node2D" unique_id=327002930]
 
 [node name="TileMapLayer" parent="." unique_id=779035515 instance=ExtResource("1_jjvhh")]
 
-[node name="roam zone 1" type="Area2D" parent="." unique_id=1599908607]
+[node name="roam zones" type="Node2D" parent="." unique_id=1722796029]
+
+[node name="roam zone 1" type="Area2D" parent="roam zones" unique_id=1599908607]
 position = Vector2(-200, 0)
 script = ExtResource("2_8gbba")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="roam zone 1" unique_id=297149746]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="roam zones/roam zone 1" unique_id=297149746]
 position = Vector2(-3196, 1667.5)
 shape = SubResource("RectangleShape2D_pldf7")
+
+[node name="roam zone 2" type="Area2D" parent="roam zones" unique_id=962179311]
+script = ExtResource("2_8gbba")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="roam zones/roam zone 2" unique_id=2079122052]
+position = Vector2(3131.5, 1801.5)
+shape = SubResource("RectangleShape2D_f38vv")
 
 [node name="fishes" type="Node2D" parent="." unique_id=1798597427]
 scale = Vector2(3.1999998, 3.1999998)
 
-[node name="defult fish 1" parent="fishes" unique_id=685842448 instance=ExtResource("2_bo1nx")]
+[node name="defult fish 1" parent="fishes" unique_id=685842448 node_paths=PackedStringArray("player") instance=ExtResource("2_bo1nx")]
 position = Vector2(-978.125, 899.6875)
+player = NodePath("../../character")
 
-[node name="defult fish 2" parent="fishes" unique_id=1635216885 instance=ExtResource("2_bo1nx")]
+[node name="defult fish 2" parent="fishes" unique_id=1635216885 node_paths=PackedStringArray("player") instance=ExtResource("2_bo1nx")]
 position = Vector2(-892.5, 198.75)
+player = NodePath("../../character")
+
+[node name="defult fish 3" parent="fishes" unique_id=275634696 instance=ExtResource("4_kry3j")]
+position = Vector2(682.50006, 409.37503)
 
 [node name="character" parent="." unique_id=1743987569 instance=ExtResource("1_jjgbg")]
 position = Vector2(-973, 784)
 
-[connection signal="body_entered" from="roam zone 1" to="roam zone 1" method="_on_body_entered"]
+[connection signal="body_entered" from="roam zones/roam zone 1" to="roam zones/roam zone 1" method="_on_body_entered"]
+[connection signal="body_entered" from="roam zones/roam zone 2" to="roam zones/roam zone 2" method="_on_body_entered"]
