@@ -17,6 +17,7 @@ size = Vector2(6843, 3727)
 [node name="TileMapLayer" parent="." unique_id=779035515 instance=ExtResource("1_jjvhh")]
 
 [node name="roam zones" type="Node2D" parent="." unique_id=1722796029]
+visible = false
 
 [node name="roam zone 1" type="Area2D" parent="roam zones" unique_id=1599908607]
 position = Vector2(-200, 0)
@@ -36,16 +37,16 @@ shape = SubResource("RectangleShape2D_f38vv")
 [node name="fishes" type="Node2D" parent="." unique_id=1798597427]
 scale = Vector2(3.1999998, 3.1999998)
 
-[node name="defult fish 1" parent="fishes" unique_id=685842448 node_paths=PackedStringArray("player") instance=ExtResource("2_bo1nx")]
+[node name="defultA fish 1" parent="fishes" unique_id=685842448 node_paths=PackedStringArray("player") instance=ExtResource("2_bo1nx")]
 position = Vector2(-978.125, 899.6875)
 player = NodePath("../../character")
 
-[node name="defult fish 2" parent="fishes" unique_id=1635216885 node_paths=PackedStringArray("player") instance=ExtResource("2_bo1nx")]
+[node name="defultA fish 2" parent="fishes" unique_id=1635216885 node_paths=PackedStringArray("player") instance=ExtResource("2_bo1nx")]
 position = Vector2(-892.5, 198.75)
 player = NodePath("../../character")
 
-[node name="defult fish 3" parent="fishes" unique_id=275634696 instance=ExtResource("4_kry3j")]
-position = Vector2(682.50006, 409.37503)
+[node name="defultP fish 3" parent="fishes" unique_id=275634696 instance=ExtResource("4_kry3j")]
+position = Vector2(175.93756, 266.56256)
 
 [node name="character" parent="." unique_id=1743987569 instance=ExtResource("1_jjgbg")]
 position = Vector2(-973, 784)

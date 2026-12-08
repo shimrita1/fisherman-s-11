@@ -83,20 +83,34 @@ func _physics_process(delta: float) -> void:
 		stuck_timer = 0.0
 
 func makepath() -> void:
-	# check if map loaded yet
+#	check if map loaded yet
 	var map = nav_agent.get_navigation_map()
 	if NavigationServer2D.map_get_iteration_id(map) == 0:
 		return
 
-	# check whether to chase the player or to roam and making the path
-	if isInLOS:
+#	check whether to run from the player or roam and the pathmaking
+	if isInLOS and player:
 		speedFake = SPEED
-		var target = player.global_position
-		if not is_chasing or stuckFlag or target.distance_to(last_chase_pos) > 16.0:
+		if not is_chasing or stuckFlag or nav_agent.is_navigation_finished() or player.global_position.distance_to(last_chase_pos) > 24.0:
 			is_chasing = true
-			last_chase_pos = target
-			nav_agent.target_position = target
+			last_chase_pos = player.global_position
+
+			var away_dir = (global_position - player.global_position).normalized()
+			if away_dir == Vector2.ZERO:
+				away_dir = Vector2.RIGHT
+			var best_target = NavigationServer2D.map_get_closest_point(map, global_position + away_dir * 250.0)
+			var best_dist = -1.0
+			for angle in [0.0, PI / 4.0, -PI / 4.0, PI / 2.0, -PI / 2.0, PI * 0.75, -PI * 0.75]:
+				var candidate = global_position + away_dir.rotated(angle) * 250.0
+				var nav_point = NavigationServer2D.map_get_closest_point(map, candidate)
+				var dist_from_player = nav_point.distance_to(player.global_position)
+				if nav_point.distance_to(global_position) > 40.0 and dist_from_player > best_dist:
+					best_dist = dist_from_player
+					best_target = nav_point
+
+			nav_agent.target_position = best_target
 		stuckFlag = false
+
 	else:
 		var was_chasing = is_chasing
 		is_chasing = false
@@ -139,14 +153,6 @@ func die():
 
 	await tween.finished
 	queue_free()
-
-func _on_bite_hitbox_body_entered(body):
-	if isdead:
-		return
-
-	if body.is_in_group("player"):
-		global.playerishit = true
-		body.takebite(global_position)
 
 func _on_timer_timeout():
 	makepath()

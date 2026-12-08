@@ -17,12 +17,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_op0a7"]
 radius = 3.7499995
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_pldf7"]
-radius = 3.7629983
-
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_op0a7"]
 radius = 35.0
-height = 105.0
+height = 115.0
 
 [node name="defult fish 1" type="CharacterBody2D" unique_id=685842448 groups=["fish"]]
 scale = Vector2(3.2, 3.2)
@@ -38,15 +35,8 @@ sprite_frames = SubResource("SpriteFrames_pldf7")
 position = Vector2(-2.5, 0.625)
 shape = SubResource("CircleShape2D_op0a7")
 
-[node name="hitbox" type="Area2D" parent="." unique_id=1399910228]
-position = Vector2(-2.4999993, 0.6249998)
-scale = Vector2(0.99999976, 0.99999976)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=511851684]
-position = Vector2(2.3841858e-07, 0)
-shape = SubResource("CircleShape2D_pldf7")
-
 [node name="detection zone" type="Area2D" parent="." unique_id=1055733040]
+visible = false
 position = Vector2(1.4901158e-07, -3.7252896e-08)
 scale = Vector2(0.99999994, 0.99999994)
 
@@ -60,3 +50,7 @@ path_desired_distance = 6.0
 [node name="Timer" type="Timer" parent="." unique_id=1697060556]
 wait_time = 0.1
 autostart = true
+
+[connection signal="body_entered" from="detection zone" to="." method="_on_detection_zone_body_entered"]
+[connection signal="body_exited" from="detection zone" to="." method="_on_detection_zone_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
