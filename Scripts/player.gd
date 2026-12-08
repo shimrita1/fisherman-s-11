@@ -1,8 +1,11 @@
 extends CharacterBody2D
 
-@export var swim_speed: float = 400.0
-@export var acceleration: float = 2.0
-@export var deceleration: float = 4.0
+@export var swim_speed = 400.0
+@export var acceleration = 2.0
+@export var deceleration = 4.0
+@export var knockbackforce = 500.0
+
+var hit_cooldown = 0.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var col: CollisionShape2D = $CollisionShape2D
@@ -18,6 +21,9 @@ func _physics_process(delta):
 	var target_sprite_rot = 0.0
 	var target_col_rot = 0.0
 	var input_direction = Input.get_vector("swimLeft", "swimRight", "swimUp", "swimDown")
+
+	if hit_cooldown > 0.0:
+		hit_cooldown -= delta
 
 	if input_direction != Vector2.ZERO:
 		velocity = velocity.lerp(input_direction * swim_speed, acceleration * delta)
@@ -53,9 +59,23 @@ func _physics_process(delta):
 
 	move_and_slide()
 
-	if position.y > 5617:
+	if position.y > 5640:
 		$Camera2D.limit_bottom = 11345
-		$Camera2D.limit_top = 5617
+		$Camera2D.limit_top = 5640
 	else:
-		$Camera2D.limit_bottom = 5617
+		$Camera2D.limit_bottom = 5640
 		$Camera2D.limit_top = 0
+
+func takebite(from_position: Vector2):
+	if hit_cooldown > 0.0:
+		return
+	hit_cooldown = 0.4
+
+	var knockbackdir = (global_position - from_position).normalized()
+	if knockbackdir == Vector2.ZERO:
+		knockbackdir = Vector2.UP
+	velocity = knockbackdir * knockbackforce
+	
+	$AnimatedSprite2D.modulate = Color("ff4d3c")
+	await get_tree().create_timer(0.15).timeout
+	$AnimatedSprite2D.modulate = Color.WHITE

@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://coc3r8ni0muxn" path="res://Scripts/tile_map.gd" id="2_kry3j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pldf7"]
-size = Vector2(1711, 3361)
+size = Vector2(2138, 3361)
 
 [node name="Main" type="Node2D" unique_id=327002930]
 
@@ -21,25 +21,25 @@ tile_set = ExtResource("1_21xkr")
 script = ExtResource("2_kry3j")
 
 [node name="character" parent="." unique_id=1743987569 instance=ExtResource("1_jjgbg")]
-position = Vector2(-708, 555)
+position = Vector2(-986, 804)
 
 [node name="roam zone 1" type="Area2D" parent="." unique_id=1599908607]
 position = Vector2(-200, 0)
 script = ExtResource("2_8gbba")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="roam zone 1" unique_id=297149746]
-position = Vector2(-3409.5, 1667.5)
+position = Vector2(-3196, 1667.5)
 shape = SubResource("RectangleShape2D_pldf7")
 
 [node name="fishes" type="Node2D" parent="." unique_id=1798597427]
 scale = Vector2(3.1999998, 3.1999998)
 
 [node name="defult fish 1" parent="fishes" unique_id=685842448 node_paths=PackedStringArray("player") instance=ExtResource("2_bo1nx")]
-position = Vector2(-1017.1876, 197.5)
+position = Vector2(-907.81256, 155.3125)
 player = NodePath("../../character")
 
 [node name="defult fish 2" parent="fishes" unique_id=1535478331 node_paths=PackedStringArray("player") instance=ExtResource("2_bo1nx")]
-position = Vector2(-1212.1875, 502.50003)
+position = Vector2(-1014.68756, 914.68756)
 player = NodePath("../../character")
 
 [connection signal="body_entered" from="roam zone 1" to="roam zone 1" method="_on_body_entered"]

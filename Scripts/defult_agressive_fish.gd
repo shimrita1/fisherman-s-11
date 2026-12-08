@@ -14,21 +14,13 @@ var stuckFlag = false
 
 #everything else
 var roam_zone = null
-var base_sprite_offset = Vector2.ZERO
-var base_col_offset = Vector2.ZERO
-var base_col_rot = 0.0
-
 @export var player : Node2D
 @onready var nav_agent := $NavigationAgent2D as NavigationAgent2D
-@onready var col := $CollisionShape2D as CollisionShape2D
+@onready var detection_zone := $"detection zone" as Area2D
 
 func _ready():
 	if not player: player = get_tree().get_first_node_in_group("player")
-
 	last_pos = global_position
-	base_sprite_offset = $Fishtemp.position
-	base_col_offset = col.position
-	base_col_rot = col.rotation
 
 	if has_node("Timer"):
 		$Timer.wait_time = max($Timer.wait_time, 0.25) + randf_range(0.0, 0.1)
@@ -45,20 +37,26 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 		stuck_timer = 0.0
 		last_pos = global_position
-		$Fishtemp.rotation = lerp_angle($Fishtemp.rotation, 0.0, 10.0 * delta)
-		_sync_collision()
+		var level_rot = PI if abs(wrapf(rotation, -PI, PI)) > PI / 2.0 else 0.0
+		rotation = lerp_angle(rotation, level_rot, 10.0 * delta)
+		$Fishtemp.flip_v = abs(wrapf(rotation, -PI, PI)) > PI / 2.0
+		detection_zone.global_rotation = 0.0
 		return
 
 	var was_inside_zone = roam_zone and roam_zone.clamp_point(global_position).is_equal_approx(global_position)
 
-	var dir = to_local(nav_agent.get_next_path_position()).normalized()
+	var dir = global_position.direction_to(nav_agent.get_next_path_position())
 	velocity = dir * speedFake
 	if roam_zone and not is_chasing and was_inside_zone:
 		global_position = roam_zone.clamp_point(global_position)
 
 	move_and_slide()
 
-	_update_sprite_and_collision(delta)
+	if velocity.length() > 5.0:
+		var target_rot = wrapf(velocity.angle() - PI, -PI, PI) # -PI because sprite faces left by default
+		rotation = lerp_angle(rotation, target_rot, 12.0 * delta)
+	$Fishtemp.flip_v = abs(wrapf(rotation, -PI, PI)) > PI / 2.0
+	detection_zone.global_rotation = 0.0
 
 	# stuck handling
 	stuck_timer += delta
@@ -68,33 +66,6 @@ func _physics_process(delta: float) -> void:
 			makepath()
 		last_pos = global_position
 		stuck_timer = 0.0
-
-# sprite and collision box ---------------------------------------------------------
-func _update_sprite_and_collision(delta: float) -> void:
-	if velocity.length() > 5.0:
-		var old_flip = $Fishtemp.flip_h
-		if velocity.x > 5.0:
-			$Fishtemp.flip_h = true
-		elif velocity.x < -5.0:
-			$Fishtemp.flip_h = false
-
-		if $Fishtemp.flip_h != old_flip:
-			$Fishtemp.rotation = -$Fishtemp.rotation
-		var target_rot = velocity.angle() if $Fishtemp.flip_h else wrapf(velocity.angle() - PI, -PI, PI)
-		$Fishtemp.rotation = lerp_angle($Fishtemp.rotation, target_rot, 12.0 * delta)
-	_sync_collision()
-
-func _sync_collision() -> void:
-	var s_offset = base_sprite_offset
-	var c_offset = base_col_offset
-	if $Fishtemp.flip_h:
-		s_offset.x = -s_offset.x
-		c_offset.x = -c_offset.x
-
-	$Fishtemp.position = s_offset.rotated($Fishtemp.rotation)
-	col.position = c_offset.rotated($Fishtemp.rotation)
-	col.rotation = base_col_rot + $Fishtemp.rotation
-# -----------------------------------------------------------------------------------
 
 func makepath() -> void:
 	# check if map loaded yet
@@ -124,6 +95,7 @@ func makepath() -> void:
 func _on_bite_hitbox_body_entered(body):
 	if body.is_in_group("player"):
 		global.playerishit = true
+		body.takebite(global_position)
 
 func _on_timer_timeout():
 	makepath()

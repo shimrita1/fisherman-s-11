@@ -174,7 +174,7 @@ process_callback = 0
 limit_left = -11385
 limit_top = 0
 limit_right = 6429
-limit_bottom = 5617
+limit_bottom = 5640
 position_smoothing_enabled = true
 position_smoothing_speed = 7.0
 
