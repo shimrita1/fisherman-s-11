@@ -14,6 +14,8 @@ var stuckFlag = false
 
 #everything else
 var roam_zone = null
+var hit_cooldown = 0.0
+@export var knockbackforce: float = 500.0
 @export var player : Node2D
 @onready var nav_agent := $NavigationAgent2D as NavigationAgent2D
 @onready var detection_zone := $"detection zone" as Area2D
@@ -29,6 +31,12 @@ func _physics_process(delta: float) -> void:
 	if NavigationServer2D.map_get_iteration_id(nav_agent.get_navigation_map()) == 0:
 		return
 
+	if hit_cooldown > 0.0:
+		hit_cooldown -= delta
+		move_and_slide()
+		velocity = velocity.move_toward(Vector2.ZERO, 1500.0 * delta)
+		return
+
 	# resetting path if path is leading to 0, 0
 	if nav_agent.target_position == Vector2.ZERO:
 		nav_agent.target_position = global_position
@@ -39,7 +47,7 @@ func _physics_process(delta: float) -> void:
 		last_pos = global_position
 		var level_rot = PI if abs(wrapf(rotation, -PI, PI)) > PI / 2.0 else 0.0
 		rotation = lerp_angle(rotation, level_rot, 10.0 * delta)
-		$Fishtemp.flip_v = abs(wrapf(rotation, -PI, PI)) > PI / 2.0
+		$AnimatedSprite2D.flip_v = abs(wrapf(rotation, -PI, PI)) > PI / 2.0
 		detection_zone.global_rotation = 0.0
 		return
 
@@ -55,7 +63,7 @@ func _physics_process(delta: float) -> void:
 	if velocity.length() > 5.0:
 		var target_rot = wrapf(velocity.angle() - PI, -PI, PI) # -PI because sprite faces left by default
 		rotation = lerp_angle(rotation, target_rot, 12.0 * delta)
-	$Fishtemp.flip_v = abs(wrapf(rotation, -PI, PI)) > PI / 2.0
+	$AnimatedSprite2D.flip_v = abs(wrapf(rotation, -PI, PI)) > PI / 2.0
 	detection_zone.global_rotation = 0.0
 
 	# stuck handling
@@ -91,6 +99,20 @@ func makepath() -> void:
 			var target = roam_zone.get_random_point()
 			nav_agent.target_position = NavigationServer2D.map_get_closest_point(map, target)
 			stuckFlag = false
+
+func takebite(from_position: Vector2):
+	if hit_cooldown > 0.0:
+		return
+	hit_cooldown = 0.3
+
+	var knockbackdir = (global_position - from_position).normalized()
+	if knockbackdir == Vector2.ZERO:
+		knockbackdir = Vector2.UP
+	velocity = knockbackdir * knockbackforce
+	
+	$AnimatedSprite2D.modulate = Color("ff4d3c")
+	await get_tree().create_timer(0.15).timeout
+	$AnimatedSprite2D.modulate = Color.WHITE
 
 func _on_bite_hitbox_body_entered(body):
 	if body.is_in_group("player"):

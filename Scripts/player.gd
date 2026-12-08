@@ -1,31 +1,44 @@
 extends CharacterBody2D
 
-@export var swim_speed = 400.0
-@export var acceleration = 2.0
-@export var deceleration = 4.0
-@export var knockbackforce = 500.0
+@export var swim_speed: float = 400.0
+@export var acceleration: float = 2.0
+@export var deceleration: float = 4.0
+@export var knockbackforce: float = 500.0
 
 var hit_cooldown = 0.0
+var is_punching = false
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var col: CollisionShape2D = $CollisionShape2D
+@onready var punch_area: Area2D = $"puch area2d"
 
 var base_col_offset = Vector2.ZERO
 var base_sprite_offset = Vector2.ZERO
+var base_punch_offset = Vector2.ZERO
 
 func _ready() -> void:
 	base_col_offset = col.position
 	base_sprite_offset = sprite.position
+	base_punch_offset = punch_area.position
+	
+	$"puch area2d".process_mode = $"puch area2d".PROCESS_MODE_DISABLED
 
 func _physics_process(delta):
-	var target_sprite_rot = 0.0
+	var target_rot = 0.0
 	var target_col_rot = 0.0
 	var input_direction = Input.get_vector("swimLeft", "swimRight", "swimUp", "swimDown")
 
 	if hit_cooldown > 0.0:
 		hit_cooldown -= delta
 
-	if input_direction != Vector2.ZERO:
+	if Input.is_action_just_released("punch") and not is_punching:
+		punch()
+
+	if is_punching:
+		velocity = velocity.lerp(Vector2.ZERO, deceleration * delta)
+		target_rot = 0.0
+		target_col_rot = 0.0
+	elif input_direction != Vector2.ZERO:
 		velocity = velocity.lerp(input_direction * swim_speed, acceleration * delta)
 		sprite.play("swim")
 
@@ -35,27 +48,30 @@ func _physics_process(delta):
 			sprite.flip_h = false
 
 		if sprite.flip_h:
-			target_sprite_rot = wrapf(input_direction.angle() - PI, -PI, PI)
-			target_col_rot = target_sprite_rot - PI / 2.0
+			target_rot = wrapf(input_direction.angle() - PI, -PI, PI)
+			target_col_rot = -PI / 2.0
 		else:
-			target_sprite_rot = input_direction.angle()
-			target_col_rot = target_sprite_rot + PI / 2.0
+			target_rot = input_direction.angle()
+			target_col_rot = PI / 2.0
 	else:
 		velocity = velocity.lerp(Vector2.ZERO, deceleration * delta)
 		sprite.play("idle")
-		target_sprite_rot = 0.0
+		target_rot = 0.0
 		target_col_rot = 0.0
 
-	sprite.rotation = target_sprite_rot
+	rotation = target_rot
 	col.rotation = target_col_rot
 
 	var s_offset = base_sprite_offset
 	var c_offset = base_col_offset
+	var p_offset = base_punch_offset
 	if sprite.flip_h:
 		s_offset.x = -s_offset.x
 		c_offset.x = -c_offset.x
-	sprite.position = s_offset.rotated(sprite.rotation)
+		p_offset.x = -p_offset.x
+	sprite.position = s_offset
 	col.position = c_offset.rotated(col.rotation)
+	punch_area.position = p_offset
 
 	move_and_slide()
 
@@ -65,6 +81,18 @@ func _physics_process(delta):
 	else:
 		$Camera2D.limit_bottom = 5640
 		$Camera2D.limit_top = 0
+
+func punch() -> void:
+	is_punching = true
+	var mousex = get_viewport().get_mouse_position().x
+	var screencenterx = get_viewport_rect().size.x / 2.0
+	sprite.flip_h = mousex < screencenterx
+
+	$"puch area2d".process_mode = $"puch area2d".PROCESS_MODE_INHERIT
+	sprite.play("punch")
+	await get_tree().create_timer(0.3).timeout
+	$"puch area2d".process_mode = $"puch area2d".PROCESS_MODE_DISABLED
+	is_punching = false
 
 func takebite(from_position: Vector2):
 	if hit_cooldown > 0.0:
@@ -79,3 +107,7 @@ func takebite(from_position: Vector2):
 	$AnimatedSprite2D.modulate = Color("ff4d3c")
 	await get_tree().create_timer(0.15).timeout
 	$AnimatedSprite2D.modulate = Color.WHITE
+
+func _on_puch_area_2d_body_entered(body):
+	if body.is_in_group("fish"):
+		body.takebite(global_position)

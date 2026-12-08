@@ -3,6 +3,17 @@
 [ext_resource type="Texture2D" uid="uid://d3l8lpyf06lg8" path="res://Assets/fishtemp.png" id="1_2w4ko"]
 [ext_resource type="Script" uid="uid://mp4edm6ivksf" path="res://Scripts/defult_agressive_fish.gd" id="1_7g4mq"]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_pldf7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_2w4ko")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_op0a7"]
 radius = 3.7499995
 
@@ -13,15 +24,15 @@ radius = 3.7629983
 radius = 35.0
 height = 105.0
 
-[node name="defult fish 1" type="CharacterBody2D" unique_id=685842448]
+[node name="defult fish 1" type="CharacterBody2D" unique_id=685842448 groups=["fish"]]
 scale = Vector2(3.2, 3.2)
 motion_mode = 1
 wall_min_slide_angle = 0.5235988
 safe_margin = 0.2
 script = ExtResource("1_7g4mq")
 
-[node name="Fishtemp" type="Sprite2D" parent="." unique_id=642048170]
-texture = ExtResource("1_2w4ko")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1429358305]
+sprite_frames = SubResource("SpriteFrames_pldf7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1717752322]
 position = Vector2(-2.5, 0.625)
