@@ -84,8 +84,10 @@ func _physics_process(delta: float) -> void:
 
 func makepath() -> void:
 #	check if map loaded yet
+	if isdead or not is_inside_tree():
+		return
 	var map = nav_agent.get_navigation_map()
-	if NavigationServer2D.map_get_iteration_id(map) == 0:
+	if not map.is_valid() or not (map in NavigationServer2D.get_maps()) or NavigationServer2D.map_get_iteration_id(map) == 0:
 		return
 
 #	check whether to run from the player or roam and the pathmaking

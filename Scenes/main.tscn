@@ -7,10 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://dxoo6qu62wrjh" path="res://Scenes/defult_passive_fish.tscn" id="4_kry3j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pldf7"]
-size = Vector2(2138, 3361)
+size = Vector2(2110, 2880)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f38vv"]
-size = Vector2(6843, 3727)
+size = Vector2(6053, 2168)
 
 [node name="Main" type="Node2D" unique_id=327002930]
 
@@ -20,25 +20,24 @@ size = Vector2(6843, 3727)
 visible = false
 
 [node name="roam zone 1" type="Area2D" parent="roam zones" unique_id=1599908607]
-position = Vector2(-200, 0)
+position = Vector2(-3410, 1427)
 script = ExtResource("2_8gbba")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="roam zones/roam zone 1" unique_id=297149746]
-position = Vector2(-3196, 1667.5)
 shape = SubResource("RectangleShape2D_pldf7")
 
 [node name="roam zone 2" type="Area2D" parent="roam zones" unique_id=962179311]
+position = Vector2(3000, 1066)
 script = ExtResource("2_8gbba")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="roam zones/roam zone 2" unique_id=2079122052]
-position = Vector2(3131.5, 1801.5)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="roam zones/roam zone 2" unique_id=148626476]
 shape = SubResource("RectangleShape2D_f38vv")
 
 [node name="fishes" type="Node2D" parent="." unique_id=1798597427]
 scale = Vector2(3.1999998, 3.1999998)
 
 [node name="defultA fish 1" parent="fishes" unique_id=685842448 node_paths=PackedStringArray("player") instance=ExtResource("2_bo1nx")]
-position = Vector2(-978.125, 899.6875)
+position = Vector2(-1159.6876, 619.68756)
 player = NodePath("../../character")
 
 [node name="defultA fish 2" parent="fishes" unique_id=1635216885 node_paths=PackedStringArray("player") instance=ExtResource("2_bo1nx")]
