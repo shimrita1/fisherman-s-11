@@ -110,4 +110,4 @@ func takebite(from_position: Vector2):
 
 func _on_puch_area_2d_body_entered(body):
 	if body.is_in_group("fish"):
-		body.takebite(global_position)
+		body.takehit(global_position)

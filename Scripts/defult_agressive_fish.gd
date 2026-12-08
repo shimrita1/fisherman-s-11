@@ -1,5 +1,8 @@
 extends CharacterBody2D
 
+var hearts = 3
+var isdead = false
+
 #chasing and roaming stuff
 const SPEED = 200
 var speedFake = 20
@@ -28,6 +31,10 @@ func _ready():
 		$Timer.wait_time = max($Timer.wait_time, 0.25) + randf_range(0.0, 0.1)
 
 func _physics_process(delta: float) -> void:
+	if isdead:
+		move_and_slide()
+		return
+
 	if NavigationServer2D.map_get_iteration_id(nav_agent.get_navigation_map()) == 0:
 		return
 
@@ -57,7 +64,7 @@ func _physics_process(delta: float) -> void:
 	velocity = dir * speedFake
 	if roam_zone and not is_chasing and was_inside_zone:
 		global_position = roam_zone.clamp_point(global_position)
-
+	
 	move_and_slide()
 
 	if velocity.length() > 5.0:
@@ -100,21 +107,43 @@ func makepath() -> void:
 			nav_agent.target_position = NavigationServer2D.map_get_closest_point(map, target)
 			stuckFlag = false
 
-func takebite(from_position: Vector2):
+func takehit(from_position: Vector2):
 	if hit_cooldown > 0.0:
 		return
 	hit_cooldown = 0.3
+	hearts -= 1
 
 	var knockbackdir = (global_position - from_position).normalized()
 	if knockbackdir == Vector2.ZERO:
 		knockbackdir = Vector2.UP
 	velocity = knockbackdir * knockbackforce
 	
+	if hearts <= 0:
+		die()
+		return
+	
 	$AnimatedSprite2D.modulate = Color("ff4d3c")
 	await get_tree().create_timer(0.15).timeout
 	$AnimatedSprite2D.modulate = Color.WHITE
 
+func die():
+	collision_layer = 0
+	isdead = true
+
+	$AnimatedSprite2D.stop()
+	$AnimatedSprite2D.modulate = Color("434343")
+	
+	var tween = create_tween().set_parallel(true)
+	tween.tween_property(self, "velocity", Vector2(0, -50), 0.4)
+	tween.tween_property($AnimatedSprite2D, "modulate:a", 0.0, 1.5)
+
+	await tween.finished
+	queue_free()
+
 func _on_bite_hitbox_body_entered(body):
+	if isdead:
+		return
+
 	if body.is_in_group("player"):
 		global.playerishit = true
 		body.takebite(global_position)

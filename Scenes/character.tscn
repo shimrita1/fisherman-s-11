@@ -193,7 +193,6 @@ autoplay = "idle"
 
 [node name="puch area2d" type="Area2D" parent="." unique_id=1755221422]
 position = Vector2(54.062504, -14.687501)
-scale = Vector2(0.99999994, 0.99999994)
 
 [node name="punch hit box" type="CollisionShape2D" parent="puch area2d" unique_id=797020073]
 scale = Vector2(0.99999994, 0.99999994)
