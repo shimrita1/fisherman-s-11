@@ -188,7 +188,7 @@ shape = SubResource("CapsuleShape2D_ushfy")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1677258674]
 position = Vector2(12.187499, 0)
 sprite_frames = SubResource("SpriteFrames_owm7s")
-animation = &"punch"
+animation = &"idle"
 autoplay = "idle"
 
 [node name="puch area2d" type="Area2D" parent="." unique_id=1755221422]
