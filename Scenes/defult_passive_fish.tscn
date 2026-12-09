@@ -46,7 +46,6 @@ shape = SubResource("CapsuleShape2D_op0a7")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1002946835]
 path_desired_distance = 6.0
-debug_enabled = true
 
 [node name="Timer" type="Timer" parent="." unique_id=1697060556]
 wait_time = 0.1

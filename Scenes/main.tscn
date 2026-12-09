@@ -4,23 +4,70 @@
 [ext_resource type="PackedScene" uid="uid://ds874ncra0yc8" path="res://Scenes/tile_map.scn" id="1_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://dgj06fq81q1id" path="res://Scenes/roam_zone.tscn" id="2_21xkr"]
 [ext_resource type="PackedScene" uid="uid://q6aqc7gp85hk" path="res://Scenes/defult_agressive_fish.tscn" id="2_bo1nx"]
+[ext_resource type="Script" uid="uid://sf0nkm1bpnfa" path="res://Scripts/fish_spawn_entry.gd" id="3_21xkr"]
 [ext_resource type="PackedScene" uid="uid://dxoo6qu62wrjh" path="res://Scenes/defult_passive_fish.tscn" id="4_kry3j"]
+
+[sub_resource type="Resource" id="Resource_kry3j"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("4_kry3j")
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_6bp64"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("4_kry3j")
+max_count = 6
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_344ge"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("4_kry3j")
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_ynf5e"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("2_bo1nx")
+max_count = 8
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_hptm8"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("4_kry3j")
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_d1ilt"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("2_bo1nx")
+max_count = 4
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_6iyac"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("4_kry3j")
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_fdnlq"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("2_bo1nx")
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
 
 [node name="Main" type="Node2D" unique_id=327002930]
 
 [node name="TileMapLayer" parent="." unique_id=779035515 instance=ExtResource("1_jjvhh")]
 
 [node name="roam zones" type="Node2D" parent="." unique_id=1722796029]
-visible = false
 
 [node name="shallows 1" parent="roam zones" unique_id=430781218 instance=ExtResource("2_21xkr")]
 position = Vector2(-3410, 1427)
+fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_kry3j")])
+spawn_interval = 3.0
 
 [node name="CollisionPolygon2D" parent="roam zones/shallows 1" index="0" unique_id=1812772389]
 polygon = PackedVector2Array(1055, 1440, -986, 1442, -961, -1462, 1063, -1473)
 
 [node name="shallows 2" parent="roam zones" unique_id=439912993 instance=ExtResource("2_21xkr")]
 position = Vector2(3001, 1066)
+fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_6bp64")])
+spawn_interval = 4.0
 
 [node name="CollisionPolygon2D" parent="roam zones/shallows 2" index="0" unique_id=1812772389]
 position = Vector2(42.5, 134)
@@ -28,6 +75,8 @@ polygon = PackedVector2Array(-3084.5, 1634, 3156.5, 1634, 3095.5, -1239, -3093.5
 
 [node name="deep ocean" parent="roam zones" unique_id=369625416 instance=ExtResource("2_21xkr")]
 position = Vector2(-6904, 7960)
+fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_344ge"), SubResource("Resource_ynf5e")])
+spawn_interval = 6.0
 
 [node name="CollisionPolygon2D" parent="roam zones/deep ocean" index="0" unique_id=1812772389]
 position = Vector2(1100.5, 128.5)
@@ -35,6 +84,8 @@ polygon = PackedVector2Array(3934.5, -951.5, 3196.5, -626.5, 2969.5, -222.5, 348
 
 [node name="caves" parent="roam zones" unique_id=1601196967 instance=ExtResource("2_21xkr")]
 position = Vector2(-4442, 4311)
+fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_hptm8"), SubResource("Resource_d1ilt")])
+spawn_interval = 3.0
 
 [node name="CollisionPolygon2D" parent="roam zones/caves" index="0" unique_id=1812772389]
 position = Vector2(682.5, -87.5)
@@ -42,6 +93,8 @@ polygon = PackedVector2Array(1490.5, -1685.5, 1844.5, -2838.5, 3351.5, -2493.5, 
 
 [node name="the in between" parent="roam zones" unique_id=772338130 instance=ExtResource("2_21xkr")]
 position = Vector2(1702, 3995)
+fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_6iyac"), SubResource("Resource_fdnlq")])
+spawn_interval = 3.0
 
 [node name="CollisionPolygon2D" parent="roam zones/the in between" index="0" unique_id=1812772389]
 position = Vector2(1425, 41.375)
@@ -49,17 +102,6 @@ polygon = PackedVector2Array(-3346, -1142.375, 3160, -1145.375, 3336, 1573.625, 
 
 [node name="fishes" type="Node2D" parent="." unique_id=1798597427]
 scale = Vector2(3.1999998, 3.1999998)
-
-[node name="defultA fish 1" parent="fishes" unique_id=685842448 node_paths=PackedStringArray("player") instance=ExtResource("2_bo1nx")]
-position = Vector2(-1159.6876, 619.68756)
-player = NodePath("../../character")
-
-[node name="defultA fish 2" parent="fishes" unique_id=1635216885 node_paths=PackedStringArray("player") instance=ExtResource("2_bo1nx")]
-position = Vector2(-892.5, 198.75)
-player = NodePath("../../character")
-
-[node name="defultP fish 3" parent="fishes" unique_id=275634696 instance=ExtResource("4_kry3j")]
-position = Vector2(175.93756, 266.56256)
 
 [node name="character" parent="." unique_id=1743987569 instance=ExtResource("1_jjgbg")]
 position = Vector2(-973, 784)
