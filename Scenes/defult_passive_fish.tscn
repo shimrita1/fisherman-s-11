@@ -18,7 +18,7 @@ animations = [{
 radius = 3.7499995
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_op0a7"]
-radius = 35.0
+radius = 42.0
 height = 115.0
 
 [node name="defult fish 1" type="CharacterBody2D" unique_id=685842448 groups=["fish"]]

@@ -97,18 +97,38 @@ func makepath() -> void:
 			is_chasing = true
 			last_chase_pos = player.global_position
 
+			var flee_dist = 800.0
 			var away_dir = (global_position - player.global_position).normalized()
 			if away_dir == Vector2.ZERO:
 				away_dir = Vector2.RIGHT
-			var best_target = NavigationServer2D.map_get_closest_point(map, global_position + away_dir * 250.0)
-			var best_dist = -1.0
+
+			var space = get_world_2d().direct_space_state
+			var exclude_rids: Array[RID] = [get_rid()]
+			if player is CollisionObject2D:
+				exclude_rids.append(player.get_rid())
+
+			var best_target = NavigationServer2D.map_get_closest_point(map, global_position + away_dir * flee_dist)
+			var best_score = -INF
+
 			for angle in [0.0, PI / 4.0, -PI / 4.0, PI / 2.0, -PI / 2.0, PI * 0.75, -PI * 0.75]:
-				var candidate = global_position + away_dir.rotated(angle) * 250.0
+				var dir = away_dir.rotated(angle)
+				var candidate = global_position + dir * flee_dist
+
+				# Raycast ahead so we notice walls early
+				var query = PhysicsRayQueryParameters2D.create(global_position, candidate, collision_mask, exclude_rids)
+				var hit = space.intersect_ray(query)
+				if hit:
+					candidate = hit.position - dir * 48.0
+
 				var nav_point = NavigationServer2D.map_get_closest_point(map, candidate)
+				var dist_from_self = nav_point.distance_to(global_position)
 				var dist_from_player = nav_point.distance_to(player.global_position)
-				if nav_point.distance_to(global_position) > 40.0 and dist_from_player > best_dist:
-					best_dist = dist_from_player
-					best_target = nav_point
+
+				if dist_from_self > 60.0:
+					var score = dist_from_player + (0.0 if hit else 200.0)
+					if score > best_score:
+						best_score = score
+						best_target = nav_point
 
 			nav_agent.target_position = best_target
 		stuckFlag = false

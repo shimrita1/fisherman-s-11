@@ -2,15 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://bp6y8snfjypmi" path="res://Scenes/character.tscn" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://ds874ncra0yc8" path="res://Scenes/tile_map.scn" id="1_jjvhh"]
-[ext_resource type="Script" uid="uid://6kmir08r4jnd" path="res://Scripts/roam_zone.gd" id="2_8gbba"]
+[ext_resource type="PackedScene" uid="uid://dgj06fq81q1id" path="res://Scenes/roam_zone.tscn" id="2_21xkr"]
 [ext_resource type="PackedScene" uid="uid://q6aqc7gp85hk" path="res://Scenes/defult_agressive_fish.tscn" id="2_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://dxoo6qu62wrjh" path="res://Scenes/defult_passive_fish.tscn" id="4_kry3j"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pldf7"]
-size = Vector2(2110, 2880)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_f38vv"]
-size = Vector2(6053, 2168)
 
 [node name="Main" type="Node2D" unique_id=327002930]
 
@@ -19,19 +13,39 @@ size = Vector2(6053, 2168)
 [node name="roam zones" type="Node2D" parent="." unique_id=1722796029]
 visible = false
 
-[node name="roam zone 1" type="Area2D" parent="roam zones" unique_id=1599908607]
+[node name="shallows 1" parent="roam zones" unique_id=430781218 instance=ExtResource("2_21xkr")]
 position = Vector2(-3410, 1427)
-script = ExtResource("2_8gbba")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="roam zones/roam zone 1" unique_id=297149746]
-shape = SubResource("RectangleShape2D_pldf7")
+[node name="CollisionPolygon2D" parent="roam zones/shallows 1" index="0" unique_id=1812772389]
+polygon = PackedVector2Array(1055, 1440, -986, 1442, -961, -1462, 1063, -1473)
 
-[node name="roam zone 2" type="Area2D" parent="roam zones" unique_id=962179311]
-position = Vector2(3000, 1066)
-script = ExtResource("2_8gbba")
+[node name="shallows 2" parent="roam zones" unique_id=439912993 instance=ExtResource("2_21xkr")]
+position = Vector2(3001, 1066)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="roam zones/roam zone 2" unique_id=148626476]
-shape = SubResource("RectangleShape2D_f38vv")
+[node name="CollisionPolygon2D" parent="roam zones/shallows 2" index="0" unique_id=1812772389]
+position = Vector2(42.5, 134)
+polygon = PackedVector2Array(-3084.5, 1634, 3156.5, 1634, 3095.5, -1239, -3093.5, -1246)
+
+[node name="deep ocean" parent="roam zones" unique_id=369625416 instance=ExtResource("2_21xkr")]
+position = Vector2(-6904, 7960)
+
+[node name="CollisionPolygon2D" parent="roam zones/deep ocean" index="0" unique_id=1812772389]
+position = Vector2(1100.5, 128.5)
+polygon = PackedVector2Array(3934.5, -951.5, 3196.5, -626.5, 2969.5, -222.5, 3481.5, 73.5, 4003.5, 279.5, 4043.5, 890.5, -1521.5, 3087.5, -4279.5, 1944.5, -3876.5, -2862.5, 950.5, -2271.5)
+
+[node name="caves" parent="roam zones" unique_id=1601196967 instance=ExtResource("2_21xkr")]
+position = Vector2(-4442, 4311)
+
+[node name="CollisionPolygon2D" parent="roam zones/caves" index="0" unique_id=1812772389]
+position = Vector2(682.5, -87.5)
+polygon = PackedVector2Array(1490.5, -1685.5, 1844.5, -2838.5, 3351.5, -2493.5, 3332.5, -1173.5, 2583.5, 1121.5, -1592.5, 1190.5, -4281.5, 688.5, -3700.5, -405.5, -627.5, -1297.5, 1415.5, -1338.5)
+
+[node name="the in between" parent="roam zones" unique_id=772338130 instance=ExtResource("2_21xkr")]
+position = Vector2(1702, 3995)
+
+[node name="CollisionPolygon2D" parent="roam zones/the in between" index="0" unique_id=1812772389]
+position = Vector2(1425, 41.375)
+polygon = PackedVector2Array(-3346, -1142.375, 3160, -1145.375, 3336, 1573.625, -4264, 1373.625)
 
 [node name="fishes" type="Node2D" parent="." unique_id=1798597427]
 scale = Vector2(3.1999998, 3.1999998)
@@ -50,5 +64,8 @@ position = Vector2(175.93756, 266.56256)
 [node name="character" parent="." unique_id=1743987569 instance=ExtResource("1_jjgbg")]
 position = Vector2(-973, 784)
 
-[connection signal="body_entered" from="roam zones/roam zone 1" to="roam zones/roam zone 1" method="_on_body_entered"]
-[connection signal="body_entered" from="roam zones/roam zone 2" to="roam zones/roam zone 2" method="_on_body_entered"]
+[editable path="roam zones/shallows 1"]
+[editable path="roam zones/shallows 2"]
+[editable path="roam zones/deep ocean"]
+[editable path="roam zones/caves"]
+[editable path="roam zones/the in between"]

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dgj06fq81q1id"]
+
+[ext_resource type="Script" uid="uid://6kmir08r4jnd" path="res://Scripts/roam_zone.gd" id="1_dgu0a"]
+
+[node name="roam zone 1" type="Area2D" unique_id=430781218]
+script = ExtResource("1_dgu0a")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1812772389]
+polygon = PackedVector2Array(9, 9, 15, -3, 4, -13, -14, -9, -16, 3)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
