@@ -41,7 +41,7 @@ animations = [{
 radius = 5.6419883
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_op0a7"]
-radius = 80.0
+radius = 100.0
 height = 400.0
 
 [node name="defult_passive_fish 1" type="CharacterBody2D" unique_id=685842448 groups=["fish"]]

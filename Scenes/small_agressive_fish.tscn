@@ -1,15 +1,29 @@
 [gd_scene format=3 uid="uid://q6aqc7gp85hk"]
 
 [ext_resource type="Script" uid="uid://mp4edm6ivksf" path="res://Scripts/defult_agressive_fish.gd" id="1_7g4mq"]
-[ext_resource type="Texture2D" uid="uid://cidlxfnjqh2y0" path="res://Assets/temps/passivefishtemp.png" id="2_7g4mq"]
-[ext_resource type="Texture2D" uid="uid://div8j62fw4hkc" path="res://Assets/temps/agressivefishtempdeath.png" id="2_ta0tk"]
-[ext_resource type="Texture2D" uid="uid://b1uoxmg7gdc1i" path="res://Assets/temps/agressivefishtempbite.png" id="2_w2ctc"]
+[ext_resource type="Texture2D" uid="uid://b35ixifqsy4m" path="res://Assets/pirhana_sheet.png" id="2_pxbhn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vy6aq"]
+atlas = ExtResource("2_pxbhn")
+region = Rect2(123, 0, 41, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pglai"]
+atlas = ExtResource("2_pxbhn")
+region = Rect2(82, 0, 41, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_433u7"]
+atlas = ExtResource("2_pxbhn")
+region = Rect2(0, 0, 41, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xab4r"]
+atlas = ExtResource("2_pxbhn")
+region = Rect2(41, 0, 41, 27)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_l6pnc"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_w2ctc")
+"texture": SubResource("AtlasTexture_vy6aq")
 }],
 "loop": 0,
 "name": &"bite",
@@ -17,7 +31,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_ta0tk")
+"texture": SubResource("AtlasTexture_pglai")
 }],
 "loop": 1,
 "name": &"death",
@@ -25,7 +39,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_7g4mq")
+"texture": SubResource("AtlasTexture_433u7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xab4r")
 }],
 "loop": 1,
 "name": &"default",
@@ -33,14 +50,14 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_op0a7"]
-radius = 3.3076613
+radius = 8.4
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pldf7"]
-radius = 3.3076615
+radius = 8.400001
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_op0a7"]
-radius = 35.0
-height = 105.0
+radius = 90.0
+height = 300.0
 
 [node name="small_agressive_fish" type="CharacterBody2D" unique_id=685842448 groups=["fish"]]
 scale = Vector2(2.5, 2.5)
@@ -51,10 +68,11 @@ script = ExtResource("1_7g4mq")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=166114444]
 sprite_frames = SubResource("SpriteFrames_l6pnc")
+animation = &"death"
 autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1717752322]
-position = Vector2(-2.9, 0.22500004)
+position = Vector2(-8, 2.4)
 shape = SubResource("CircleShape2D_op0a7")
 
 [node name="bite hitbox" type="Area2D" parent="." unique_id=931750647]
@@ -62,7 +80,7 @@ position = Vector2(-2.4999995, 0.6249999)
 scale = Vector2(0.9999998, 0.9999998)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="bite hitbox" unique_id=2044868588]
-position = Vector2(-0.39999986, -0.40000007)
+position = Vector2(-5.5000033, 1.7750003)
 shape = SubResource("CircleShape2D_pldf7")
 
 [node name="detection zone" type="Area2D" parent="." unique_id=69054012]

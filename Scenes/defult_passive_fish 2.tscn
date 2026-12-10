@@ -41,7 +41,6 @@ animations = [{
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1429358305]
 sprite_frames = SubResource("SpriteFrames_rf0k7")
-animation = &"default"
 
 [node name="detection zone" parent="." index="2" unique_id=1055733040]
 visible = false
