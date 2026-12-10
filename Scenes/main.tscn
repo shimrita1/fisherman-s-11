@@ -160,7 +160,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_pldf7")
 
 [node name="character" parent="." unique_id=1743987569 instance=ExtResource("1_jjgbg")]
-position = Vector2(-890.00006, 628.00006)
+position = Vector2(-2288.9998, 3094.0002)
 
 [node name="defult_passive_fish 1" parent="." unique_id=685842448 instance=ExtResource("9_ynf5e")]
 position = Vector2(642.00006, 557.00006)
