@@ -75,11 +75,11 @@ func _physics_process(delta):
 
 	move_and_slide()
 
-	if position.y > 5640:
+	if position.y > 4479.0:
 		$Camera2D.limit_bottom = 11345
-		$Camera2D.limit_top = 5640
+		$Camera2D.limit_top = 4479.0
 	else:
-		$Camera2D.limit_bottom = 5640
+		$Camera2D.limit_bottom = 4479.0
 		$Camera2D.limit_top = 0
 
 func punch() -> void:

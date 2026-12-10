@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cj1i7nyllahao"]
+
+[ext_resource type="PackedScene" uid="uid://dxoo6qu62wrjh" path="res://Scenes/defult_passive_fish 1.tscn" id="1_2d01t"]
+[ext_resource type="Texture2D" uid="uid://c25n4buuoalr2" path="res://Assets/tropical_fish_var2_sheet.png" id="2_yqaip"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ypwh0"]
+atlas = ExtResource("2_yqaip")
+region = Rect2(60, 0, 30, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ynke"]
+atlas = ExtResource("2_yqaip")
+region = Rect2(0, 0, 30, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bre0b"]
+atlas = ExtResource("2_yqaip")
+region = Rect2(30, 0, 30, 14)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rf0k7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ypwh0")
+}],
+"loop": 1,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ynke")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bre0b")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="defult_passive_fish 2" unique_id=685842448 instance=ExtResource("1_2d01t")]
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1429358305]
+sprite_frames = SubResource("SpriteFrames_rf0k7")
+animation = &"default"
+
+[node name="detection zone" parent="." index="2" unique_id=1055733040]
+visible = false

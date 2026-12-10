@@ -1,11 +1,13 @@
+class_name PassiveFish
 extends CharacterBody2D
 
-var hearts = 3
+@export var hearts = 3
 var isdead = false
 
 #chasing and roaming stuff
-const SPEED = 200
-var speedFake = 20
+@export var SPEED = 200
+@export var roam_speed: float = 100.0
+var speedFake = 100
 var isInLOS = false
 var is_chasing = false
 var last_chase_pos = Vector2.INF

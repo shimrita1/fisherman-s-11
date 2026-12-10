@@ -13,7 +13,7 @@ config_version=5
 config/name="Fisherman's 11"
 run/main_scene="uid://f4wdsvtqavav"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="res://Assets/temps/icon.svg"
 
 [autoload]
 

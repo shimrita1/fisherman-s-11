@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://cbdghbbltcx75"]
+
+[ext_resource type="PackedScene" uid="uid://dxoo6qu62wrjh" path="res://Scenes/defult_passive_fish 1.tscn" id="1_jb5yn"]
+[ext_resource type="Script" uid="uid://kw8p0oqfh0so" path="res://Scripts/long_passive_fish.gd" id="2_jy2ho"]
+[ext_resource type="Texture2D" uid="uid://brh1mpqpfqdx1" path="res://Assets/longfish_sheet.png" id="3_k5m36"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yifll"]
+atlas = ExtResource("3_k5m36")
+region = Rect2(186, 0, 93, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hi6pv"]
+atlas = ExtResource("3_k5m36")
+region = Rect2(0, 0, 93, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rekmf"]
+atlas = ExtResource("3_k5m36")
+region = Rect2(93, 0, 93, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nudhi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yifll")
+}],
+"loop": 1,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hi6pv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rekmf")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cbo66"]
+radius = 2.9749997
+height = 48.799995
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yifll"]
+radius = 140.0
+height = 500.0
+
+[node name="defult_passive_fish 1" unique_id=685842448 instance=ExtResource("1_jb5yn")]
+script = ExtResource("2_jy2ho")
+dash_speed = 500.0
+dash_cooldown_time = 0.6
+dash_decceleration = 600.0
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1429358305]
+sprite_frames = SubResource("SpriteFrames_nudhi")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1717752322]
+position = Vector2(6, -0.4)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_cbo66")
+
+[node name="CollisionShape2D" parent="detection zone" parent_id_path=PackedInt32Array(1055733040) index="0" unique_id=1717863971]
+shape = SubResource("CapsuleShape2D_yifll")
+
+[node name="NavigationAgent2D" parent="." index="3" unique_id=1002946835]
+debug_enabled = true

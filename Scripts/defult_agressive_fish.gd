@@ -1,11 +1,14 @@
+class_name AggressiveFish
 extends CharacterBody2D
 
-var hearts = 3
+@export var hearts = 3
+@export var bite_damage: int = 1
 var isdead = false
 
 #chasing and roaming stuff
-const SPEED = 200
-var speedFake = 20
+@export var SPEED = 200
+@export var roam_speed: float = 100.0
+var speedFake = 100
 var isInLOS = false
 var is_chasing = false
 var last_chase_pos = Vector2.INF
@@ -102,7 +105,7 @@ func makepath() -> void:
 		var was_chasing = is_chasing
 		is_chasing = false
 		last_chase_pos = Vector2.INF
-		speedFake = 100
+		speedFake = roam_speed
 		if roam_zone and (was_chasing or nav_agent.is_navigation_finished() or not nav_agent.is_target_reachable() or stuckFlag):
 			var target = roam_zone.get_random_point()
 			nav_agent.target_position = NavigationServer2D.map_get_closest_point(map, target)

@@ -1,14 +1,25 @@
 [gd_scene format=3 uid="uid://dxoo6qu62wrjh"]
 
-[ext_resource type="Texture2D" uid="uid://d3l8lpyf06lg8" path="res://Assets/temps/fishtemp.png" id="1_j27dn"]
 [ext_resource type="Script" uid="uid://itniy0r07g2s" path="res://Scripts/defult_passive_fish.gd" id="1_l6pnc"]
-[ext_resource type="Texture2D" uid="uid://of0fidnqdp4q" path="res://Assets/temps/fishtempdeath.png" id="2_bhl88"]
+[ext_resource type="Texture2D" uid="uid://d17drbtuhbhxf" path="res://Assets/tropical_fish_var1_sheet.png" id="2_l6pnc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhl88"]
+atlas = ExtResource("2_l6pnc")
+region = Rect2(60, 0, 30, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l3uea"]
+atlas = ExtResource("2_l6pnc")
+region = Rect2(0, 0, 30, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0rev0"]
+atlas = ExtResource("2_l6pnc")
+region = Rect2(30, 0, 30, 14)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_pldf7"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_bhl88")
+"texture": SubResource("AtlasTexture_bhl88")
 }],
 "loop": 1,
 "name": &"death",
@@ -16,7 +27,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_j27dn")
+"texture": SubResource("AtlasTexture_l3uea")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0rev0")
 }],
 "loop": 1,
 "name": &"default",
@@ -24,13 +38,13 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_op0a7"]
-radius = 3.7499995
+radius = 5.6419883
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_op0a7"]
-radius = 42.0
-height = 115.0
+radius = 80.0
+height = 400.0
 
-[node name="defult fish 1" type="CharacterBody2D" unique_id=685842448 groups=["fish"]]
+[node name="defult_passive_fish 1" type="CharacterBody2D" unique_id=685842448 groups=["fish"]]
 scale = Vector2(2.5, 2.5)
 motion_mode = 1
 wall_min_slide_angle = 0.5235988
@@ -42,7 +56,7 @@ sprite_frames = SubResource("SpriteFrames_pldf7")
 autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1717752322]
-position = Vector2(1.5625, 0.625)
+position = Vector2(1.1624999, -0.17499992)
 shape = SubResource("CircleShape2D_op0a7")
 
 [node name="detection zone" type="Area2D" parent="." unique_id=1055733040]

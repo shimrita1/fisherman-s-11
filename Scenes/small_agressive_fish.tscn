@@ -33,16 +33,16 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_op0a7"]
-radius = 3.7499995
+radius = 3.3076613
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pldf7"]
-radius = 3.7629983
+radius = 3.3076615
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_op0a7"]
 radius = 35.0
 height = 105.0
 
-[node name="defult fish 1" type="CharacterBody2D" unique_id=685842448 groups=["fish"]]
+[node name="small_agressive_fish" type="CharacterBody2D" unique_id=685842448 groups=["fish"]]
 scale = Vector2(2.5, 2.5)
 motion_mode = 1
 wall_min_slide_angle = 0.5235988
@@ -54,7 +54,7 @@ sprite_frames = SubResource("SpriteFrames_l6pnc")
 autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1717752322]
-position = Vector2(-2.5, 0.625)
+position = Vector2(-2.9, 0.22500004)
 shape = SubResource("CircleShape2D_op0a7")
 
 [node name="bite hitbox" type="Area2D" parent="." unique_id=931750647]
@@ -62,7 +62,7 @@ position = Vector2(-2.4999995, 0.6249999)
 scale = Vector2(0.9999998, 0.9999998)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="bite hitbox" unique_id=2044868588]
-position = Vector2(2.3841858e-07, 0)
+position = Vector2(-0.39999986, -0.40000007)
 shape = SubResource("CircleShape2D_pldf7")
 
 [node name="detection zone" type="Area2D" parent="." unique_id=69054012]

@@ -166,7 +166,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pldf7"]
-size = Vector2(55.39063, 58.125008)
+size = Vector2(61.437515, 58.125008)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=962262040 groups=["player"]]
 scale = Vector2(2.5, 2.5)
@@ -174,10 +174,10 @@ script = ExtResource("1_ushfy")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2138791861]
 process_callback = 0
-limit_left = -11385
+limit_left = -7677
 limit_top = 0
-limit_right = 6429
-limit_bottom = 5640
+limit_right = 5169
+limit_bottom = 4479
 position_smoothing_enabled = true
 position_smoothing_speed = 7.0
 
@@ -195,7 +195,7 @@ autoplay = "idle"
 position = Vector2(54.062504, -14.687501)
 
 [node name="punch hit box" type="CollisionShape2D" parent="puch area2d" unique_id=797020073]
-position = Vector2(-8.3203125, 0)
+position = Vector2(-11.343758, 0)
 scale = Vector2(0.99999976, 0.99999976)
 shape = SubResource("RectangleShape2D_pldf7")
 
