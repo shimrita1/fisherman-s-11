@@ -3,10 +3,10 @@ extends CharacterBody2D
 @export var swim_speed: float = 400.0
 @export var acceleration: float = 2.0
 @export var deceleration: float = 4.0
-@export var knockbackforce: float = 500.0
 
-var hit_cooldown = 0.0
+var get_hit_cooldown = 0.0
 var is_punching = false
+var punch_cooldown = 0.6
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var col: CollisionShape2D = $CollisionShape2D
@@ -28,10 +28,13 @@ func _physics_process(delta):
 	var target_col_rot = 0.0
 	var input_direction = Input.get_vector("swimLeft", "swimRight", "swimUp", "swimDown")
 
-	if hit_cooldown > 0.0:
-		hit_cooldown -= delta
+	if get_hit_cooldown > 0.0:
+		get_hit_cooldown -= delta
 
-	if Input.is_action_just_released("punch") and not is_punching:
+	if punch_cooldown > 0.0:
+		punch_cooldown -= delta
+
+	if Input.is_action_just_released("punch") and not is_punching and punch_cooldown <= 0:
 		punch()
 
 	if is_punching:
@@ -75,15 +78,16 @@ func _physics_process(delta):
 
 	move_and_slide()
 
-	if position.y > 4479.0:
+	if position.y > 4444.0:
 		$Camera2D.limit_bottom = 11345
-		$Camera2D.limit_top = 4479.0
+		$Camera2D.limit_top = 4444.0
 	else:
-		$Camera2D.limit_bottom = 4479.0
+		$Camera2D.limit_bottom = 4444.0
 		$Camera2D.limit_top = 0
 
 func punch() -> void:
 	is_punching = true
+	punch_cooldown = 0.6
 	var mousex = get_viewport().get_mouse_position().x
 	var screencenterx = get_viewport_rect().size.x / 2.0
 	sprite.flip_h = mousex < screencenterx
@@ -95,15 +99,15 @@ func punch() -> void:
 	await get_tree().create_timer(0.25).timeout
 	is_punching = false
 
-func takebite(from_position: Vector2):
-	if hit_cooldown > 0.0:
+func takebite(from_position: Vector2, knockback: float = 520.0):
+	if get_hit_cooldown > 0.0:
 		return
-	hit_cooldown = 0.4
+	get_hit_cooldown = 0.4
 
 	var knockbackdir = (global_position - from_position).normalized()
 	if knockbackdir == Vector2.ZERO:
 		knockbackdir = Vector2.UP
-	velocity = knockbackdir * knockbackforce
+	velocity = knockbackdir * knockback
 	
 	$AnimatedSprite2D.modulate = Color("ff4d3c")
 	await get_tree().create_timer(0.15).timeout

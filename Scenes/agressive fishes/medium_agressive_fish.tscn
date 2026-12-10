@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://ba55yam10btyr"]
+
+[ext_resource type="PackedScene" uid="uid://q6aqc7gp85hk" path="res://Scenes/agressive fishes/small_agressive_fish.tscn" id="1_klf2u"]
+[ext_resource type="Texture2D" uid="uid://boj0x1ydojsct" path="res://Assets/angry_mid_fish_sheet.png" id="2_65jqs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wtl6i"]
+atlas = ExtResource("2_65jqs")
+region = Rect2(408, 0, 136, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hakw"]
+atlas = ExtResource("2_65jqs")
+region = Rect2(272, 0, 136, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rixe5"]
+atlas = ExtResource("2_65jqs")
+region = Rect2(0, 0, 136, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n30kp"]
+atlas = ExtResource("2_65jqs")
+region = Rect2(136, 0, 136, 65)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_myp60"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wtl6i")
+}],
+"loop": 0,
+"name": &"bite",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0hakw")
+}],
+"loop": 1,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rixe5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n30kp")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hj2t5"]
+radius = 21.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_csok1"]
+radius = 21.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_65jqs"]
+radius = 120.0
+height = 400.0
+
+[node name="medium_agressive_fish" unique_id=685842448 instance=ExtResource("1_klf2u")]
+hearts = 5
+bite_knockback = 700.0
+SPEED = 300
+roam_speed = 150.0
+knockback_taken = 350.0
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=166114444]
+sprite_frames = SubResource("SpriteFrames_myp60")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1717752322]
+position = Vector2(-32.4, 2.4)
+shape = SubResource("CircleShape2D_hj2t5")
+
+[node name="bite hitbox" parent="." index="2" unique_id=931750647]
+position = Vector2(-33.30001, 2.2249994)
+
+[node name="CollisionShape2D" parent="bite hitbox" index="0" unique_id=2044868588]
+shape = SubResource("CircleShape2D_csok1")
+
+[node name="CollisionShape2D" parent="detection zone" parent_id_path=PackedInt32Array(69054012) index="0" unique_id=1815063789]
+shape = SubResource("CapsuleShape2D_65jqs")

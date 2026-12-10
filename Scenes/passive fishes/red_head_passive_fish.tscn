@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cnoa3xe2uo8ig"]
 
-[ext_resource type="PackedScene" uid="uid://dxoo6qu62wrjh" path="res://Scenes/defult_passive_fish 1.tscn" id="1_exvpa"]
+[ext_resource type="PackedScene" uid="uid://dxoo6qu62wrjh" path="res://Scenes/passive fishes/defult_passive_fish 1.tscn" id="1_exvpa"]
 [ext_resource type="Script" uid="uid://cp8nnlh48yxw7" path="res://Scripts/red_head_passive_fish.gd" id="2_0fe2w"]
 [ext_resource type="Texture2D" uid="uid://dt7226joteh6n" path="res://Assets/readhead_fish_sheet.png" id="2_p2yff"]
 
@@ -41,8 +41,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_c58u2"]
 radius = 16.46639
 
-[node name="defult_passive_fish 1" unique_id=685842448 instance=ExtResource("1_exvpa")]
+[node name="red_head_passive_fish" unique_id=685842448 instance=ExtResource("1_exvpa")]
 script = ExtResource("2_0fe2w")
+hearts = 5
 SPEED = 250
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1429358305]

@@ -192,10 +192,9 @@ animation = &"idle"
 autoplay = "idle"
 
 [node name="puch area2d" type="Area2D" parent="." unique_id=1755221422]
-position = Vector2(54.062504, -14.687501)
+position = Vector2(45.6625, -7.0875006)
 
 [node name="punch hit box" type="CollisionShape2D" parent="puch area2d" unique_id=797020073]
-position = Vector2(-11.343758, 6.2125025)
 scale = Vector2(0.99999976, 0.99999976)
 shape = SubResource("RectangleShape2D_pldf7")
 

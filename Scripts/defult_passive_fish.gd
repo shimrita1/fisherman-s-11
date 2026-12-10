@@ -7,6 +7,7 @@ var isdead = false
 #chasing and roaming stuff
 @export var SPEED = 200
 @export var roam_speed: float = 100.0
+@export var flee_duration: float = 1.5
 var speedFake = 100
 var isInLOS = false
 var is_chasing = false
@@ -48,7 +49,7 @@ func _physics_process(delta: float) -> void:
 		return
 
 	if isInLOS:
-		flee_timer = 1.5
+		flee_timer = flee_duration
 	elif flee_timer > 0.0:
 		flee_timer -= delta
 	

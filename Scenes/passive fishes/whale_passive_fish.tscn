@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://gi5ipxtw7eyi"]
+
+[ext_resource type="PackedScene" uid="uid://dxoo6qu62wrjh" path="res://Scenes/passive fishes/defult_passive_fish 1.tscn" id="1_q0ruc"]
+[ext_resource type="Texture2D" uid="uid://bnrgutqminhwn" path="res://Assets/wale_sheet.png" id="2_5ud7r"]
+[ext_resource type="Script" uid="uid://ct6okkn0mm4r6" path="res://Scripts/whale_passive_fish.gd" id="2_kwhk8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_opc7j"]
+atlas = ExtResource("2_5ud7r")
+region = Rect2(536, 0, 268, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q31cs"]
+atlas = ExtResource("2_5ud7r")
+region = Rect2(0, 0, 268, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uhtyk"]
+atlas = ExtResource("2_5ud7r")
+region = Rect2(268, 0, 268, 84)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cwf36"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_opc7j")
+}],
+"loop": 1,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q31cs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uhtyk")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5ud7r"]
+radius = 25.199997
+height = 112.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2arni"]
+radius = 130.0
+height = 550.0
+
+[node name="whale_passive_fish" unique_id=685842448 instance=ExtResource("1_q0ruc")]
+script = ExtResource("2_kwhk8")
+hearts = 10
+SPEED = 300
+roam_speed = 300.0
+flee_duration = 5.0
+knockbackforce = 100.0
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1429358305]
+sprite_frames = SubResource("SpriteFrames_cwf36")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1717752322]
+position = Vector2(67.600006, -10.8)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_5ud7r")
+
+[node name="CollisionShape2D" parent="detection zone" parent_id_path=PackedInt32Array(1055733040) index="0" unique_id=1717863971]
+shape = SubResource("CapsuleShape2D_2arni")
+
+[node name="NavigationAgent2D" parent="." index="3" unique_id=1002946835]
+path_desired_distance = 100.0
+target_desired_distance = 100.0

@@ -3,12 +3,11 @@
 [ext_resource type="PackedScene" uid="uid://bp6y8snfjypmi" path="res://Scenes/character.tscn" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://ds874ncra0yc8" path="res://Scenes/tile_map.scn" id="1_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://dgj06fq81q1id" path="res://Scenes/roam_zone.tscn" id="2_21xkr"]
-[ext_resource type="PackedScene" uid="uid://q6aqc7gp85hk" path="res://Scenes/small_agressive_fish.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://q6aqc7gp85hk" path="res://Scenes/agressive fishes/small_agressive_fish.tscn" id="2_bo1nx"]
 [ext_resource type="Script" uid="uid://sf0nkm1bpnfa" path="res://Scripts/fish_spawn_entry.gd" id="3_21xkr"]
-[ext_resource type="PackedScene" uid="uid://dxoo6qu62wrjh" path="res://Scenes/defult_passive_fish 1.tscn" id="4_kry3j"]
-[ext_resource type="PackedScene" uid="uid://cbdghbbltcx75" path="res://Scenes/long_passive_fish.tscn" id="5_344ge"]
+[ext_resource type="PackedScene" uid="uid://dxoo6qu62wrjh" path="res://Scenes/passive fishes/defult_passive_fish 1.tscn" id="4_kry3j"]
+[ext_resource type="PackedScene" uid="uid://cbdghbbltcx75" path="res://Scenes/passive fishes/long_passive_fish.tscn" id="5_344ge"]
 [ext_resource type="Shader" uid="uid://gakbfpu35xw5" path="res://others/water.gdshader" id="7_6bp64"]
-[ext_resource type="PackedScene" uid="uid://cnoa3xe2uo8ig" path="res://Scenes/red_head_passive_fish.tscn" id="8_ynf5e"]
 
 [sub_resource type="Resource" id="Resource_kry3j"]
 script = ExtResource("3_21xkr")
@@ -131,7 +130,7 @@ spawn_interval = 3.0
 
 [node name="CollisionPolygon2D" parent="roam zones/caves" index="0" unique_id=1812772389]
 position = Vector2(682.5, -87.5)
-polygon = PackedVector2Array(2091.5, -2153.5, 2325.5, -2902.5, 3428.5, -2883.5, 3547.5, -1560.5, 1464.5, 47.5, -1079.5, -136.5, -2052.5, -460.5, -2137.5, -943.5, -619.5, -1459.5, 528.5, -1487.5)
+polygon = PackedVector2Array(2091.5, -2153.5, 2325.5, -2902.5, 3428.5, -2883.5, 3547.5, -1560.5, 1464.5, 47.5, -1079.5, -136.5, -1760.5, -498.5, -1744.5, -983.5, -619.5, -1459.5, 528.5, -1487.5)
 
 [node name="the in between" parent="roam zones" unique_id=772338130 instance=ExtResource("2_21xkr")]
 position = Vector2(1702, 3995)
@@ -160,11 +159,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_pldf7")
 
-[node name="defult_passive_fish 1" parent="." unique_id=685842448 instance=ExtResource("8_ynf5e")]
-position = Vector2(721.99994, 721.99994)
-
 [node name="character" parent="." unique_id=1743987569 instance=ExtResource("1_jjgbg")]
-position = Vector2(-549, 565.00024)
+position = Vector2(-6316.9995, 5104.9995)
 
 [editable path="roam zones/shallows 1"]
 [editable path="roam zones/shallows 2"]

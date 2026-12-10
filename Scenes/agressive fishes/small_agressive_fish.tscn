@@ -1,22 +1,22 @@
 [gd_scene format=3 uid="uid://q6aqc7gp85hk"]
 
-[ext_resource type="Script" uid="uid://mp4edm6ivksf" path="res://Scripts/defult_agressive_fish.gd" id="1_7g4mq"]
-[ext_resource type="Texture2D" uid="uid://b35ixifqsy4m" path="res://Assets/pirhana_sheet.png" id="2_pxbhn"]
+[ext_resource type="Script" uid="uid://mp4edm6ivksf" path="res://Scripts/defult_agressive_fish.gd" id="1_nnhw3"]
+[ext_resource type="Texture2D" uid="uid://b35ixifqsy4m" path="res://Assets/pirhana_sheet.png" id="2_l5v6h"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vy6aq"]
-atlas = ExtResource("2_pxbhn")
+atlas = ExtResource("2_l5v6h")
 region = Rect2(123, 0, 41, 27)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pglai"]
-atlas = ExtResource("2_pxbhn")
+atlas = ExtResource("2_l5v6h")
 region = Rect2(82, 0, 41, 27)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_433u7"]
-atlas = ExtResource("2_pxbhn")
+atlas = ExtResource("2_l5v6h")
 region = Rect2(0, 0, 41, 27)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xab4r"]
-atlas = ExtResource("2_pxbhn")
+atlas = ExtResource("2_l5v6h")
 region = Rect2(41, 0, 41, 27)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_l6pnc"]
@@ -64,11 +64,10 @@ scale = Vector2(2.5, 2.5)
 motion_mode = 1
 wall_min_slide_angle = 0.5235988
 safe_margin = 0.2
-script = ExtResource("1_7g4mq")
+script = ExtResource("1_nnhw3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=166114444]
 sprite_frames = SubResource("SpriteFrames_l6pnc")
-animation = &"death"
 autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1717752322]
@@ -76,11 +75,9 @@ position = Vector2(-8, 2.4)
 shape = SubResource("CircleShape2D_op0a7")
 
 [node name="bite hitbox" type="Area2D" parent="." unique_id=931750647]
-position = Vector2(-2.4999995, 0.6249999)
-scale = Vector2(0.9999998, 0.9999998)
+position = Vector2(-8.75, 2.4249997)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="bite hitbox" unique_id=2044868588]
-position = Vector2(-5.5000033, 1.7750003)
 shape = SubResource("CircleShape2D_pldf7")
 
 [node name="detection zone" type="Area2D" parent="." unique_id=69054012]

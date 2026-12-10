@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 @export var hearts = 3
 @export var bite_damage: int = 1
+@export var bite_knockback: float = 520.0
 var isdead = false
 
 #chasing and roaming stuff
@@ -21,14 +22,35 @@ var stuckFlag = false
 #everything else
 var roam_zone = null
 var hit_cooldown = 0.0
-@export var knockbackforce: float = 500.0
+@export var knockback_taken: float = 500.0
 @export var player : Node2D
 @onready var nav_agent := $NavigationAgent2D as NavigationAgent2D
 @onready var detection_zone := $"detection zone" as Area2D
+@onready var body_shape := $CollisionShape2D as CollisionShape2D
+@onready var bite_hitbox := $"bite hitbox" as Area2D
+@onready var bite_hitbox_shape := $"bite hitbox/CollisionShape2D" as CollisionShape2D
+
+var sprite_pivot_y: float = 0.0
+var body_shape_base_y: float = 0.0
+var body_shape_base_rot: float = 0.0
+var bite_hitbox_base_y: float = 0.0
+var bite_hitbox_base_rot: float = 0.0
+var bite_shape_base_y: float = 0.0
+var bite_shape_base_rot: float = 0.0
 
 func _ready():
 	if not player: player = get_tree().get_first_node_in_group("player")
 	last_pos = global_position
+
+	sprite_pivot_y = $AnimatedSprite2D.position.y + ($AnimatedSprite2D.offset.y * $AnimatedSprite2D.scale.y if $AnimatedSprite2D.centered else 0.0)
+	body_shape_base_y = body_shape.position.y
+	body_shape_base_rot = body_shape.rotation
+	bite_hitbox_base_y = bite_hitbox.position.y
+	bite_hitbox_base_rot = bite_hitbox.rotation
+	bite_shape_base_y = bite_hitbox_shape.position.y
+	bite_shape_base_rot = bite_hitbox_shape.rotation
+
+	_update_flip_and_zones()
 
 	if has_node("Timer"):
 		$Timer.wait_time = max($Timer.wait_time, 0.25) + randf_range(0.0, 0.1)
@@ -57,8 +79,7 @@ func _physics_process(delta: float) -> void:
 		last_pos = global_position
 		var level_rot = PI if abs(wrapf(rotation, -PI, PI)) > PI / 2.0 else 0.0
 		rotation = lerp_angle(rotation, level_rot, 10.0 * delta)
-		$AnimatedSprite2D.flip_v = abs(wrapf(rotation, -PI, PI)) > PI / 2.0
-		detection_zone.global_rotation = 0.0
+		_update_flip_and_zones()
 		return
 
 	var was_inside_zone = roam_zone and roam_zone.clamp_point(global_position).is_equal_approx(global_position)
@@ -73,8 +94,7 @@ func _physics_process(delta: float) -> void:
 	if velocity.length() > 5.0:
 		var target_rot = wrapf(velocity.angle() - PI, -PI, PI) # -PI because sprite faces left by default
 		rotation = lerp_angle(rotation, target_rot, 12.0 * delta)
-	$AnimatedSprite2D.flip_v = abs(wrapf(rotation, -PI, PI)) > PI / 2.0
-	detection_zone.global_rotation = 0.0
+	_update_flip_and_zones()
 
 	# stuck handling
 	stuck_timer += delta
@@ -84,6 +104,23 @@ func _physics_process(delta: float) -> void:
 			makepath()
 		last_pos = global_position
 		stuck_timer = 0.0
+
+func _update_flip_and_zones() -> void:
+	var angle_abs = abs(wrapf(rotation, -PI, PI))
+	if angle_abs > PI / 2.0 + 0.15:
+		$AnimatedSprite2D.flip_v = true
+	elif angle_abs < PI / 2.0 - 0.15:
+		$AnimatedSprite2D.flip_v = false
+
+	var flip_sign = -1.0 if $AnimatedSprite2D.flip_v else 1.0
+	body_shape.position.y = sprite_pivot_y + (body_shape_base_y - sprite_pivot_y) * flip_sign
+	body_shape.rotation = body_shape_base_rot * flip_sign
+	bite_hitbox.position.y = sprite_pivot_y + (bite_hitbox_base_y - sprite_pivot_y) * flip_sign
+	bite_hitbox.rotation = bite_hitbox_base_rot * flip_sign
+	bite_hitbox_shape.position.y = bite_shape_base_y * flip_sign
+	bite_hitbox_shape.rotation = bite_shape_base_rot * flip_sign
+
+	detection_zone.global_rotation = 0.0
 
 func makepath() -> void:
 	# check if map loaded yet
@@ -120,7 +157,7 @@ func takehit(from_position: Vector2):
 	var knockbackdir = (global_position - from_position).normalized()
 	if knockbackdir == Vector2.ZERO:
 		knockbackdir = Vector2.UP
-	velocity = knockbackdir * knockbackforce
+	velocity = knockbackdir * knockback_taken
 	
 	if hearts <= 0:
 		die()
@@ -150,8 +187,7 @@ func _on_bite_hitbox_body_entered(body):
 
 	if body.is_in_group("player"):
 		$AnimatedSprite2D.play("bite")
-		global.playerishit = true
-		body.takebite(global_position)
+		body.takebite(global_position, bite_knockback)
 		await get_tree().create_timer(0.15).timeout
 		$AnimatedSprite2D.play("default")
 

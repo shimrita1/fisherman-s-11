@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dlwlans3snipm"]
 
-[ext_resource type="PackedScene" uid="uid://dxoo6qu62wrjh" path="res://Scenes/defult_passive_fish 1.tscn" id="1_wttdg"]
+[ext_resource type="PackedScene" uid="uid://dxoo6qu62wrjh" path="res://Scenes/passive fishes/defult_passive_fish 1.tscn" id="1_wttdg"]
 [ext_resource type="Texture2D" uid="uid://hmhcf7qgaa30" path="res://Assets/tropical_fish_var4_sheet.png" id="2_gk64q"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_duwgo"]
@@ -37,11 +37,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="defult_passive_fish 1" unique_id=685842448 instance=ExtResource("1_wttdg")]
+[node name="defult_passive_fish 4" unique_id=685842448 instance=ExtResource("1_wttdg")]
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1429358305]
 sprite_frames = SubResource("SpriteFrames_3htvt")
-animation = &"default"
-
-[node name="detection zone" parent="." index="2" unique_id=1055733040]
-visible = false

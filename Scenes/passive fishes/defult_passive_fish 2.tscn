@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cj1i7nyllahao"]
 
-[ext_resource type="PackedScene" uid="uid://dxoo6qu62wrjh" path="res://Scenes/defult_passive_fish 1.tscn" id="1_2d01t"]
+[ext_resource type="PackedScene" uid="uid://dxoo6qu62wrjh" path="res://Scenes/passive fishes/defult_passive_fish 1.tscn" id="1_2d01t"]
 [ext_resource type="Texture2D" uid="uid://c25n4buuoalr2" path="res://Assets/tropical_fish_var2_sheet.png" id="2_yqaip"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ypwh0"]
