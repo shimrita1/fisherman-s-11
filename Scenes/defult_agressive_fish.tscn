@@ -43,7 +43,7 @@ radius = 35.0
 height = 105.0
 
 [node name="defult fish 1" type="CharacterBody2D" unique_id=685842448 groups=["fish"]]
-scale = Vector2(3.2, 3.2)
+scale = Vector2(2.5, 2.5)
 motion_mode = 1
 wall_min_slide_angle = 0.5235988
 safe_margin = 0.2
@@ -51,7 +51,6 @@ script = ExtResource("1_7g4mq")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=166114444]
 sprite_frames = SubResource("SpriteFrames_l6pnc")
-animation = &"bite"
 autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1717752322]
