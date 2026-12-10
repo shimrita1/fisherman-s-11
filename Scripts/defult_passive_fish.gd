@@ -11,6 +11,7 @@ var speedFake = 100
 var isInLOS = false
 var is_chasing = false
 var last_chase_pos = Vector2.INF
+var flee_timer := 0.0
 
 #stuck checking stuff
 var stuck_timer = 0.0
@@ -46,6 +47,11 @@ func _physics_process(delta: float) -> void:
 		velocity = velocity.move_toward(Vector2.ZERO, 1500.0 * delta)
 		return
 
+	if isInLOS:
+		flee_timer = 1.5
+	elif flee_timer > 0.0:
+		flee_timer -= delta
+	
 	# resetting path if path is leading to 0, 0
 	if nav_agent.target_position == Vector2.ZERO:
 		nav_agent.target_position = global_position
@@ -56,7 +62,11 @@ func _physics_process(delta: float) -> void:
 		last_pos = global_position
 		var level_rot = PI if abs(wrapf(rotation, -PI, PI)) > PI / 2.0 else 0.0
 		rotation = lerp_angle(rotation, level_rot, 10.0 * delta)
-		$AnimatedSprite2D.flip_v = abs(wrapf(rotation, -PI, PI)) > PI / 2.0
+		var angle_abs = abs(wrapf(rotation, -PI, PI))
+		if angle_abs > PI / 2.0 + 0.15:
+			$AnimatedSprite2D.flip_v = true
+		elif angle_abs < PI / 2.0 - 0.15:
+			$AnimatedSprite2D.flip_v = false
 		detection_zone.global_rotation = 0.0
 		return
 
@@ -72,7 +82,11 @@ func _physics_process(delta: float) -> void:
 	if velocity.length() > 5.0:
 		var target_rot = wrapf(velocity.angle() - PI, -PI, PI) # -PI because sprite faces left by default
 		rotation = lerp_angle(rotation, target_rot, 12.0 * delta)
-	$AnimatedSprite2D.flip_v = abs(wrapf(rotation, -PI, PI)) > PI / 2.0
+	var angle_abs = abs(wrapf(rotation, -PI, PI))
+	if angle_abs > PI / 2.0 + 0.15:
+		$AnimatedSprite2D.flip_v = true
+	elif angle_abs < PI / 2.0 - 0.15:
+		$AnimatedSprite2D.flip_v = false
 	detection_zone.global_rotation = 0.0
 
 	# stuck handling
@@ -93,13 +107,13 @@ func makepath() -> void:
 		return
 
 #	check whether to run from the player or roam and the pathmaking
-	if isInLOS and player:
+	if (isInLOS or flee_timer > 0.0) and player:
 		speedFake = SPEED
-		if not is_chasing or stuckFlag or nav_agent.is_navigation_finished() or player.global_position.distance_to(last_chase_pos) > 24.0:
+		if not is_chasing or stuckFlag or nav_agent.is_navigation_finished() or player.global_position.distance_to(last_chase_pos) > 64.0:
 			is_chasing = true
 			last_chase_pos = player.global_position
 
-			var flee_dist = 800.0
+			var flee_dist = 400.0
 			var away_dir = (global_position - player.global_position).normalized()
 			if away_dir == Vector2.ZERO:
 				away_dir = Vector2.RIGHT

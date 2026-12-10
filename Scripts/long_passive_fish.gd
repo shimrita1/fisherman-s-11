@@ -10,7 +10,7 @@ func _physics_process(delta: float) -> void:
 	if dash_cooldown > 0.0:
 		dash_cooldown -= delta
 
-	if isdead or hit_cooldown > 0.0 or not isInLOS or not player:
+	if isdead or hit_cooldown > 0.0 or not (isInLOS or flee_timer > 0.0) or not player:
 		super(delta)
 		return
 
@@ -22,7 +22,6 @@ func _physics_process(delta: float) -> void:
 		dash_cooldown = dash_cooldown_time
 		rotation = wrapf(dash_dir.angle() - PI, -PI, PI)
 
-	# Glide to a stop between dashes
 	velocity = velocity.move_toward(Vector2.ZERO, dash_decceleration * delta)
 	move_and_slide()
 

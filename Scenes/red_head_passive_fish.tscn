@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://dxoo6qu62wrjh" path="res://Scenes/defult_passive_fish 1.tscn" id="1_exvpa"]
 [ext_resource type="Script" uid="uid://cp8nnlh48yxw7" path="res://Scripts/red_head_passive_fish.gd" id="2_0fe2w"]
 [ext_resource type="Texture2D" uid="uid://dt7226joteh6n" path="res://Assets/readhead_fish_sheet.png" id="2_p2yff"]
-[ext_resource type="Texture2D" uid="uid://ic5q8fj2gjgk" path="res://Assets/temps/gas particles temp.png" id="4_lw7lj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0fe2w"]
 atlas = ExtResource("2_p2yff")
@@ -42,19 +41,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_c58u2"]
 radius = 16.46639
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qnr33"]
-particle_flag_disable_z = true
-emission_shape_offset = Vector3(21.15, 5.855, 0)
-angle_min = 1.0728835e-05
-angle_max = 1.0728835e-05
-velocity_pivot = Vector3(0.045, 0, 0)
-spread = 0.0
-initial_velocity_max = 50.0
-anim_speed_max = 16.0
-
 [node name="defult_passive_fish 1" unique_id=685842448 instance=ExtResource("1_exvpa")]
 script = ExtResource("2_0fe2w")
-gas_cooldown_time = 0.5
+SPEED = 250
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1429358305]
 sprite_frames = SubResource("SpriteFrames_o8moc")
@@ -62,11 +51,3 @@ sprite_frames = SubResource("SpriteFrames_o8moc")
 [node name="CollisionShape2D" parent="." index="1" unique_id=1717752322]
 position = Vector2(3.9624991, 5.0249996)
 shape = SubResource("CircleShape2D_c58u2")
-
-[node name="NavigationAgent2D" parent="." index="3" unique_id=1002946835]
-debug_enabled = true
-
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." index="5" unique_id=24510324]
-scale = Vector2(0.9999998, 0.9999998)
-texture = ExtResource("4_lw7lj")
-process_material = SubResource("ParticleProcessMaterial_qnr33")
