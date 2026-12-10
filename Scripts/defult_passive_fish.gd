@@ -166,7 +166,7 @@ func die():
 	collision_layer = 0
 	isdead = true
 
-	$AnimatedSprite2D.stop()
+	$AnimatedSprite2D.play("death")
 	$AnimatedSprite2D.modulate = Color("434343")
 	
 	var tween = create_tween().set_parallel(true)

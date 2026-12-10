@@ -90,8 +90,9 @@ func punch() -> void:
 
 	$"puch area2d".process_mode = $"puch area2d".PROCESS_MODE_INHERIT
 	sprite.play("punch")
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.05).timeout
 	$"puch area2d".process_mode = $"puch area2d".PROCESS_MODE_DISABLED
+	await get_tree().create_timer(0.25).timeout
 	is_punching = false
 
 func takebite(from_position: Vector2):

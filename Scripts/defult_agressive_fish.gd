@@ -131,7 +131,7 @@ func die():
 	collision_layer = 0
 	isdead = true
 
-	$AnimatedSprite2D.stop()
+	$AnimatedSprite2D.play("death")
 	$AnimatedSprite2D.modulate = Color("434343")
 	
 	var tween = create_tween().set_parallel(true)
@@ -146,8 +146,11 @@ func _on_bite_hitbox_body_entered(body):
 		return
 
 	if body.is_in_group("player"):
+		$AnimatedSprite2D.play("bite")
 		global.playerishit = true
 		body.takebite(global_position)
+		await get_tree().create_timer(0.15).timeout
+		$AnimatedSprite2D.play("default")
 
 func _on_timer_timeout():
 	makepath()

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://11low4chnx7u"
-path="res://.godot/imported/fisherman.png-3cfafb1947d69abdef7b6950e91660a9.ctex"
+uid="uid://cc52h0mx5ab6m"
+path="res://.godot/imported/Sprite-0007.png-f3d978cc924262188deb817ab9cddb2a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/fisherman.png"
-dest_files=["res://.godot/imported/fisherman.png-3cfafb1947d69abdef7b6950e91660a9.ctex"]
+source_file="res://Assets/temps/Sprite-0007.png"
+dest_files=["res://.godot/imported/Sprite-0007.png-f3d978cc924262188deb817ab9cddb2a.ctex"]
 
 [params]
 

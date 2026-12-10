@@ -1,10 +1,28 @@
 [gd_scene format=3 uid="uid://q6aqc7gp85hk"]
 
 [ext_resource type="Script" uid="uid://mp4edm6ivksf" path="res://Scripts/defult_agressive_fish.gd" id="1_7g4mq"]
-[ext_resource type="Texture2D" uid="uid://cidlxfnjqh2y0" path="res://Assets/passivefishtemp.png" id="2_7g4mq"]
+[ext_resource type="Texture2D" uid="uid://cidlxfnjqh2y0" path="res://Assets/temps/passivefishtemp.png" id="2_7g4mq"]
+[ext_resource type="Texture2D" uid="uid://div8j62fw4hkc" path="res://Assets/temps/agressivefishtempdeath.png" id="2_ta0tk"]
+[ext_resource type="Texture2D" uid="uid://b1uoxmg7gdc1i" path="res://Assets/temps/agressivefishtempbite.png" id="2_w2ctc"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_l6pnc"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_w2ctc")
+}],
+"loop": 0,
+"name": &"bite",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ta0tk")
+}],
+"loop": 1,
+"name": &"death",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("2_7g4mq")
@@ -33,6 +51,8 @@ script = ExtResource("1_7g4mq")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=166114444]
 sprite_frames = SubResource("SpriteFrames_l6pnc")
+animation = &"bite"
+autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1717752322]
 position = Vector2(-2.5, 0.625)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6fo3nil8nyqt"
-path="res://.godot/imported/scooba man.png-8fd0faeb363872e8d803266ff449af84.ctex"
+uid="uid://11low4chnx7u"
+path="res://.godot/imported/fisherman.png-ac2b6a729970aaffb7fb8de7c537cdab.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/scooba man.png"
-dest_files=["res://.godot/imported/scooba man.png-8fd0faeb363872e8d803266ff449af84.ctex"]
+source_file="res://Assets/temps/fisherman.png"
+dest_files=["res://.godot/imported/fisherman.png-ac2b6a729970aaffb7fb8de7c537cdab.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cc52h0mx5ab6m"
-path="res://.godot/imported/Sprite-0007.png-25a2fcb11b4be6a91b615d341b865cdb.ctex"
+uid="uid://cidlxfnjqh2y0"
+path="res://.godot/imported/passivefishtemp.png-48057ef1db73d40c0ba3f6f28f56676b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprite-0007.png"
-dest_files=["res://.godot/imported/Sprite-0007.png-25a2fcb11b4be6a91b615d341b865cdb.ctex"]
+source_file="res://Assets/temps/passivefishtemp.png"
+dest_files=["res://.godot/imported/passivefishtemp.png-48057ef1db73d40c0ba3f6f28f56676b.ctex"]
 
 [params]
 

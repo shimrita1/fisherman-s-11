@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://duecn7ao8x1fd"
-path="res://.godot/imported/tilemap temp.png-a812f90bb6df4940a0a7f93afcb1a15b.ctex"
+uid="uid://div8j62fw4hkc"
+path="res://.godot/imported/agressivefishtempdeath.png-03ce3a64d03fd013f0d9c5558e7ba352.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/tilemap temp.png"
-dest_files=["res://.godot/imported/tilemap temp.png-a812f90bb6df4940a0a7f93afcb1a15b.ctex"]
+source_file="res://Assets/temps/agressivefishtempdeath.png"
+dest_files=["res://.godot/imported/agressivefishtempdeath.png-03ce3a64d03fd013f0d9c5558e7ba352.ctex"]
 
 [params]
 
