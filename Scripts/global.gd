@@ -2,9 +2,9 @@ extends Node
 
 var died = false
 var hp = 100.0
-var oxygen = 20.0
+var oxygen = 200.0
 
 func resetgame():
 	died = false
 	hp = 100.0
-	oxygen = 20
+	oxygen = 200
