@@ -33,13 +33,14 @@ func _physics_process(delta):
 
 	if punch_cooldown > 0.0:
 		punch_cooldown -= delta
+	
+	if global.oxygen >= 0.0:
+		global.oxygen -= delta
+	
+	deadcheck()
 
 	if Input.is_action_just_released("punch") and not is_punching and punch_cooldown <= 0:
 		punch()
-
-	if global.hp <= 0.0:
-		global.died = true
-		get_tree().change_scene_to_file("res://Scenes/death_screen.tscn")
 
 	if is_punching:
 		velocity = velocity.lerp(Vector2.ZERO, deceleration * delta)
@@ -118,6 +119,15 @@ func takebite(from_position: Vector2, knockback: float = 520.0, damage: float = 
 	$AnimatedSprite2D.modulate = Color("ff4d3c")
 	await get_tree().create_timer(0.15).timeout
 	$AnimatedSprite2D.modulate = Color.WHITE
+
+func deadcheck():
+	if global.hp <= 0.0:
+		global.died = true
+	elif global.oxygen <= 0.0:
+		global.died = true
+
+	if global.died:
+		get_tree().change_scene_to_file("res://Scenes/death_screen.tscn")
 
 func _on_puch_area_2d_body_entered(body):
 	if body.is_in_group("fish"):

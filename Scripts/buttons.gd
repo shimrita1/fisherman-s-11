@@ -20,4 +20,5 @@ func _update_tint() -> void:
 		self_modulate = normal_color
 
 func _on_back_to_shop_pressed():
+	global.resetgame()
 	get_tree().change_scene_to_file("res://Scenes/main.tscn")

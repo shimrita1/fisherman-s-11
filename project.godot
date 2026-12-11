@@ -18,6 +18,7 @@ config/icon="res://Assets/temps/icon.svg"
 [autoload]
 
 global="*uid://bty1xx7hpc2f5"
+SceneTransition="*uid://7kvaksj2uigt"
 
 [display]
 

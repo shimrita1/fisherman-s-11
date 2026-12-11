@@ -161,7 +161,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_pldf7")
 
 [node name="character" parent="." unique_id=1743987569 instance=ExtResource("1_jjgbg")]
-position = Vector2(-422.00003, 679)
+position = Vector2(-959, 628)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1272971442]
 script = ExtResource("9_ynf5e")
@@ -177,6 +177,20 @@ offset_bottom = -33.0
 grow_vertical = 0
 layout_direction = 2
 theme_override_font_sizes/font_size = 64
+text = "hp: "
+
+[node name="oxygen" type="Label" parent="CanvasLayer" unique_id=262445346]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 35.0
+offset_top = -202.0
+offset_right = 291.0
+offset_bottom = -109.0
+grow_vertical = 0
+layout_direction = 2
+theme_override_font_sizes/font_size = 64
+text = "oxygen: "
 
 [editable path="roam zones/shallows 1"]
 [editable path="roam zones/shallows 2"]

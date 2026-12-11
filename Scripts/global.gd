@@ -1,4 +1,10 @@
 extends Node
 
 var died = false
-var hp = 100
+var hp = 100.0
+var oxygen = 20.0
+
+func resetgame():
+	died = false
+	hp = 100.0
+	oxygen = 20
