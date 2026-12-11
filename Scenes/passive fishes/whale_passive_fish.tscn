@@ -39,7 +39,7 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5ud7r"]
 radius = 25.199997
-height = 112.0
+height = 73.600006
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2arni"]
 radius = 130.0
@@ -61,7 +61,7 @@ sprite_frames = SubResource("SpriteFrames_cwf36")
 autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1717752322]
-position = Vector2(67.600006, -10.8)
+position = Vector2(92.40002, -10.799999)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_5ud7r")
 

@@ -5,71 +5,290 @@
 [ext_resource type="PackedScene" uid="uid://dgj06fq81q1id" path="res://Scenes/roam_zone.tscn" id="2_21xkr"]
 [ext_resource type="PackedScene" uid="uid://q6aqc7gp85hk" path="res://Scenes/agressive fishes/small_agressive_fish.tscn" id="2_bo1nx"]
 [ext_resource type="Script" uid="uid://sf0nkm1bpnfa" path="res://Scripts/fish_spawn_entry.gd" id="3_21xkr"]
+[ext_resource type="PackedScene" uid="uid://c0vbckvfsa1kr" path="res://Scenes/passive fishes/kaspion_leader_passive_fish.tscn" id="4_hptm8"]
 [ext_resource type="PackedScene" uid="uid://dxoo6qu62wrjh" path="res://Scenes/passive fishes/defult_passive_fish 1.tscn" id="4_kry3j"]
 [ext_resource type="PackedScene" uid="uid://cbdghbbltcx75" path="res://Scenes/passive fishes/long_passive_fish.tscn" id="5_344ge"]
+[ext_resource type="PackedScene" uid="uid://cj1i7nyllahao" path="res://Scenes/passive fishes/defult_passive_fish 2.tscn" id="6_6iyac"]
 [ext_resource type="Shader" uid="uid://gakbfpu35xw5" path="res://others/water.gdshader" id="7_6bp64"]
+[ext_resource type="PackedScene" uid="uid://wfhaobu0m46v" path="res://Scenes/passive fishes/defult_passive_fish_3.tscn" id="7_fdnlq"]
+[ext_resource type="PackedScene" uid="uid://dlwlans3snipm" path="res://Scenes/passive fishes/defult_passive_fish_4.tscn" id="8_jkdf5"]
+[ext_resource type="PackedScene" uid="uid://dvyfewmx6x708" path="res://Scenes/agressive fishes/big_agressive_fish.tscn" id="9_h1bgf"]
 [ext_resource type="Script" uid="uid://ptl57aq6hrxq" path="res://Scripts/canvas_layer.gd" id="9_ynf5e"]
+[ext_resource type="PackedScene" uid="uid://gi5ipxtw7eyi" path="res://Scenes/passive fishes/whale_passive_fish.tscn" id="10_b3802"]
+[ext_resource type="PackedScene" uid="uid://cnoa3xe2uo8ig" path="res://Scenes/passive fishes/red_head_passive_fish.tscn" id="10_fdnlq"]
+[ext_resource type="PackedScene" uid="uid://ba55yam10btyr" path="res://Scenes/agressive fishes/medium_agressive_fish.tscn" id="10_wsu2k"]
 
 [sub_resource type="Resource" id="Resource_kry3j"]
 script = ExtResource("3_21xkr")
-fish_scene = ExtResource("4_kry3j")
+fish_scene = ExtResource("4_hptm8")
+max_count = 1
 metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
 
-[sub_resource type="Resource" id="Resource_6bp64"]
+[sub_resource type="Resource" id="Resource_wsu2k"]
 script = ExtResource("3_21xkr")
-fish_scene = ExtResource("4_kry3j")
-max_count = 6
-metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
-
-[sub_resource type="Resource" id="Resource_yifll"]
-script = ExtResource("3_21xkr")
-fish_scene = ExtResource("5_344ge")
-max_count = 6
-metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
-
-[sub_resource type="Resource" id="Resource_344ge"]
-script = ExtResource("3_21xkr")
-fish_scene = ExtResource("4_kry3j")
+fish_scene = ExtResource("7_fdnlq")
 max_count = 2
 metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
 
-[sub_resource type="Resource" id="Resource_jkdf5"]
+[sub_resource type="Resource" id="Resource_k12tt"]
 script = ExtResource("3_21xkr")
-fish_scene = ExtResource("2_bo1nx")
-max_count = 4
+fish_scene = ExtResource("8_jkdf5")
+max_count = 1
 metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
 
-[sub_resource type="Resource" id="Resource_oik77"]
+[sub_resource type="Resource" id="Resource_h1bgf"]
 script = ExtResource("3_21xkr")
 fish_scene = ExtResource("4_kry3j")
 max_count = 1
 metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
 
-[sub_resource type="Resource" id="Resource_rflg3"]
+[sub_resource type="Resource" id="Resource_b3802"]
 script = ExtResource("3_21xkr")
-fish_scene = ExtResource("2_bo1nx")
-max_count = 4
+fish_scene = ExtResource("6_6iyac")
 metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
 
-[sub_resource type="Resource" id="Resource_hptm8"]
+[sub_resource type="Resource" id="Resource_6bp64"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("4_hptm8")
+max_count = 2
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_hibaj"]
 script = ExtResource("3_21xkr")
 fish_scene = ExtResource("4_kry3j")
+max_count = 2
 metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
 
-[sub_resource type="Resource" id="Resource_d1ilt"]
+[sub_resource type="Resource" id="Resource_pdsj5"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("6_6iyac")
+max_count = 1
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_ee4r6"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("7_fdnlq")
+max_count = 1
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_fevyy"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("8_jkdf5")
+max_count = 2
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_gsvbx"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("9_h1bgf")
+max_count = 1
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_bv80c"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("10_b3802")
+max_count = 1
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_ptfg5"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("10_fdnlq")
+max_count = 2
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_2daye"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("7_fdnlq")
+max_count = 1
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_1semv"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("6_6iyac")
+max_count = 1
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_jut3y"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("9_h1bgf")
+max_count = 1
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_v2nl5"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("10_b3802")
+max_count = 2
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_dmskm"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("5_344ge")
+max_count = 1
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_xdkp6"]
 script = ExtResource("3_21xkr")
 fish_scene = ExtResource("2_bo1nx")
-max_count = 4
+max_count = 2
 metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
 
-[sub_resource type="Resource" id="Resource_6iyac"]
+[sub_resource type="Resource" id="Resource_54nrm"]
 script = ExtResource("3_21xkr")
 fish_scene = ExtResource("4_kry3j")
+max_count = 1
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_55jeb"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("8_jkdf5")
+max_count = 2
 metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
 
 [sub_resource type="Resource" id="Resource_fdnlq"]
 script = ExtResource("3_21xkr")
+fish_scene = ExtResource("10_wsu2k")
+max_count = 1
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_6vcvc"]
+script = ExtResource("3_21xkr")
 fish_scene = ExtResource("2_bo1nx")
+max_count = 2
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_7k868"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("10_fdnlq")
+max_count = 1
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_hpc6h"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("5_344ge")
+max_count = 2
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_kltya"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("6_6iyac")
+max_count = 2
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_e08e2"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("8_jkdf5")
+max_count = 2
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_o26vq"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("2_bo1nx")
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_neg2b"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("10_wsu2k")
+max_count = 1
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_nglot"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("5_344ge")
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_7q271"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("10_fdnlq")
+max_count = 1
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_ew37m"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("7_fdnlq")
+max_count = 2
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_2pplh"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("4_kry3j")
+max_count = 2
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_r33sp"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("4_hptm8")
+max_count = 1
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_jwpg7"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("10_fdnlq")
+max_count = 2
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_536cc"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("2_bo1nx")
+max_count = 2
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_aqgau"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("4_kry3j")
+max_count = 1
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_8cuat"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("6_6iyac")
+max_count = 2
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_o1aky"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("7_fdnlq")
+max_count = 1
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_kwxat"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("8_jkdf5")
+max_count = 2
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_gt3je"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("2_bo1nx")
+max_count = 2
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_3pmx8"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("10_fdnlq")
+max_count = 1
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_u50mg"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("4_kry3j")
+max_count = 1
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_cbgmd"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("6_6iyac")
+max_count = 1
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_1w6v2"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("7_fdnlq")
+max_count = 2
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_ueoa1"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("8_jkdf5")
+max_count = 1
 metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6bp64"]
@@ -89,7 +308,7 @@ visible = false
 
 [node name="shallows 1" parent="roam zones" unique_id=430781218 instance=ExtResource("2_21xkr")]
 position = Vector2(-2499, 1433)
-fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_kry3j")])
+fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_kry3j"), SubResource("Resource_wsu2k"), SubResource("Resource_k12tt"), SubResource("Resource_h1bgf"), SubResource("Resource_b3802")])
 spawn_interval = 3.0
 
 [node name="CollisionPolygon2D" parent="roam zones/shallows 1" index="0" unique_id=1812772389]
@@ -99,17 +318,18 @@ polygon = PackedVector2Array(951.6874, 593.7721, -718.5027, 1248.3162, -1079.804
 
 [node name="shallows 2" parent="roam zones" unique_id=439912993 instance=ExtResource("2_21xkr")]
 position = Vector2(3001, 1066)
-fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_6bp64"), SubResource("Resource_yifll")])
+fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_6bp64"), SubResource("Resource_hibaj"), SubResource("Resource_pdsj5"), SubResource("Resource_ee4r6"), SubResource("Resource_fevyy")])
 spawn_interval = 4.0
 
 [node name="CollisionPolygon2D" parent="roam zones/shallows 2" index="0" unique_id=1812772389]
 position = Vector2(42.5, 134)
-polygon = PackedVector2Array(-3084.5, 1634, 1918.5, 1634, 1793.5, -1123, -3093.5, -1246)
+polygon = PackedVector2Array(-3115.5, 436, 1782.5, 352, 1793.5, -1123, -3093.5, -1246)
 
 [node name="deep ocean 1" parent="roam zones" unique_id=369625416 instance=ExtResource("2_21xkr")]
-position = Vector2(-5303, 6705)
-fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_344ge"), SubResource("Resource_jkdf5")])
+position = Vector2(-5336, 6705)
+fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_gsvbx"), SubResource("Resource_bv80c"), SubResource("Resource_ptfg5"), SubResource("Resource_2daye"), SubResource("Resource_1semv")])
 spawn_interval = 6.0
+offscreen_margin = 200.0
 
 [node name="CollisionPolygon2D" parent="roam zones/deep ocean 1" index="0" unique_id=1812772389]
 position = Vector2(1100.5, 128.5)
@@ -117,7 +337,8 @@ polygon = PackedVector2Array(2576.5, -1240.5, 1882.5, -785.5, -3599.5, -785.5, -
 
 [node name="deep ocean 2" parent="roam zones" unique_id=774360121 instance=ExtResource("2_21xkr")]
 position = Vector2(-5205, 6596)
-fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_oik77"), SubResource("Resource_rflg3")])
+fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_jut3y"), SubResource("Resource_v2nl5"), SubResource("Resource_dmskm"), SubResource("Resource_xdkp6"), SubResource("Resource_54nrm"), SubResource("Resource_55jeb")])
+offscreen_margin = 200.0
 
 [node name="CollisionPolygon2D" parent="roam zones/deep ocean 2" index="0" unique_id=1812772389]
 position = Vector2(35.814392, 689.08636)
@@ -126,8 +347,9 @@ polygon = PackedVector2Array(140.2923, -7.3394165, 145.29832, -22.870926, 110.41
 
 [node name="caves" parent="roam zones" unique_id=1601196967 instance=ExtResource("2_21xkr")]
 position = Vector2(-4442, 4311)
-fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_hptm8"), SubResource("Resource_d1ilt")])
+fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_fdnlq"), SubResource("Resource_6vcvc"), SubResource("Resource_7k868"), SubResource("Resource_hpc6h"), SubResource("Resource_kltya"), SubResource("Resource_e08e2")])
 spawn_interval = 3.0
+offscreen_margin = 120.0
 
 [node name="CollisionPolygon2D" parent="roam zones/caves" index="0" unique_id=1812772389]
 position = Vector2(682.5, -87.5)
@@ -135,16 +357,251 @@ polygon = PackedVector2Array(2091.5, -2153.5, 2325.5, -2902.5, 3428.5, -2883.5, 
 
 [node name="the in between" parent="roam zones" unique_id=772338130 instance=ExtResource("2_21xkr")]
 position = Vector2(1702, 3995)
-fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_6iyac"), SubResource("Resource_fdnlq")])
+fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_o26vq"), SubResource("Resource_neg2b"), SubResource("Resource_nglot"), SubResource("Resource_7q271"), SubResource("Resource_ew37m"), SubResource("Resource_2pplh")])
 spawn_interval = 3.0
+offscreen_margin = 120.0
 
 [node name="CollisionPolygon2D" parent="roam zones/the in between" index="0" unique_id=1812772389]
 position = Vector2(1425, 41.375)
 polygon = PackedVector2Array(-3453, -1187.375, 1949, -1155.375, 1841, 514.625, -5324, 296.625)
 
+[node name="below and before" parent="roam zones" unique_id=1132831208 instance=ExtResource("2_21xkr")]
+fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_r33sp"), SubResource("Resource_jwpg7"), SubResource("Resource_536cc"), SubResource("Resource_aqgau"), SubResource("Resource_8cuat"), SubResource("Resource_o1aky"), SubResource("Resource_kwxat")])
+offscreen_margin = 100.0
+
+[node name="CollisionPolygon2D" parent="roam zones/below and before" index="0" unique_id=1812772389]
+position = Vector2(-1, 19)
+polygon = PackedVector2Array(-1476, 6526, 67, 6564, 2138, 6551, 1624, 6000, 265, 5766, -915, 5976, -2223, 6046)
+
+[node name="sub shallow" parent="roam zones" unique_id=991250431 instance=ExtResource("2_21xkr")]
+fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_gt3je"), SubResource("Resource_3pmx8"), SubResource("Resource_u50mg"), SubResource("Resource_cbgmd"), SubResource("Resource_1w6v2"), SubResource("Resource_ueoa1")])
+offscreen_margin = 100.0
+
+[node name="CollisionPolygon2D" parent="roam zones/sub shallow" index="0" unique_id=1812772389]
+position = Vector2(1356.9999, 2086)
+scale = Vector2(7.485887, 17.517044)
+polygon = PackedVector2Array(494.93127, 42.986694, 447.10797, -26.545578, -189.28949, -23.462868, -202.91513, 41.787872)
+
 [node name="fishes" type="Node2D" parent="." unique_id=1798597427]
 
+[node name="kaspion_leader_passive_fish" parent="fishes" unique_id=1763518422 instance=ExtResource("4_hptm8")]
+position = Vector2(-2563, 487)
+
+[node name="defult_passive_fish 1" parent="fishes" unique_id=595622124 instance=ExtResource("4_kry3j")]
+position = Vector2(-2248, 1156)
+
+[node name="defult_passive_fish 3" parent="fishes" unique_id=1212485075 instance=ExtResource("7_fdnlq")]
+position = Vector2(-2977, 1353)
+
+[node name="defult_passive_fish 4" parent="fishes" unique_id=1521031268 instance=ExtResource("7_fdnlq")]
+position = Vector2(-2597, 1615)
+
+[node name="defult_passive_fish 5" parent="fishes" unique_id=878583987 instance=ExtResource("8_jkdf5")]
+position = Vector2(-2813, 2014)
+
+[node name="defult_passive_fish 2" parent="fishes" unique_id=1860508240 instance=ExtResource("6_6iyac")]
+position = Vector2(-2878, 924)
+
+[node name="defult_passive_fish 6" parent="fishes" unique_id=17433722 instance=ExtResource("6_6iyac")]
+position = Vector2(-2187, 844)
+
+[node name="defult_passive_fish 7" parent="fishes" unique_id=74878736 instance=ExtResource("6_6iyac")]
+position = Vector2(-3075, 199)
+
+[node name="kaspion_leader_passive_fish2" parent="fishes" unique_id=1434975531 instance=ExtResource("4_hptm8")]
+position = Vector2(3407, 845)
+
+[node name="kaspion_leader_passive_fish3" parent="fishes" unique_id=1414977844 instance=ExtResource("4_hptm8")]
+position = Vector2(558, 445)
+
+[node name="defult_passive_fish 8" parent="fishes" unique_id=2145269338 instance=ExtResource("4_kry3j")]
+position = Vector2(856, 1208)
+
+[node name="defult_passive_fish 9" parent="fishes" unique_id=327542444 instance=ExtResource("4_kry3j")]
+position = Vector2(1844, 606)
+
+[node name="defult_passive_fish 10" parent="fishes" unique_id=715963315 instance=ExtResource("6_6iyac")]
+position = Vector2(1697, 1024)
+
+[node name="defult_passive_fish 11" parent="fishes" unique_id=137326166 instance=ExtResource("7_fdnlq")]
+position = Vector2(4004, 1079)
+
+[node name="defult_passive_fish 12" parent="fishes" unique_id=1149615237 instance=ExtResource("8_jkdf5")]
+position = Vector2(2897, 762)
+
+[node name="defult_passive_fish 13" parent="fishes" unique_id=1463945333 instance=ExtResource("8_jkdf5")]
+position = Vector2(1206, 220)
+
+[node name="small_agressive_fish" parent="fishes" unique_id=1734858342 instance=ExtResource("2_bo1nx")]
+position = Vector2(825, 2103)
+
+[node name="small_agressive_fish2" parent="fishes" unique_id=1891580987 instance=ExtResource("2_bo1nx")]
+position = Vector2(2406, 2035)
+
+[node name="red_head_passive_fish" parent="fishes" unique_id=2095737300 instance=ExtResource("10_fdnlq")]
+position = Vector2(724, 2439)
+
+[node name="defult_passive_fish 14" parent="fishes" unique_id=248427865 instance=ExtResource("4_kry3j")]
+position = Vector2(1155, 2479)
+
+[node name="defult_passive_fish 15" parent="fishes" unique_id=1877886837 instance=ExtResource("6_6iyac")]
+position = Vector2(2305, 2432)
+
+[node name="defult_passive_fish 16" parent="fishes" unique_id=1157693176 instance=ExtResource("7_fdnlq")]
+position = Vector2(4276, 2082)
+
+[node name="defult_passive_fish 17" parent="fishes" unique_id=1952711339 instance=ExtResource("7_fdnlq")]
+position = Vector2(2850.0002, 2405)
+
+[node name="defult_passive_fish 18" parent="fishes" unique_id=1135728563 instance=ExtResource("8_jkdf5")]
+position = Vector2(3717, 2648.0002)
+
+[node name="medium_agressive_fish" parent="fishes" unique_id=816896547 instance=ExtResource("10_wsu2k")]
+position = Vector2(-4362, 3475)
+
+[node name="small_agressive_fish3" parent="fishes" unique_id=1404260247 instance=ExtResource("2_bo1nx")]
+position = Vector2(-1447.9999, 2029)
+
+[node name="small_agressive_fish4" parent="fishes" unique_id=769551193 instance=ExtResource("2_bo1nx")]
+position = Vector2(-2424, 3145)
+
+[node name="red_head_passive_fish2" parent="fishes" unique_id=146312125 instance=ExtResource("10_fdnlq")]
+position = Vector2(-944, 1773)
+
+[node name="long_passive_fish" parent="fishes" unique_id=1983642383 instance=ExtResource("5_344ge")]
+position = Vector2(-1328, 3165)
+
+[node name="long_passive_fish2" parent="fishes" unique_id=1461561994 instance=ExtResource("5_344ge")]
+position = Vector2(-3151, 3616)
+
+[node name="defult_passive_fish 19" parent="fishes" unique_id=1635807832 instance=ExtResource("6_6iyac")]
+position = Vector2(-3662, 3340)
+
+[node name="defult_passive_fish 20" parent="fishes" unique_id=713912293 instance=ExtResource("6_6iyac")]
+position = Vector2(-2115, 2688)
+
+[node name="defult_passive_fish 21" parent="fishes" unique_id=38959713 instance=ExtResource("6_6iyac")]
+position = Vector2(-2666, 3650)
+
+[node name="defult_passive_fish 22" parent="fishes" unique_id=1341937935 instance=ExtResource("6_6iyac")]
+position = Vector2(-2841, 3038)
+
+[node name="small_agressive_fish5" parent="fishes" unique_id=920250084 instance=ExtResource("2_bo1nx")]
+position = Vector2(-408, 3533)
+
+[node name="small_agressive_fish6" parent="fishes" unique_id=1388046821 instance=ExtResource("2_bo1nx")]
+position = Vector2(2505.0002, 3371.0002)
+
+[node name="small_agressive_fish7" parent="fishes" unique_id=1906443719 instance=ExtResource("2_bo1nx")]
+position = Vector2(3965, 3129)
+
+[node name="medium_agressive_fish2" parent="fishes" unique_id=2125629752 instance=ExtResource("10_wsu2k")]
+position = Vector2(514, 4064)
+
+[node name="long_passive_fish3" parent="fishes" unique_id=96181862 instance=ExtResource("5_344ge")]
+position = Vector2(177, 3257)
+
+[node name="long_passive_fish4" parent="fishes" unique_id=721251665 instance=ExtResource("5_344ge")]
+position = Vector2(1281, 3916)
+
+[node name="long_passive_fish5" parent="fishes" unique_id=1217845255 instance=ExtResource("5_344ge")]
+position = Vector2(2741, 3903)
+
+[node name="red_head_passive_fish3" parent="fishes" unique_id=1334780824 instance=ExtResource("10_fdnlq")]
+position = Vector2(2028, 3983)
+
+[node name="defult_passive_fish 23" parent="fishes" unique_id=730393699 instance=ExtResource("7_fdnlq")]
+position = Vector2(763, 3546)
+
+[node name="defult_passive_fish 24" parent="fishes" unique_id=724577523 instance=ExtResource("7_fdnlq")]
+position = Vector2(3238, 3102)
+
+[node name="defult_passive_fish 25" parent="fishes" unique_id=1051498191 instance=ExtResource("4_kry3j")]
+position = Vector2(77, 3768)
+
+[node name="defult_passive_fish 26" parent="fishes" unique_id=1718238468 instance=ExtResource("4_kry3j")]
+position = Vector2(4140, 3701)
+
+[node name="kaspion_leader_passive_fish4" parent="fishes" unique_id=1030965838 instance=ExtResource("4_hptm8")]
+position = Vector2(-236, 6143)
+
+[node name="red_head_passive_fish4" parent="fishes" unique_id=235765632 instance=ExtResource("10_fdnlq")]
+position = Vector2(-1211, 6168)
+
+[node name="red_head_passive_fish5" parent="fishes" unique_id=1228864448 instance=ExtResource("10_fdnlq")]
+position = Vector2(1406, 6179.0005)
+
+[node name="small_agressive_fish8" parent="fishes" unique_id=639573489 instance=ExtResource("2_bo1nx")]
+position = Vector2(-1451, 6246)
+
+[node name="small_agressive_fish9" parent="fishes" unique_id=1716299638 instance=ExtResource("2_bo1nx")]
+position = Vector2(1587, 6332)
+
+[node name="defult_passive_fish 27" parent="fishes" unique_id=1903605982 instance=ExtResource("4_kry3j")]
+position = Vector2(-1009, 6266)
+
+[node name="defult_passive_fish 28" parent="fishes" unique_id=382438496 instance=ExtResource("6_6iyac")]
+position = Vector2(-590, 6200)
+
+[node name="defult_passive_fish 29" parent="fishes" unique_id=1327927005 instance=ExtResource("6_6iyac")]
+position = Vector2(994, 6121)
+
+[node name="defult_passive_fish 30" parent="fishes" unique_id=466768892 instance=ExtResource("7_fdnlq")]
+position = Vector2(326, 5947)
+
+[node name="defult_passive_fish 31" parent="fishes" unique_id=256428191 instance=ExtResource("8_jkdf5")]
+position = Vector2(124, 6078)
+
+[node name="defult_passive_fish 32" parent="fishes" unique_id=241078900 instance=ExtResource("8_jkdf5")]
+position = Vector2(726, 6195)
+
+[node name="big_agressive_fish" parent="fishes" unique_id=685842448 instance=ExtResource("9_h1bgf")]
+position = Vector2(-3137, 6749)
+
+[node name="whale_passive_fish" parent="fishes" unique_id=1485257056 instance=ExtResource("10_b3802")]
+position = Vector2(-6877.0005, 6593.0005)
+
+[node name="whale_passive_fish2" parent="fishes" unique_id=1905173773 instance=ExtResource("10_b3802")]
+position = Vector2(-4835, 7659)
+
+[node name="long_passive_fish7" parent="fishes" unique_id=2027511010 instance=ExtResource("5_344ge")]
+position = Vector2(-2354, 6501)
+
+[node name="defult_passive_fish 33" parent="fishes" unique_id=813114761 instance=ExtResource("4_kry3j")]
+position = Vector2(-4239, 7133)
+
+[node name="defult_passive_fish 34" parent="fishes" unique_id=662540253 instance=ExtResource("8_jkdf5")]
+position = Vector2(-6557, 7126)
+
+[node name="defult_passive_fish 35" parent="fishes" unique_id=502623281 instance=ExtResource("8_jkdf5")]
+position = Vector2(-6123, 7860)
+
+[node name="small_agressive_fish10" parent="fishes" unique_id=1346701131 instance=ExtResource("2_bo1nx")]
+position = Vector2(-6413, 7523)
+
+[node name="small_agressive_fish11" parent="fishes" unique_id=1790445076 instance=ExtResource("2_bo1nx")]
+position = Vector2(-3866, 6672)
+
+[node name="big_agressive_fish2" parent="fishes" unique_id=1763190731 instance=ExtResource("9_h1bgf")]
+position = Vector2(-6348, 5465)
+
+[node name="whale_passive_fish3" parent="fishes" unique_id=1722171848 instance=ExtResource("10_b3802")]
+position = Vector2(-4380, 5326)
+
+[node name="red_head_passive_fish6" parent="fishes" unique_id=1493566129 instance=ExtResource("10_fdnlq")]
+position = Vector2(-2906, 5743)
+
+[node name="red_head_passive_fish7" parent="fishes" unique_id=1003355414 instance=ExtResource("10_fdnlq")]
+position = Vector2(-6848, 5793)
+
+[node name="defult_passive_fish 36" parent="fishes" unique_id=1188360429 instance=ExtResource("7_fdnlq")]
+position = Vector2(-5920, 5059)
+
+[node name="defult_passive_fish 37" parent="fishes" unique_id=923609339 instance=ExtResource("6_6iyac")]
+position = Vector2(-4763, 4786)
+
 [node name="Panel" type="Panel" parent="." unique_id=1589018115]
+visible = false
 material = SubResource("ShaderMaterial_6bp64")
 anchors_preset = 8
 anchor_left = 0.5
@@ -160,7 +617,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_pldf7")
 
 [node name="character" parent="." unique_id=1743987569 instance=ExtResource("1_jjgbg")]
-position = Vector2(-959, 628)
+position = Vector2(-840.0001, 627)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1272971442]
 script = ExtResource("9_ynf5e")
@@ -197,3 +654,5 @@ text = "oxygen: "
 [editable path="roam zones/deep ocean 2"]
 [editable path="roam zones/caves"]
 [editable path="roam zones/the in between"]
+[editable path="roam zones/below and before"]
+[editable path="roam zones/sub shallow"]

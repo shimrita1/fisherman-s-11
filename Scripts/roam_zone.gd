@@ -34,7 +34,7 @@ func _on_spawn_timer_timeout() -> void:
 			continue
 
 		var list: Array = _spawned_by_entry.get(entry, [])
-		list = list.filter(func(f): return is_instance_valid(f))
+		list = list.filter(func(group): return group.any(func(f): return is_instance_valid(f)))
 		_spawned_by_entry[entry] = list
 
 		if list.size() < entry.max_count:
@@ -67,14 +67,21 @@ func _on_spawn_timer_timeout() -> void:
 	if fish.has_method("makepath"):
 		fish.makepath()
 
-	_spawned_by_entry[chosen_entry].append(fish)
+	var group: Array = fish.school if "school" in fish else [fish]
+	_spawned_by_entry[chosen_entry].append(group)
 
 func _find_valid_offscreen_point(map: RID) -> Vector2:
 	for i in range(15):
 		var pt := get_random_point()
 		var nav_pt := NavigationServer2D.map_get_closest_point(map, pt)
-		if pt.distance_to(nav_pt) < 16.0 and _is_off_screen(nav_pt):
-			return nav_pt
+		if pt.distance_to(nav_pt) < 1.0 and _is_off_screen(nav_pt):
+			var clear := true
+			for dir in [Vector2(32, 0), Vector2(-32, 0), Vector2(0, 32), Vector2(0, -32)]:
+				if NavigationServer2D.map_get_closest_point(map, nav_pt + dir).distance_to(nav_pt + dir) > 1.0:
+					clear = false
+					break
+			if clear:
+				return nav_pt
 	return Vector2.INF
 
 func _is_off_screen(world_pos: Vector2) -> bool:
@@ -167,7 +174,8 @@ func _on_body_entered(body):
 		for entry in fish_spawns:
 			if entry and entry.fish_scene and body.scene_file_path == entry.fish_scene.resource_path:
 				var list: Array = _spawned_by_entry.get(entry, [])
-				if not (body in list):
-					list.append(body)
+				if not list.any(func(group): return body in group):
+					var group: Array = body.school if "school" in body else [body]
+					list.append(group)
 					_spawned_by_entry[entry] = list
 				break

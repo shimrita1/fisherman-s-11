@@ -21,4 +21,4 @@ func _update_tint() -> void:
 
 func _on_back_to_shop_pressed():
 	global.resetgame()
-	get_tree().change_scene_to_file("res://Scenes/main.tscn")
+	SceneTransition.change_scene("res://Scenes/main.tscn")

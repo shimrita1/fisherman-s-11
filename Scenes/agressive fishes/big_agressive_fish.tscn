@@ -56,8 +56,8 @@ radius = 28.399998
 radius = 28.4
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0nt8w"]
-radius = 140.0
-height = 470.0
+radius = 160.0
+height = 480.0
 
 [node name="big_agressive_fish" type="CharacterBody2D" unique_id=685842448 groups=["fish"]]
 scale = Vector2(2.5, 2.5)
@@ -70,7 +70,7 @@ bite_damage = 10.0
 bite_knockback = 1100.0
 SPEED = 500
 roam_speed = 250.0
-knockback_taken = 250.0
+knockback_taken = 100.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=166114444]
 sprite_frames = SubResource("SpriteFrames_kkp8c")
