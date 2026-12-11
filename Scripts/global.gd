@@ -1,10 +1,17 @@
 extends Node
 
-var died = false
-var hp = 100.0
-var oxygen = 120.0
+var health_beginning = 100.0
+var oxygen_beginning = 120.0
+var rage = 50.0
+var ragelevel = 1
+var swim_speed: float = 400.0
+var is_raged = false
+
+var health = health_beginning
+var oxygen = oxygen_beginning
 
 func resetgame():
-	died = false
-	hp = 100.0
-	oxygen = 120.0
+	health = health_beginning
+	oxygen = oxygen_beginning
+	rage = 0.0
+	is_raged = false

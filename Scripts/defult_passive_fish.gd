@@ -1,13 +1,14 @@
 class_name PassiveFish
 extends CharacterBody2D
 
-@export var hearts = 3
+@export var hearts = 3.0
 var isdead = false
 
 #chasing and roaming stuff
 @export var SPEED = 200
 @export var roam_speed: float = 100.0
 @export var flee_duration: float = 1.5
+@export var ragegain = 5
 var speedFake = 100
 var isInLOS = false
 var is_chasing = false
@@ -164,7 +165,7 @@ func takehit(from_position: Vector2):
 	if hit_cooldown > 0.0:
 		return
 	hit_cooldown = 0.3
-	hearts -= 1
+	hearts -= 1 * 1.5 if global.is_raged else 1
 
 	var knockbackdir = (global_position - from_position).normalized()
 	if knockbackdir == Vector2.ZERO:
@@ -182,6 +183,7 @@ func takehit(from_position: Vector2):
 func die():
 	collision_layer = 0
 	isdead = true
+	global.rage += ragegain
 
 	$AnimatedSprite2D.play("death")
 	$AnimatedSprite2D.modulate = Color("434343")

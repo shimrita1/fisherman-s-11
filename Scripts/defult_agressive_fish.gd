@@ -1,9 +1,10 @@
 class_name AggressiveFish
 extends CharacterBody2D
 
-@export var hearts = 3
+@export var hearts = 3.0
 @export var bite_damage: float = 5
 @export var bite_knockback: float = 520.0
+@export var ragegain = 10
 var isdead = false
 
 #chasing and roaming stuff
@@ -152,7 +153,7 @@ func takehit(from_position: Vector2):
 	if hit_cooldown > 0.0:
 		return
 	hit_cooldown = 0.3
-	hearts -= 1
+	hearts -= 1 * 1.4 if global.is_raged else 1
 
 	var knockbackdir = (global_position - from_position).normalized()
 	if knockbackdir == Vector2.ZERO:
@@ -170,6 +171,7 @@ func takehit(from_position: Vector2):
 func die():
 	collision_layer = 0
 	isdead = true
+	global.rage += ragegain
 
 	$AnimatedSprite2D.play("death")
 	$AnimatedSprite2D.modulate = Color("434343")

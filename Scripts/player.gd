@@ -1,16 +1,20 @@
 extends CharacterBody2D
 
-@export var swim_speed: float = 400.0
 @export var acceleration: float = 2.0
 @export var deceleration: float = 4.0
 
 var get_hit_cooldown = 0.0
 var is_punching = false
 var punch_cooldown = 0.6
+var is_dead: bool = false
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var col: CollisionShape2D = $CollisionShape2D
 @onready var punch_area: Area2D = $"puch area2d"
+
+@export var rage_drain_rate: float = 10.0 # 100 / 10 so its 10 seconds
+@onready var punch_area_raged: Area2D = $"punch area raged"
+var base_punch_raged_offset = Vector2.ZERO
 
 var base_col_offset = Vector2.ZERO
 var base_sprite_offset = Vector2.ZERO
@@ -20,10 +24,14 @@ func _ready() -> void:
 	base_col_offset = col.position
 	base_sprite_offset = sprite.position
 	base_punch_offset = punch_area.position
+	base_punch_raged_offset = punch_area_raged.position
+	punch_area_raged.process_mode = Node.PROCESS_MODE_DISABLED
 	
 	$"puch area2d".process_mode = $"puch area2d".PROCESS_MODE_DISABLED
 
 func _physics_process(delta):
+	if is_dead:
+		return
 	var target_rot = 0.0
 	var target_col_rot = 0.0
 	var input_direction = Input.get_vector("swimLeft", "swimRight", "swimUp", "swimDown")
@@ -36,6 +44,8 @@ func _physics_process(delta):
 	
 	if global.oxygen >= 0.0:
 		global.oxygen -= delta
+	deadcheck()
+	ragemode(delta)
 
 	if Input.is_action_just_released("punch") and not is_punching and punch_cooldown <= 0:
 		punch()
@@ -45,8 +55,12 @@ func _physics_process(delta):
 		target_rot = 0.0
 		target_col_rot = 0.0
 	elif input_direction != Vector2.ZERO:
-		velocity = velocity.lerp(input_direction * swim_speed, acceleration * delta)
-		sprite.play("swim")
+		var current_speed = global.swim_speed * (1.4 if global.is_raged else 1.0)
+		velocity = velocity.lerp(input_direction * current_speed, acceleration * delta)
+		if not global.is_raged:
+			sprite.play("swim")
+		else:
+			sprite.play("swim rage")
 
 		if input_direction.x < -0.1:
 			sprite.flip_h = true
@@ -61,7 +75,10 @@ func _physics_process(delta):
 			target_col_rot = PI / 2.0
 	else:
 		velocity = velocity.lerp(Vector2.ZERO, deceleration * delta)
-		sprite.play("idle")
+		if not global.is_raged:
+			sprite.play("idle")
+		else:
+			sprite.play("idle rage")
 		target_rot = 0.0
 		target_col_rot = 0.0
 
@@ -71,13 +88,16 @@ func _physics_process(delta):
 	var s_offset = base_sprite_offset
 	var c_offset = base_col_offset
 	var p_offset = base_punch_offset
+	var pr_offset = base_punch_raged_offset
 	if sprite.flip_h:
 		s_offset.x = -s_offset.x
 		c_offset.x = -c_offset.x
 		p_offset.x = -p_offset.x
+		pr_offset.x = -pr_offset.x
 	sprite.position = s_offset
 	col.position = c_offset.rotated(col.rotation)
 	punch_area.position = p_offset
+	punch_area_raged.position = pr_offset
 
 	move_and_slide()
 
@@ -90,44 +110,64 @@ func _physics_process(delta):
 
 func punch() -> void:
 	is_punching = true
-	punch_cooldown = 0.6
+	punch_cooldown = 0.3 if global.is_raged else 0.6
 	var mousex = get_viewport().get_mouse_position().x
 	var screencenterx = get_viewport_rect().size.x / 2.0
 	sprite.flip_h = mousex < screencenterx
 
-	$"puch area2d".process_mode = $"puch area2d".PROCESS_MODE_INHERIT
-	sprite.play("punch")
+	var active_area = punch_area_raged if global.is_raged else punch_area
+	active_area.process_mode = Node.PROCESS_MODE_INHERIT
+	sprite.play("punch rage" if global.is_raged else "punch")
 	await get_tree().create_timer(0.05).timeout
-	$"puch area2d".process_mode = $"puch area2d".PROCESS_MODE_DISABLED
+	punch_area.process_mode = Node.PROCESS_MODE_DISABLED
+	punch_area_raged.process_mode = Node.PROCESS_MODE_DISABLED
 	await get_tree().create_timer(0.25).timeout
 	is_punching = false
 
 func takebite(from_position: Vector2, knockback: float = 520.0, damage: float = 5):
-	if get_hit_cooldown > 0.0:
+	if global.is_raged:
+		return
+	if is_dead or get_hit_cooldown > 0.0:
 		return
 	get_hit_cooldown = 0.4
 
-	global.hp -= damage
-	deadcheck()
+	global.health -= damage
 
 	var knockbackdir = (global_position - from_position).normalized()
 	if knockbackdir == Vector2.ZERO:
 		knockbackdir = Vector2.UP
 	velocity = knockbackdir * knockback
 
+	deadcheck()
+
 	$AnimatedSprite2D.modulate = Color("ff4d3c")
 	await get_tree().create_timer(0.15).timeout
 	$AnimatedSprite2D.modulate = Color.WHITE
 
 func deadcheck():
-	if global.hp <= 0.0:
-		global.died = true
-	elif global.oxygen <= 0.0:
-		global.died = true
+	if is_dead:
+		return
 
-	if global.died:
+	if global.health <= 0.0 or global.oxygen <= 0.0:
+		is_dead = true
 		SceneTransition.change_scene("res://Scenes/death_screen.tscn")
 
+func ragemode(delta: float) -> void:
+	if not global.is_raged and global.rage >= 100.0:
+		global.is_raged = true
+		global.rage = 100.0
+		global.ragelevel += 1
+
+	if global.is_raged:
+		global.rage -= rage_drain_rate * delta
+		if global.rage <= 0.0:
+			global.rage = 0.0
+			global.is_raged = false
+
 func _on_puch_area_2d_body_entered(body):
+	if body.is_in_group("fish"):
+		body.takehit(global_position)
+
+func _on_punch_area_raged_body_entered(body):
 	if body.is_in_group("fish"):
 		body.takehit(global_position)
