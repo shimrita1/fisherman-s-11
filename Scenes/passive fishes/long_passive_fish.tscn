@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://cbdghbbltcx75"]
 
-[ext_resource type="PackedScene" uid="uid://dxoo6qu62wrjh" path="res://Scenes/passive fishes/defult_passive_fish 1.tscn" id="1_jb5yn"]
 [ext_resource type="Script" uid="uid://kw8p0oqfh0so" path="res://Scripts/long_passive_fish.gd" id="2_jy2ho"]
 [ext_resource type="Texture2D" uid="uid://brh1mpqpfqdx1" path="res://Assets/longfish_sheet.png" id="3_k5m36"]
 
@@ -46,19 +45,38 @@ height = 48.799995
 radius = 140.0
 height = 500.0
 
-[node name="long_passive_fish" unique_id=685842448 instance=ExtResource("1_jb5yn")]
+[node name="long_passive_fish" type="CharacterBody2D" unique_id=685842448 groups=["fish"]]
+scale = Vector2(2.5, 2.5)
+motion_mode = 1
+wall_min_slide_angle = 0.5235988
+safe_margin = 0.2
 script = ExtResource("2_jy2ho")
-dash_speed = 500.0
-dash_cooldown_time = 0.6
-dash_decceleration = 600.0
 
-[node name="AnimatedSprite2D" parent="." index="0" unique_id=1429358305]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1429358305]
 sprite_frames = SubResource("SpriteFrames_nudhi")
+autoplay = "default"
 
-[node name="CollisionShape2D" parent="." index="1" unique_id=1717752322]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1717752322]
 position = Vector2(6, -0.4)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_cbo66")
 
-[node name="CollisionShape2D" parent="detection zone" parent_id_path=PackedInt32Array(1055733040) index="0" unique_id=1717863971]
+[node name="detection zone" type="Area2D" parent="." unique_id=1055733040]
+visible = false
+position = Vector2(1.4901158e-07, -3.7252896e-08)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection zone" unique_id=1717863971]
+rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_yifll")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1002946835]
+path_desired_distance = 6.0
+
+[node name="Timer" type="Timer" parent="." unique_id=1697060556]
+wait_time = 0.1
+autostart = true
+
+[connection signal="body_entered" from="detection zone" to="." method="_on_detection_zone_body_entered"]
+[connection signal="body_exited" from="detection zone" to="." method="_on_detection_zone_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -154,7 +154,7 @@ func makepath() -> void:
 		var was_chasing = is_chasing
 		is_chasing = false
 		last_chase_pos = Vector2.INF
-		speedFake = 100
+		speedFake = roam_speed
 		if roam_zone and (was_chasing or nav_agent.is_navigation_finished() or not nav_agent.is_target_reachable() or stuckFlag):
 			var target = roam_zone.get_random_point()
 			nav_agent.target_position = NavigationServer2D.map_get_closest_point(map, target)

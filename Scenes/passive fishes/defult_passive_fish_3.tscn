@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://wfhaobu0m46v"]
 
-[ext_resource type="PackedScene" uid="uid://dxoo6qu62wrjh" path="res://Scenes/passive fishes/defult_passive_fish 1.tscn" id="1_3cc86"]
+[ext_resource type="Script" uid="uid://itniy0r07g2s" path="res://Scripts/defult_passive_fish.gd" id="1_7wikc"]
 [ext_resource type="Texture2D" uid="uid://boanq3cnbm1eh" path="res://Assets/tropical_fish_var3_sheet.png" id="2_4bbym"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_malq4"]
@@ -37,7 +37,44 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="defult_passive_fish 3" unique_id=685842448 instance=ExtResource("1_3cc86")]
+[sub_resource type="CircleShape2D" id="CircleShape2D_op0a7"]
+radius = 5.6419883
 
-[node name="AnimatedSprite2D" parent="." index="0" unique_id=1429358305]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_op0a7"]
+radius = 100.0
+height = 400.0
+
+[node name="defult_passive_fish 3" type="CharacterBody2D" unique_id=685842448 groups=["fish"]]
+scale = Vector2(2.5, 2.5)
+motion_mode = 1
+wall_min_slide_angle = 0.5235988
+safe_margin = 0.2
+script = ExtResource("1_7wikc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1429358305]
 sprite_frames = SubResource("SpriteFrames_200np")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1717752322]
+position = Vector2(1.1624999, -0.17499992)
+shape = SubResource("CircleShape2D_op0a7")
+
+[node name="detection zone" type="Area2D" parent="." unique_id=1055733040]
+visible = false
+position = Vector2(1.4901158e-07, -3.7252896e-08)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection zone" unique_id=1717863971]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_op0a7")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1002946835]
+path_desired_distance = 6.0
+
+[node name="Timer" type="Timer" parent="." unique_id=1697060556]
+wait_time = 0.1
+autostart = true
+
+[connection signal="body_entered" from="detection zone" to="." method="_on_detection_zone_body_entered"]
+[connection signal="body_exited" from="detection zone" to="." method="_on_detection_zone_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

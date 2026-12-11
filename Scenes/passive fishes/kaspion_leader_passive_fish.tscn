@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://c0vbckvfsa1kr"]
+
+[ext_resource type="Texture2D" uid="uid://c1en85rlcn71r" path="res://Assets/caspion_sheet.png" id="2_hyi61"]
+[ext_resource type="PackedScene" uid="uid://3km8ocb3podb" path="res://Scenes/passive fishes/kaspion_sub_passive_fish.tscn" id="2_ji0vq"]
+[ext_resource type="Script" uid="uid://dhj204my8axb4" path="res://Scripts/kaspion_leader_passive_fish.gd" id="2_vsusm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vsusm"]
+atlas = ExtResource("2_hyi61")
+region = Rect2(38, 0, 19, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1hgx"]
+atlas = ExtResource("2_hyi61")
+region = Rect2(0, 0, 19, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yaq2f"]
+atlas = ExtResource("2_hyi61")
+region = Rect2(19, 0, 19, 10)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cxh6y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vsusm")
+}],
+"loop": 1,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1hgx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yaq2f")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_modj2"]
+radius = 3.245309
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e3gds"]
+radius = 60.0
+height = 120.0
+
+[node name="kaspion_leader_passive_fish" type="CharacterBody2D" unique_id=685842448 groups=["fish"]]
+scale = Vector2(2.5, 2.5)
+motion_mode = 1
+wall_min_slide_angle = 0.5235988
+safe_margin = 0.2
+script = ExtResource("2_vsusm")
+sub_fish_scene = ExtResource("2_ji0vq")
+hearts = 2
+flee_duration = 3.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1429358305]
+sprite_frames = SubResource("SpriteFrames_cxh6y")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1717752322]
+position = Vector2(1.5624996, -0.5749999)
+shape = SubResource("CircleShape2D_modj2")
+
+[node name="detection zone" type="Area2D" parent="." unique_id=1055733040]
+visible = false
+position = Vector2(1.4901158e-07, -3.7252896e-08)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection zone" unique_id=1717863971]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_e3gds")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1002946835]
+path_desired_distance = 6.0
+
+[node name="Timer" type="Timer" parent="." unique_id=1697060556]
+wait_time = 0.1
+autostart = true
+
+[connection signal="body_entered" from="detection zone" to="." method="_on_detection_zone_body_entered"]
+[connection signal="body_exited" from="detection zone" to="." method="_on_detection_zone_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

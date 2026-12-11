@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ba55yam10btyr"]
 
-[ext_resource type="PackedScene" uid="uid://q6aqc7gp85hk" path="res://Scenes/agressive fishes/small_agressive_fish.tscn" id="1_klf2u"]
+[ext_resource type="Script" uid="uid://mp4edm6ivksf" path="res://Scripts/defult_agressive_fish.gd" id="1_65jqs"]
 [ext_resource type="Texture2D" uid="uid://boj0x1ydojsct" path="res://Assets/angry_mid_fish_sheet.png" id="2_65jqs"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wtl6i"]
@@ -59,25 +59,47 @@ radius = 21.0
 radius = 120.0
 height = 400.0
 
-[node name="medium_agressive_fish" unique_id=685842448 instance=ExtResource("1_klf2u")]
+[node name="medium_agressive_fish" type="CharacterBody2D" unique_id=685842448 groups=["fish"]]
+scale = Vector2(2.5, 2.5)
+motion_mode = 1
+wall_min_slide_angle = 0.5235988
+safe_margin = 0.2
+script = ExtResource("1_65jqs")
 hearts = 5
 bite_knockback = 700.0
 SPEED = 300
 roam_speed = 150.0
 knockback_taken = 350.0
 
-[node name="AnimatedSprite2D" parent="." index="0" unique_id=166114444]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=166114444]
 sprite_frames = SubResource("SpriteFrames_myp60")
+autoplay = "default"
 
-[node name="CollisionShape2D" parent="." index="1" unique_id=1717752322]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1717752322]
 position = Vector2(-32.4, 2.4)
 shape = SubResource("CircleShape2D_hj2t5")
 
-[node name="bite hitbox" parent="." index="2" unique_id=931750647]
+[node name="bite hitbox" type="Area2D" parent="." unique_id=931750647]
 position = Vector2(-33.30001, 2.2249994)
 
-[node name="CollisionShape2D" parent="bite hitbox" index="0" unique_id=2044868588]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bite hitbox" unique_id=2044868588]
 shape = SubResource("CircleShape2D_csok1")
 
-[node name="CollisionShape2D" parent="detection zone" parent_id_path=PackedInt32Array(69054012) index="0" unique_id=1815063789]
+[node name="detection zone" type="Area2D" parent="." unique_id=69054012]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection zone" unique_id=1815063789]
+rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_65jqs")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1002946835]
+path_desired_distance = 6.0
+
+[node name="Timer" type="Timer" parent="." unique_id=681350165]
+wait_time = 0.1
+autostart = true
+
+[connection signal="body_entered" from="bite hitbox" to="." method="_on_bite_hitbox_body_entered"]
+[connection signal="body_entered" from="detection zone" to="." method="_on_detection_zone_body_entered"]
+[connection signal="body_exited" from="detection zone" to="." method="_on_detection_zone_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

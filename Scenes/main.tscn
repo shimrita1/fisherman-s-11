@@ -32,7 +32,7 @@ fish_scene = ExtResource("4_kry3j")
 max_count = 2
 metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
 
-[sub_resource type="Resource" id="Resource_ynf5e"]
+[sub_resource type="Resource" id="Resource_jkdf5"]
 script = ExtResource("3_21xkr")
 fish_scene = ExtResource("2_bo1nx")
 max_count = 4
@@ -107,7 +107,7 @@ polygon = PackedVector2Array(-3084.5, 1634, 1918.5, 1634, 1793.5, -1123, -3093.5
 
 [node name="deep ocean 1" parent="roam zones" unique_id=369625416 instance=ExtResource("2_21xkr")]
 position = Vector2(-5303, 6705)
-fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_344ge"), SubResource("Resource_ynf5e")])
+fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_344ge"), SubResource("Resource_jkdf5")])
 spawn_interval = 6.0
 
 [node name="CollisionPolygon2D" parent="roam zones/deep ocean 1" index="0" unique_id=1812772389]
@@ -160,7 +160,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_pldf7")
 
 [node name="character" parent="." unique_id=1743987569 instance=ExtResource("1_jjgbg")]
-position = Vector2(-6316.9995, 5104.9995)
+position = Vector2(-906.99994, 613)
 
 [editable path="roam zones/shallows 1"]
 [editable path="roam zones/shallows 2"]
