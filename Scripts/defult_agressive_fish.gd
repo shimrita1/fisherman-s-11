@@ -2,7 +2,7 @@ class_name AggressiveFish
 extends CharacterBody2D
 
 @export var hearts = 3
-@export var bite_damage: int = 1
+@export var bite_damage: float = 5
 @export var bite_knockback: float = 520.0
 var isdead = false
 
@@ -187,7 +187,7 @@ func _on_bite_hitbox_body_entered(body):
 
 	if body.is_in_group("player"):
 		$AnimatedSprite2D.play("bite")
-		body.takebite(global_position, bite_knockback)
+		body.takebite(global_position, bite_knockback, bite_damage)
 		await get_tree().create_timer(0.15).timeout
 		$AnimatedSprite2D.play("default")
 

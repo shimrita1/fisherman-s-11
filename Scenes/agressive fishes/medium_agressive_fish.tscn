@@ -66,6 +66,7 @@ wall_min_slide_angle = 0.5235988
 safe_margin = 0.2
 script = ExtResource("1_65jqs")
 hearts = 5
+bite_damage = 7.5
 bite_knockback = 700.0
 SPEED = 300
 roam_speed = 150.0

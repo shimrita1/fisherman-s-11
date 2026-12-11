@@ -56,8 +56,8 @@ radius = 28.399998
 radius = 28.4
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0nt8w"]
-radius = 150.0
-height = 499.99997
+radius = 140.0
+height = 470.0
 
 [node name="big_agressive_fish" type="CharacterBody2D" unique_id=685842448 groups=["fish"]]
 scale = Vector2(2.5, 2.5)
@@ -66,7 +66,7 @@ wall_min_slide_angle = 0.5235988
 safe_margin = 0.2
 script = ExtResource("1_0nt8w")
 hearts = 10
-bite_damage = 4
+bite_damage = 10.0
 bite_knockback = 1100.0
 SPEED = 500
 roam_speed = 250.0

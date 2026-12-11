@@ -1,0 +1,184 @@
+[gd_scene format=3 uid="uid://f4wdsvtqavav"]
+
+[ext_resource type="PackedScene" uid="uid://bp6y8snfjypmi" path="res://Scenes/character.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://ds874ncra0yc8" path="res://Scenes/tile_map.scn" id="1_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://dgj06fq81q1id" path="res://Scenes/roam_zone.tscn" id="2_21xkr"]
+[ext_resource type="PackedScene" uid="uid://q6aqc7gp85hk" path="res://Scenes/agressive fishes/small_agressive_fish.tscn" id="2_bo1nx"]
+[ext_resource type="Script" uid="uid://sf0nkm1bpnfa" path="res://Scripts/fish_spawn_entry.gd" id="3_21xkr"]
+[ext_resource type="PackedScene" uid="uid://dxoo6qu62wrjh" path="res://Scenes/passive fishes/defult_passive_fish 1.tscn" id="4_kry3j"]
+[ext_resource type="PackedScene" uid="uid://cbdghbbltcx75" path="res://Scenes/passive fishes/long_passive_fish.tscn" id="5_344ge"]
+[ext_resource type="Shader" uid="uid://gakbfpu35xw5" path="res://others/water.gdshader" id="7_6bp64"]
+[ext_resource type="Script" uid="uid://ptl57aq6hrxq" path="res://Scripts/canvas_layer.gd" id="9_ynf5e"]
+
+[sub_resource type="Resource" id="Resource_kry3j"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("4_kry3j")
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_6bp64"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("4_kry3j")
+max_count = 6
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_yifll"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("5_344ge")
+max_count = 6
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_344ge"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("4_kry3j")
+max_count = 2
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_jkdf5"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("2_bo1nx")
+max_count = 4
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_oik77"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("4_kry3j")
+max_count = 1
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_rflg3"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("2_bo1nx")
+max_count = 4
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_hptm8"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("4_kry3j")
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_d1ilt"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("2_bo1nx")
+max_count = 4
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_6iyac"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("4_kry3j")
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="Resource" id="Resource_fdnlq"]
+script = ExtResource("3_21xkr")
+fish_scene = ExtResource("2_bo1nx")
+metadata/_custom_type_script = "uid://sf0nkm1bpnfa"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6bp64"]
+shader = ExtResource("7_6bp64")
+shader_parameter/panel_color = Color(0.2, 0.5, 0.8, 1)
+shader_parameter/strength = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pldf7"]
+bg_color = Color(0.007843138, 0.3019608, 0.7921569, 0.3019608)
+
+[node name="Main" type="Node2D" unique_id=327002930]
+
+[node name="TileMapLayer" parent="." unique_id=779035515 instance=ExtResource("1_jjvhh")]
+
+[node name="roam zones" type="Node2D" parent="." unique_id=1722796029]
+visible = false
+
+[node name="shallows 1" parent="roam zones" unique_id=430781218 instance=ExtResource("2_21xkr")]
+position = Vector2(-2499, 1433)
+fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_kry3j")])
+spawn_interval = 3.0
+
+[node name="CollisionPolygon2D" parent="roam zones/shallows 1" index="0" unique_id=1812772389]
+position = Vector2(-87.70055, 0)
+scale = Vector2(0.9022925, 1.0037521)
+polygon = PackedVector2Array(951.6874, 593.7721, -718.5027, 1248.3162, -1079.8047, -152.4281, -961, -1462, 1063, -1473)
+
+[node name="shallows 2" parent="roam zones" unique_id=439912993 instance=ExtResource("2_21xkr")]
+position = Vector2(3001, 1066)
+fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_6bp64"), SubResource("Resource_yifll")])
+spawn_interval = 4.0
+
+[node name="CollisionPolygon2D" parent="roam zones/shallows 2" index="0" unique_id=1812772389]
+position = Vector2(42.5, 134)
+polygon = PackedVector2Array(-3084.5, 1634, 1918.5, 1634, 1793.5, -1123, -3093.5, -1246)
+
+[node name="deep ocean 1" parent="roam zones" unique_id=369625416 instance=ExtResource("2_21xkr")]
+position = Vector2(-5303, 6705)
+fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_344ge"), SubResource("Resource_jkdf5")])
+spawn_interval = 6.0
+
+[node name="CollisionPolygon2D" parent="roam zones/deep ocean 1" index="0" unique_id=1812772389]
+position = Vector2(1100.5, 128.5)
+polygon = PackedVector2Array(2576.5, -1240.5, 1882.5, -785.5, -3599.5, -785.5, -2412.5, -2452.5, 961.5, -2406.5)
+
+[node name="deep ocean 2" parent="roam zones" unique_id=774360121 instance=ExtResource("2_21xkr")]
+position = Vector2(-5205, 6596)
+fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_oik77"), SubResource("Resource_rflg3")])
+
+[node name="CollisionPolygon2D" parent="roam zones/deep ocean 2" index="0" unique_id=1812772389]
+position = Vector2(35.814392, 689.08636)
+scale = Vector2(25.76895, 27.94318)
+polygon = PackedVector2Array(140.2923, -7.3394165, 145.29832, -22.870926, 110.41138, -42.589508, -102.480484, -41.90956, -77.56679, 33.171356, 43.004684, 31.417816, 57.246628, 5.1502075)
+
+[node name="caves" parent="roam zones" unique_id=1601196967 instance=ExtResource("2_21xkr")]
+position = Vector2(-4442, 4311)
+fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_hptm8"), SubResource("Resource_d1ilt")])
+spawn_interval = 3.0
+
+[node name="CollisionPolygon2D" parent="roam zones/caves" index="0" unique_id=1812772389]
+position = Vector2(682.5, -87.5)
+polygon = PackedVector2Array(2091.5, -2153.5, 2325.5, -2902.5, 3428.5, -2883.5, 3547.5, -1560.5, 1464.5, 47.5, -1079.5, -136.5, -1760.5, -498.5, -1744.5, -983.5, -619.5, -1459.5, 528.5, -1487.5)
+
+[node name="the in between" parent="roam zones" unique_id=772338130 instance=ExtResource("2_21xkr")]
+position = Vector2(1702, 3995)
+fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_6iyac"), SubResource("Resource_fdnlq")])
+spawn_interval = 3.0
+
+[node name="CollisionPolygon2D" parent="roam zones/the in between" index="0" unique_id=1812772389]
+position = Vector2(1425, 41.375)
+polygon = PackedVector2Array(-3453, -1187.375, 1949, -1155.375, 1841, 514.625, -5324, 296.625)
+
+[node name="fishes" type="Node2D" parent="." unique_id=1798597427]
+
+[node name="Panel" type="Panel" parent="." unique_id=1589018115]
+visible = false
+material = SubResource("ShaderMaterial_6bp64")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12194.0
+offset_top = -1779.0
+offset_right = 10750.0
+offset_bottom = 10626.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pldf7")
+
+[node name="character" parent="." unique_id=1743987569 instance=ExtResource("1_jjgbg")]
+position = Vector2(-422.00003, 679)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1272971442]
+script = ExtResource("9_ynf5e")
+
+[node name="hp" type="Label" parent="CanvasLayer" unique_id=25380310]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+offset_right = 40.0
+grow_vertical = 0
+layout_direction = 2
+theme_override_font_sizes/font_size = 64
+
+[editable path="roam zones/shallows 1"]
+[editable path="roam zones/shallows 2"]
+[editable path="roam zones/deep ocean 1"]
+[editable path="roam zones/deep ocean 2"]
+[editable path="roam zones/caves"]
+[editable path="roam zones/the in between"]

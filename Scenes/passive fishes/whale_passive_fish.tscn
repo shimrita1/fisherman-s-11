@@ -51,9 +51,8 @@ motion_mode = 1
 wall_min_slide_angle = 0.5235988
 safe_margin = 0.2
 script = ExtResource("2_kwhk8")
-hearts = 10
-SPEED = 300
-roam_speed = 300.0
+hearts = 15
+SPEED = 150
 flee_duration = 5.0
 knockbackforce = 100.0
 

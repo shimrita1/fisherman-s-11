@@ -37,6 +37,10 @@ func _physics_process(delta):
 	if Input.is_action_just_released("punch") and not is_punching and punch_cooldown <= 0:
 		punch()
 
+	if global.hp <= 0.0:
+		global.died = true
+		get_tree().change_scene_to_file("res://Scenes/death_screen.tscn")
+
 	if is_punching:
 		velocity = velocity.lerp(Vector2.ZERO, deceleration * delta)
 		target_rot = 0.0
@@ -99,7 +103,7 @@ func punch() -> void:
 	await get_tree().create_timer(0.25).timeout
 	is_punching = false
 
-func takebite(from_position: Vector2, knockback: float = 520.0):
+func takebite(from_position: Vector2, knockback: float = 520.0, damage: float = 5):
 	if get_hit_cooldown > 0.0:
 		return
 	get_hit_cooldown = 0.4
@@ -108,7 +112,9 @@ func takebite(from_position: Vector2, knockback: float = 520.0):
 	if knockbackdir == Vector2.ZERO:
 		knockbackdir = Vector2.UP
 	velocity = knockbackdir * knockback
-	
+
+	global.hp -= damage
+
 	$AnimatedSprite2D.modulate = Color("ff4d3c")
 	await get_tree().create_timer(0.15).timeout
 	$AnimatedSprite2D.modulate = Color.WHITE
