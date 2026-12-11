@@ -145,7 +145,6 @@ polygon = PackedVector2Array(-3453, -1187.375, 1949, -1155.375, 1841, 514.625, -
 [node name="fishes" type="Node2D" parent="." unique_id=1798597427]
 
 [node name="Panel" type="Panel" parent="." unique_id=1589018115]
-visible = false
 material = SubResource("ShaderMaterial_6bp64")
 anchors_preset = 8
 anchor_left = 0.5
