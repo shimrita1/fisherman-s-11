@@ -28,6 +28,7 @@
 [ext_resource type="Texture2D" uid="uid://blq0pnq53od0v" path="res://Assets/nett_icon_wheel.png" id="11_13dyv"]
 [ext_resource type="Texture2D" uid="uid://cj58k2iuxqi2c" path="res://Assets/locked_icon.png" id="11_68ajo"]
 [ext_resource type="Texture2D" uid="uid://cwo016usscix5" path="res://Assets/locked_icon_wheel.png" id="21_pinj1"]
+[ext_resource type="AudioStream" uid="uid://xc33xaddxdo1" path="res://sounds/sfx/hover.mp3" id="23_qqo6a"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qvwwb"]
 atlas = ExtResource("2_iufls")
@@ -2393,6 +2394,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_b1goy")
+hover_sound_effect = ExtResource("23_qqo6a")
 
 [node name="Panel" type="Panel" parent="ability wheel" unique_id=893550566]
 layout_mode = 1

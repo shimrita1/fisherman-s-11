@@ -17,12 +17,20 @@ var locked_modulation = Color(0.09, 0.09, 0.09, 0.902)
 @onready var speed_lock: TextureRect = $"Panel/ability wheel/lock speed"
 @onready var net_gun_lock: TextureRect = $"Panel/ability wheel/lock net gun"
 
+@onready var sfx_hover = 0
+
+
+@export var hover_sound_effect: AudioStream
+@onready var hover_audio_player := AudioStreamPlayer.new()
 func _ready():
 	visible = false
 	punch_segment.modulate = defult_modulation
 	uzi_segment.modulate = defult_modulation
 	speed_segment.modulate = defult_modulation
 	net_gun_segment.modulate = defult_modulation
+	add_child(hover_audio_player)
+	
+
 
 func _process(delta):
 	var screen_center = size / 2
@@ -68,13 +76,27 @@ func _process(delta):
 
 		if mouse_pos_centered.x < 0 and mouse_pos_centered.y < 0:
 			punch_segment.modulate = picked_modulation
+			hover_audio_player.stream = hover_sound_effect
+			if sfx_hover != 1: 
+				hover_audio_player.play()
+				sfx_hover = 1
 		elif mouse_pos_centered.x >= 0 and mouse_pos_centered.y < 0 and global.ragelevel >= 3:
 			uzi_segment.modulate = picked_modulation
+			if sfx_hover != 2: 
+				hover_audio_player.play()
+				sfx_hover = 2
 		elif mouse_pos_centered.x < 0 and mouse_pos_centered.y >= 0 and global.ragelevel >= 2:
 			speed_segment.modulate = picked_modulation
+			if sfx_hover != 3: 
+				hover_audio_player.play()
+				sfx_hover = 3
 		else:
 			if global.ragelevel >= 4:
 				net_gun_segment.modulate = picked_modulation
+			if sfx_hover != 4: 
+				hover_audio_player.play()
+				sfx_hover = 4
+				
 
 	if Input.is_action_just_released("ability wheel"):
 		visible = false

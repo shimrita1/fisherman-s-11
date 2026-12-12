@@ -8,7 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://coaad8q2g4xvr" path="res://Assets/play.png" id="6_jr6u5"]
 [ext_resource type="Texture2D" uid="uid://dt757ybydfrig" path="res://Assets/play2.png" id="7_6m47u"]
 [ext_resource type="Script" uid="uid://def0qseru4vy6" path="res://Scripts/button_effects.gd" id="8_84iac"]
+[ext_resource type="AudioStream" uid="uid://q7w02ukh2115" path="res://sounds/sfx/click.mp3" id="9_4nkqq"]
 [ext_resource type="Texture2D" uid="uid://nbopilkea1mp" path="res://Assets/credits_button.png" id="9_5n0dv"]
+[ext_resource type="AudioStream" uid="uid://xc33xaddxdo1" path="res://sounds/sfx/hover.mp3" id="10_ehtkc"]
 [ext_resource type="Texture2D" uid="uid://cdaugbrtpi1eh" path="res://Assets/credits_button2.png" id="10_ne6ao"]
 [ext_resource type="Texture2D" uid="uid://c1di5lym0cvpq" path="res://Assets/exit_button.png" id="11_tt8ml"]
 [ext_resource type="Texture2D" uid="uid://cloh4yqba84wm" path="res://Assets/exit_button2.png" id="12_fmarx"]
@@ -74,6 +76,8 @@ stretch_mode = 4
 
 [node name="ButtonEffects" type="Node" parent="CanvasLayer/Play" unique_id=700173457]
 script = ExtResource("8_84iac")
+press_sound_effect = ExtResource("9_4nkqq")
+hover_sound_effect = ExtResource("10_ehtkc")
 metadata/_custom_type_script = "uid://def0qseru4vy6"
 
 [node name="Credits" type="TextureButton" parent="CanvasLayer" unique_id=1080584824]
@@ -94,6 +98,12 @@ layout_direction = 2
 texture_normal = ExtResource("9_5n0dv")
 texture_hover = ExtResource("10_ne6ao")
 
+[node name="ButtonEffects" type="Node" parent="CanvasLayer/Credits" unique_id=631128801]
+script = ExtResource("8_84iac")
+press_sound_effect = ExtResource("9_4nkqq")
+hover_sound_effect = ExtResource("10_ehtkc")
+metadata/_custom_type_script = "uid://def0qseru4vy6"
+
 [node name="Exit" type="TextureButton" parent="CanvasLayer" unique_id=2137600272]
 offset_left = 1223.9998
 offset_top = 827.00006
@@ -104,6 +114,12 @@ size_flags_vertical = 4
 layout_direction = 2
 texture_normal = ExtResource("11_tt8ml")
 texture_hover = ExtResource("12_fmarx")
+
+[node name="ButtonEffects" type="Node" parent="CanvasLayer/Exit" unique_id=1283393206]
+script = ExtResource("8_84iac")
+press_sound_effect = ExtResource("9_4nkqq")
+hover_sound_effect = ExtResource("10_ehtkc")
+metadata/_custom_type_script = "uid://def0qseru4vy6"
 
 [node name="sfx" type="TextureButton" parent="CanvasLayer" unique_id=2071381947]
 offset_left = 1426.9998
@@ -117,6 +133,12 @@ texture_normal = ExtResource("13_hkdq0")
 texture_pressed = ExtResource("14_xcoo4")
 texture_hover = ExtResource("15_jw7lb")
 
+[node name="ButtonEffects" type="Node" parent="CanvasLayer/sfx" unique_id=1626320174]
+script = ExtResource("8_84iac")
+press_sound_effect = ExtResource("9_4nkqq")
+hover_sound_effect = ExtResource("10_ehtkc")
+metadata/_custom_type_script = "uid://def0qseru4vy6"
+
 [node name="music" type="TextureButton" parent="CanvasLayer" unique_id=1054995263]
 offset_left = 1138.9999
 offset_top = 112.0
@@ -128,6 +150,12 @@ toggle_mode = true
 texture_normal = ExtResource("16_6vfk8")
 texture_pressed = ExtResource("17_1xund")
 texture_hover = ExtResource("18_msuys")
+
+[node name="ButtonEffects" type="Node" parent="CanvasLayer/music" unique_id=273346123]
+script = ExtResource("8_84iac")
+press_sound_effect = ExtResource("9_4nkqq")
+hover_sound_effect = ExtResource("10_ehtkc")
+metadata/_custom_type_script = "uid://def0qseru4vy6"
 
 [connection signal="pressed" from="CanvasLayer/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="CanvasLayer/Exit" to="." method="_on_exit_pressed"]
