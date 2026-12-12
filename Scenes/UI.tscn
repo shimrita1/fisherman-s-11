@@ -27,6 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://bw8cx8npy8ejv" path="res://Assets/bottom_right.png" id="10_jnovg"]
 [ext_resource type="Texture2D" uid="uid://blq0pnq53od0v" path="res://Assets/nett_icon_wheel.png" id="11_13dyv"]
 [ext_resource type="Texture2D" uid="uid://cj58k2iuxqi2c" path="res://Assets/locked_icon.png" id="11_68ajo"]
+[ext_resource type="AudioStream" uid="uid://cij76j2gi4g4c" path="res://sounds/sfx/wheel_press.mp3" id="20_yhvps"]
 [ext_resource type="Texture2D" uid="uid://cwo016usscix5" path="res://Assets/locked_icon_wheel.png" id="21_pinj1"]
 [ext_resource type="AudioStream" uid="uid://xc33xaddxdo1" path="res://sounds/sfx/hover.mp3" id="23_qqo6a"]
 
@@ -2395,6 +2396,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_b1goy")
 hover_sound_effect = ExtResource("23_qqo6a")
+press_sound_effect = ExtResource("20_yhvps")
 
 [node name="Panel" type="Panel" parent="ability wheel" unique_id=893550566]
 layout_mode = 1

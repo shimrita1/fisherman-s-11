@@ -22,6 +22,10 @@ var locked_modulation = Color(0.09, 0.09, 0.09, 0.902)
 
 @export var hover_sound_effect: AudioStream
 @onready var hover_audio_player := AudioStreamPlayer.new()
+
+@export var press_sound_effect: AudioStream
+@onready var press_audio_player := AudioStreamPlayer.new()
+
 func _ready():
 	visible = false
 	punch_segment.modulate = defult_modulation
@@ -29,7 +33,11 @@ func _ready():
 	speed_segment.modulate = defult_modulation
 	net_gun_segment.modulate = defult_modulation
 	add_child(hover_audio_player)
-	
+	add_child(press_audio_player)
+	hover_audio_player.stream = hover_sound_effect
+	press_audio_player.stream = press_sound_effect
+
+
 
 
 func _process(delta):
@@ -73,32 +81,36 @@ func _process(delta):
 			net_gun_lock.visible = true
 		else:
 			pass
-
 		if mouse_pos_centered.x < 0 and mouse_pos_centered.y < 0:
 			punch_segment.modulate = picked_modulation
-			hover_audio_player.stream = hover_sound_effect
 			if sfx_hover != 1: 
-				hover_audio_player.play()
+				if global.sfx:
+					hover_audio_player.play()
 				sfx_hover = 1
 		elif mouse_pos_centered.x >= 0 and mouse_pos_centered.y < 0 and global.ragelevel >= 3:
 			uzi_segment.modulate = picked_modulation
 			if sfx_hover != 2: 
-				hover_audio_player.play()
+				if global.sfx:
+					hover_audio_player.play()
 				sfx_hover = 2
 		elif mouse_pos_centered.x < 0 and mouse_pos_centered.y >= 0 and global.ragelevel >= 2:
 			speed_segment.modulate = picked_modulation
 			if sfx_hover != 3: 
-				hover_audio_player.play()
+				if global.sfx:
+					press_audio_player.play()
 				sfx_hover = 3
 		else:
 			if global.ragelevel >= 4:
 				net_gun_segment.modulate = picked_modulation
 			if sfx_hover != 4: 
-				hover_audio_player.play()
+				if global.sfx:
+					press_audio_player.play()
 				sfx_hover = 4
 				
 
 	if Input.is_action_just_released("ability wheel"):
+		if global.sfx:
+			press_audio_player.play()
 		visible = false
 		if mouse_pos_centered.x < 0 and mouse_pos_centered.y < 0:
 			global.ability = 1

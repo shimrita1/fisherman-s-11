@@ -1,5 +1,8 @@
 extends Node
 
+var sfx = true
+var music = true
+
 var health_beginning = 100.0
 var oxygen_beginning = 120.0
 var rage = 0.0
@@ -13,6 +16,7 @@ var net_cooldown_raged = 10
 var net_gun_cooldownfr = 0.0
 var money_this_round = 0
 var money = 2000
+
 
 var health = health_beginning
 var oxygen = oxygen_beginning
