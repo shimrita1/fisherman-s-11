@@ -11,9 +11,11 @@ var is_dead: bool = false
 var SPEED = global.swim_speed
 var speedadded = false
 var is_shooting = false
+var is_aiming_net = false
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var shoot_anim: AnimatedSprite2D = $"animation shoot"
+@onready var net_gun_anim: Sprite2D = $"net gun animation"
 @onready var col: CollisionShape2D = $CollisionShape2D
 @onready var punch_area: Area2D = $"puch area2d"
 @onready var raycast: RayCast2D = $"animation shoot/RayCast2D"
@@ -30,6 +32,7 @@ var base_sprite_offset = Vector2.ZERO
 var base_punch_offset = Vector2.ZERO
 var base_bang_offset = Vector2.ZERO
 var base_raycast_offset = Vector2.ZERO
+var base_net_offset = Vector2.ZERO
 
 @export var max_aim_angle_deg: float = 20.0
 @export var shoulder_pivot: Vector2 = Vector2(-8, -2)
@@ -46,10 +49,12 @@ func _ready() -> void:
 	base_shoot_offset = shoot_anim.position
 	base_shoot_img_offset = shoot_anim.offset
 	base_raycast_offset = raycast.position
+	base_net_offset = net_gun_anim.position
 	base_bang_offset = $Bang.position
 	base_punch_raged_offset = punch_area_raged.position
 	punch_area_raged.process_mode = Node.PROCESS_MODE_DISABLED
 	shoot_anim.visible = false
+	net_gun_anim.visible = false
 	
 	$"puch area2d".process_mode = $"puch area2d".PROCESS_MODE_DISABLED
 
@@ -92,10 +97,18 @@ func _physics_process(delta):
 		else:
 			is_shooting = false
 			shoot_anim.visible = false
+	
+	if global.ability == 4:
+		if Input.is_action_pressed("punch"):
+			is_aiming_net = true
+			aimnet()
+		if Input.is_action_just_released("punch"):
+			is_aiming_net = false
+			shootnet()
 
 	queue_redraw()
 
-	if is_punching or is_shooting:
+	if is_punching or is_shooting or is_aiming_net:
 		velocity = velocity.lerp(Vector2.ZERO, deceleration * delta)
 		target_rot = 0.0
 		target_col_rot = 0.0
@@ -226,6 +239,35 @@ func shoot() -> void:
 			if collider and collider.is_in_group("fish"):
 				collider.takehit(global_position, "gun")
 
+func aimnet():
+	rotation = 0.0
+	var mouse_pos = get_global_mouse_position()
+	var aim_dir = mouse_pos - global_position
+	var facing_left = aim_dir.x < 0.0
+	var max_rad = deg_to_rad(max_aim_angle_deg)
+	var raw_angle = wrapf(aim_dir.angle() - PI, -PI, PI) if facing_left else aim_dir.angle()
+	var aim_rot = clamp(raw_angle, -max_rad, max_rad)
+
+	if sprite.flip_h != facing_left:
+		sprite.flip_h = facing_left
+		sprite.reset_physics_interpolation()
+
+	var flipped_or_hidden = net_gun_anim.flip_h != facing_left or not net_gun_anim.visible
+	var pivot = Vector2(-shoulder_pivot.x if facing_left else shoulder_pivot.x, shoulder_pivot.y)
+	var arm_offset = base_net_offset - shoulder_pivot
+	if facing_left:
+		arm_offset.x = -arm_offset.x
+	net_gun_anim.flip_h = facing_left
+	net_gun_anim.position = pivot + arm_offset.rotated(aim_rot)
+	net_gun_anim.rotation = aim_rot
+	net_gun_anim.visible = true
+	if flipped_or_hidden:
+		net_gun_anim.reset_physics_interpolation()
+	sprite.play("shoot rage" if global.is_raged else "shoot")
+
+func shootnet():
+	net_gun_anim.visible = false
+
 func takebite(from_position: Vector2, knockback: float = 520.0, damage: float = 5):
 	if global.is_raged:
 		return
@@ -267,14 +309,20 @@ func ragemode(delta: float) -> void:
 			global.is_raged = false
 
 func _draw() -> void:
-	if not is_shooting:
+	if not is_shooting and not is_aiming_net:
 		return
 
 	var mouse_pos = get_global_mouse_position()
 	var facing_left = mouse_pos.x < global_position.x
 	var max_rad = deg_to_rad(max_aim_angle_deg)
-	var gun_to_mouse = mouse_pos - raycast.global_position
+
+	var start_local = Vector2((-shoulder_pivot.x - aim_line_offset.x) if facing_left else (shoulder_pivot.x + aim_line_offset.x),shoulder_pivot.y + aim_line_offset.y)
+	var start_world = to_global(start_local)
+
+	var aim_origin = raycast.global_position if is_shooting else start_world
+	var gun_to_mouse = mouse_pos - aim_origin
 	var gun_raw_angle = wrapf(gun_to_mouse.angle() - PI, -PI, PI) if facing_left else gun_to_mouse.angle()
+
 	var base_dir = Vector2.LEFT if facing_left else Vector2.RIGHT
 	var top_dir = base_dir.rotated(max_rad if facing_left else -max_rad)
 	var bot_dir = base_dir.rotated(-max_rad if facing_left else max_rad)
@@ -285,8 +333,6 @@ func _draw() -> void:
 	var normal_color = Color(1, 1, 1, 0.35)
 	var limit_color = Color(1, 0.35, 0.25, 0.85)
 
-	var start_local = Vector2((-shoulder_pivot.x - aim_line_offset.x) if facing_left else (shoulder_pivot.x + aim_line_offset.x),shoulder_pivot.y + aim_line_offset.y)
-	var start_world = to_global(start_local)
 	var top_end = to_local(start_world + top_dir * aim_line_length)
 	var bot_end = to_local(start_world + bot_dir * aim_line_length)
 

@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://e7mqtqf74kle" path="res://Assets/muscles_fisherman_Sheet.png" id="3_owm7s"]
 [ext_resource type="Texture2D" uid="uid://df5nibll3654n" path="res://Assets/fisherman_sheet final.png" id="5_ejsiy"]
 [ext_resource type="Texture2D" uid="uid://7qetoc5nbnod" path="res://Assets/uzi sheet.png" id="6_2mse5"]
+[ext_resource type="Texture2D" uid="uid://cb37f7dqrq30" path="res://Assets/net_gun.png" id="7_reotu"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ushfy"]
 radius = 15.937498
@@ -581,6 +582,7 @@ animation = &"shoot"
 autoplay = "idle"
 
 [node name="animation shoot" type="AnimatedSprite2D" parent="." unique_id=1534553636]
+visible = false
 position = Vector2(35.2, -11.2)
 scale = Vector2(0.99999976, 0.99999976)
 sprite_frames = SubResource("SpriteFrames_pldf7")
@@ -590,6 +592,11 @@ autoplay = "default"
 visible = false
 position = Vector2(22.800003, -13.600004)
 target_position = Vector2(40.40001, -0.39999962)
+
+[node name="net gun animation" type="Sprite2D" parent="." unique_id=287165838]
+position = Vector2(32.69, -8.5)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("7_reotu")
 
 [node name="puch area2d" type="Area2D" parent="." unique_id=1755221422]
 visible = false
