@@ -30,6 +30,7 @@ var hit_cooldown = 0.0
 @onready var body_shape := $CollisionShape2D as CollisionShape2D
 @onready var bite_hitbox := $"bite hitbox" as Area2D
 @onready var bite_hitbox_shape := $"bite hitbox/CollisionShape2D" as CollisionShape2D
+var is_stuck_in_net = false
 
 var sprite_pivot_y: float = 0.0
 var body_shape_base_y: float = 0.0
@@ -89,8 +90,9 @@ func _physics_process(delta: float) -> void:
 	velocity = dir * speedFake
 	if roam_zone and not is_chasing and was_inside_zone:
 		global_position = roam_zone.clamp_point(global_position)
-	
-	move_and_slide()
+
+	if not is_stuck_in_net:
+		move_and_slide()
 
 	if velocity.length() > 5.0:
 		var target_rot = wrapf(velocity.angle() - PI, -PI, PI) # -PI because sprite faces left by default

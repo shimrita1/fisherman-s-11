@@ -3,6 +3,7 @@ extends CanvasLayer
 @onready var rage_bar: TextureProgressBar = $"bottom right staff/rage bar"
 @onready var oxygen_bar: TextureProgressBar = $"botoom left staff/oxygen bar"
 @onready var health_bar: TextureProgressBar = $"botoom left staff/health bar"
+@onready var net_cooldown_bar: TextureProgressBar = $"bottom right staff/net cooldown"
 
 @onready var ability_picked_1: AnimatedSprite2D = $"bottom right staff/ability 1 pick"
 @onready var ability_picked_2: AnimatedSprite2D = $"bottom right staff/ability 2 pick"
@@ -24,6 +25,7 @@ func _ready():
 	fifth = global.oxygen_beginning / 5.0
 	oxygen_bar.max_value = global.oxygen_beginning
 	health_bar.max_value = global.health_beginning
+	net_cooldown_bar.max_value = global.net_cooldown
 
 func _process(delta):
 	var target_anim: String
@@ -43,6 +45,7 @@ func _process(delta):
 	health_bar.value = global.health
 	oxygen_bar.value = global.oxygen
 	rage_bar.value = global.rage
+	net_cooldown_bar.value = global.net_cooldown
 
 	ability_picked_1.visible = false
 	ability_picked_2.visible = false

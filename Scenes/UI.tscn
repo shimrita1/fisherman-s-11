@@ -2153,6 +2153,14 @@ animations = [{
 "speed": 3.0
 }]
 
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yhvps"]
+gradient = SubResource("Gradient_b3802")
+width = 70
+height = 70
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.95, 0.5)
+
 [node name="CanvasLayer" type="CanvasLayer" unique_id=633524724]
 script = ExtResource("1_nxvpl")
 
@@ -2363,6 +2371,18 @@ offset_top = 767.0
 offset_right = 1802.0
 offset_bottom = 807.0
 texture = ExtResource("11_68ajo")
+
+[node name="net cooldown" type="TextureProgressBar" parent="bottom right staff" unique_id=266844877]
+layout_mode = 0
+offset_left = 1746.0
+offset_top = 754.0
+offset_right = 1816.0
+offset_bottom = 824.0
+fill_mode = 3
+texture_under = SubResource("GradientTexture2D_yhvps")
+texture_progress = SubResource("GradientTexture2D_yhvps")
+tint_under = Color(1, 1, 1, 0)
+tint_progress = Color(0.2784314, 0.2784314, 0.2784314, 0.68235296)
 
 [node name="ability wheel" type="Control" parent="." unique_id=1722673851]
 visible = false

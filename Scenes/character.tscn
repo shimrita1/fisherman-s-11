@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://df5nibll3654n" path="res://Assets/fisherman_sheet final.png" id="5_ejsiy"]
 [ext_resource type="Texture2D" uid="uid://7qetoc5nbnod" path="res://Assets/uzi sheet.png" id="6_2mse5"]
 [ext_resource type="Texture2D" uid="uid://cb37f7dqrq30" path="res://Assets/net_gun.png" id="7_reotu"]
+[ext_resource type="Texture2D" uid="uid://dk1h6ld5ko3y2" path="res://Assets/net.png" id="8_a5ess"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ushfy"]
 radius = 15.937498
@@ -546,6 +547,9 @@ animations = [{
 "speed": 12.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1pysn"]
+size = Vector2(129.63377, 127.09326)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pldf7"]
 size = Vector2(67.45627, 74.80001)
 
@@ -598,6 +602,19 @@ position = Vector2(32.69, -8.5)
 scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("7_reotu")
 
+[node name="net" type="Area2D" parent="." unique_id=822140039]
+visible = false
+scale = Vector2(2.5, 2.5)
+
+[node name="net hit box" type="CollisionShape2D" parent="net" unique_id=1262671469]
+position = Vector2(1.8600006, -1.3950043)
+rotation = 0.43633235
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_1pysn")
+
+[node name="Sprite2D" type="Sprite2D" parent="net" unique_id=1327259246]
+texture = ExtResource("8_a5ess")
+
 [node name="puch area2d" type="Area2D" parent="." unique_id=1755221422]
 visible = false
 position = Vector2(45.6625, -7.0875006)
@@ -616,5 +633,7 @@ position = Vector2(0, -4.200002)
 scale = Vector2(0.99999976, 0.99999976)
 shape = SubResource("RectangleShape2D_f38vv")
 
+[connection signal="body_entered" from="net" to="." method="_on_net_body_entered"]
+[connection signal="body_exited" from="net" to="." method="_on_net_body_exited"]
 [connection signal="body_entered" from="puch area2d" to="." method="_on_puch_area_2d_body_entered"]
 [connection signal="body_entered" from="punch area raged" to="." method="_on_punch_area_raged_body_entered"]

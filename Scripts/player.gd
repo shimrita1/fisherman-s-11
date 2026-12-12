@@ -5,6 +5,7 @@ extends CharacterBody2D
 
 var get_hit_cooldown = 0.0
 var shoot_cooldown: float = 0.0
+var net_gun_cooldown = 0.0
 var is_punching = false
 var punch_cooldown = 0.6
 var is_dead: bool = false
@@ -21,10 +22,12 @@ var is_aiming_net = false
 @onready var raycast: RayCast2D = $"animation shoot/RayCast2D"
 
 @export var aim_line_offset: Vector2 = Vector2(0, -24)
+@export var net_line_offset: Vector2 = Vector2(0, -10)
 @export var aim_line_length: float = 700.0
 @export var fire_rate: float = 0.2
 @export var rage_drain_rate: float = 10.0 # 100 / 10 so its 10 seconds
 @onready var punch_area_raged: Area2D = $"punch area raged"
+@onready var net: Area2D = $net
 
 var base_punch_raged_offset = Vector2.ZERO
 var base_col_offset = Vector2.ZERO
@@ -53,6 +56,7 @@ func _ready() -> void:
 	base_bang_offset = $Bang.position
 	base_punch_raged_offset = punch_area_raged.position
 	punch_area_raged.process_mode = Node.PROCESS_MODE_DISABLED
+	net.process_mode = Node.PROCESS_MODE_DISABLED
 	shoot_anim.visible = false
 	net_gun_anim.visible = false
 	
@@ -73,6 +77,9 @@ func _physics_process(delta):
 
 	if shoot_cooldown > 0.0:
 		shoot_cooldown -= delta
+	
+	if net_gun_cooldown > 0.0:
+		net_gun_cooldown -= delta
 
 	if global.oxygen >= 0.0:
 		global.oxygen -= delta
@@ -98,7 +105,7 @@ func _physics_process(delta):
 			is_shooting = false
 			shoot_anim.visible = false
 	
-	if global.ability == 4:
+	if global.ability == 4 and net_gun_cooldown <= 0.0:
 		if Input.is_action_pressed("punch"):
 			is_aiming_net = true
 			aimnet()
@@ -265,8 +272,55 @@ func aimnet():
 		net_gun_anim.reset_physics_interpolation()
 	sprite.play("shoot rage" if global.is_raged else "shoot")
 
-func shootnet():
+func shootnet() -> void:
 	net_gun_anim.visible = false
+	rotation = 0.0
+
+	var mouse_pos = get_global_mouse_position()
+	var facing_left = mouse_pos.x < global_position.x
+	var max_rad = deg_to_rad(max_aim_angle_deg)
+
+	var start_local = Vector2(
+		(-shoulder_pivot.x - net_line_offset.x) if facing_left else (shoulder_pivot.x + net_line_offset.x),
+		shoulder_pivot.y + net_line_offset.y
+	)
+	var start_world = to_global(start_local)
+
+	var gun_to_mouse = mouse_pos - start_world
+	var raw_angle = wrapf(gun_to_mouse.angle() - PI, -PI, PI) if facing_left else gun_to_mouse.angle()
+	var clamped_angle = clamp(raw_angle, -max_rad, max_rad)
+	var ray_dir = Vector2.LEFT.rotated(clamped_angle) if facing_left else Vector2.RIGHT.rotated(clamped_angle)
+
+	var desired_dist = min(gun_to_mouse.length(), aim_line_length)
+	var ray_end = start_world + ray_dir * desired_dist
+
+	var space = get_world_2d().direct_space_state
+	var query = PhysicsRayQueryParameters2D.create(start_world, ray_end, raycast.collision_mask, [get_rid()])
+	var hit = space.intersect_ray(query)
+
+	var target_pos = hit.position if hit else ray_end
+
+	var travel_time = start_world.distance_to(target_pos) / 900.0
+	net_gun_cooldown = travel_time + global.net_cooldown_raged if global.is_raged else global.net_cooldown
+
+	net.top_level = true
+	net.global_position = start_world
+	net.rotation = ray_dir.angle()
+	net.process_mode = Node.PROCESS_MODE_INHERIT
+	net.visible = true
+	net.reset_physics_interpolation()
+
+	var tween = create_tween()
+	tween.tween_property(net, "global_position", target_pos, travel_time)
+	await tween.finished
+
+	await get_tree().create_timer(10.0 if global.is_raged else 5.0).timeout
+	for body in net.get_overlapping_bodies():
+		_on_net_body_exited(body)
+
+	net.process_mode = Node.PROCESS_MODE_DISABLED
+	net.visible = false
+	net.top_level = false
 
 func takebite(from_position: Vector2, knockback: float = 520.0, damage: float = 5):
 	if global.is_raged:
@@ -316,7 +370,8 @@ func _draw() -> void:
 	var facing_left = mouse_pos.x < global_position.x
 	var max_rad = deg_to_rad(max_aim_angle_deg)
 
-	var start_local = Vector2((-shoulder_pivot.x - aim_line_offset.x) if facing_left else (shoulder_pivot.x + aim_line_offset.x),shoulder_pivot.y + aim_line_offset.y)
+	var line_off = aim_line_offset if is_shooting else net_line_offset
+	var start_local = Vector2((-shoulder_pivot.x - line_off.x) if facing_left else (shoulder_pivot.x + line_off.x),shoulder_pivot.y + line_off.y)
 	var start_world = to_global(start_local)
 
 	var aim_origin = raycast.global_position if is_shooting else start_world
@@ -346,3 +401,11 @@ func _on_puch_area_2d_body_entered(body):
 func _on_punch_area_raged_body_entered(body):
 	if body.is_in_group("fish"):
 		body.takehit(global_position, "hand")
+
+func _on_net_body_entered(body):
+	if body.is_in_group("fish"):
+		body.is_stuck_in_net = true
+
+func _on_net_body_exited(body):
+	if body.is_in_group("fish"):
+		body.is_stuck_in_net = false

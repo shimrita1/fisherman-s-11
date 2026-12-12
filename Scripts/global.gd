@@ -8,6 +8,8 @@ var swim_speed: float = 400.0
 var speedaddon = 100
 var is_raged = false
 var ability = 1
+var net_cooldown = 15
+var net_cooldown_raged = 10
 
 var health = health_beginning
 var oxygen = oxygen_beginning

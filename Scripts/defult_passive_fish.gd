@@ -27,6 +27,7 @@ var hit_cooldown = 0.0
 @export var player : Node2D
 @onready var nav_agent := $NavigationAgent2D as NavigationAgent2D
 @onready var detection_zone := $"detection zone" as Area2D
+var is_stuck_in_net = false
 
 func _ready():
 	if not player: player = get_tree().get_first_node_in_group("player")
@@ -78,8 +79,9 @@ func _physics_process(delta: float) -> void:
 	velocity = dir * speedFake
 	if roam_zone and not is_chasing and was_inside_zone:
 		global_position = roam_zone.clamp_point(global_position)
-	
-	move_and_slide()
+
+	if not is_stuck_in_net:
+		move_and_slide()
 
 	if velocity.length() > 5.0:
 		var target_rot = wrapf(velocity.angle() - PI, -PI, PI) # -PI because sprite faces left by default
