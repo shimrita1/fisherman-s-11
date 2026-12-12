@@ -51,9 +51,12 @@ motion_mode = 1
 wall_min_slide_angle = 0.5235988
 safe_margin = 0.2
 script = ExtResource("1_2arni")
-hearts = 15.0
-SPEED = 150
+hearts = 20.0
+SPEED = 80
+roam_speed = 70.0
 flee_duration = 5.0
+ragegain = 25.0
+moneygain = 350
 knockbackforce = 100.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1429358305]
@@ -61,7 +64,7 @@ sprite_frames = SubResource("SpriteFrames_cwf36")
 autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1717752322]
-position = Vector2(92.40002, -10.799999)
+position = Vector2(75.60002, -10.799999)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_5ud7r")
 

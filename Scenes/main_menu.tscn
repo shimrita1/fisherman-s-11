@@ -158,4 +158,7 @@ hover_sound_effect = ExtResource("10_ehtkc")
 metadata/_custom_type_script = "uid://def0qseru4vy6"
 
 [connection signal="pressed" from="CanvasLayer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="CanvasLayer/Credits" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="CanvasLayer/Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="CanvasLayer/sfx" to="." method="_on_sfx_pressed"]
+[connection signal="pressed" from="CanvasLayer/music" to="." method="_on_music_pressed"]

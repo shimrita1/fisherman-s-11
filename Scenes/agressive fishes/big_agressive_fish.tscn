@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://mp4edm6ivksf" path="res://Scripts/defult_agressive_fish.gd" id="1_0nt8w"]
 [ext_resource type="Texture2D" uid="uid://5sd8g18k00b1" path="res://Assets/shark_sheet.png" id="2_0nt8w"]
+[ext_resource type="AudioStream" uid="uid://2xvr4rd6wvk2" path="res://sounds/sfx/shark_bite.mp3" id="2_f3kfg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f3kfg"]
 atlas = ExtResource("2_0nt8w")
@@ -65,12 +66,15 @@ motion_mode = 1
 wall_min_slide_angle = 0.5235988
 safe_margin = 0.2
 script = ExtResource("1_0nt8w")
-hearts = 10
+hearts = 10.0
 bite_damage = 10.0
 bite_knockback = 1100.0
+ragegain = 30
+moneygain = 500
 SPEED = 500
 roam_speed = 250.0
 knockback_taken = 100.0
+bite_sound_effect = ExtResource("2_f3kfg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=166114444]
 sprite_frames = SubResource("SpriteFrames_kkp8c")

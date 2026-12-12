@@ -8,7 +8,7 @@ var isdead = false
 @export var SPEED = 200
 @export var roam_speed: float = 100.0
 @export var flee_duration: float = 1.5
-@export var ragegain = 5
+@export var ragegain = 5.0
 @export var moneygain = 5
 var speedFake = 100
 var isInLOS = false
@@ -169,9 +169,9 @@ func takehit(from_position: Vector2, weapon: String):
 		return
 	hit_cooldown = 0.3
 	if weapon == "hand":
-		hearts -= 1 * 1.5 if global.is_raged else 1
+		hearts -= global.punch_damage * 1.5 if global.is_raged else global.punch_damage
 	if weapon == "gun":
-		hearts -= 1 * 1.5 if global.is_raged else 1
+		hearts -= global.uzi_damaga * 1.5 if global.is_raged else global.uzi_damaga
 
 	var knockbackdir = (global_position - from_position).normalized()
 	if knockbackdir == Vector2.ZERO:

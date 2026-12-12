@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://mp4edm6ivksf" path="res://Scripts/defult_agressive_fish.gd" id="1_nnhw3"]
 [ext_resource type="Texture2D" uid="uid://b35ixifqsy4m" path="res://Assets/pirhana_sheet.png" id="2_l5v6h"]
+[ext_resource type="AudioStream" uid="uid://7d36lihcotnj" path="res://sounds/sfx/pirana_bite.mp3" id="2_xxl4h"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vy6aq"]
 atlas = ExtResource("2_l5v6h")
@@ -65,6 +66,9 @@ motion_mode = 1
 wall_min_slide_angle = 0.5235988
 safe_margin = 0.2
 script = ExtResource("1_nnhw3")
+ragegain = 5
+moneygain = 20
+bite_sound_effect = ExtResource("2_xxl4h")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=166114444]
 sprite_frames = SubResource("SpriteFrames_l6pnc")

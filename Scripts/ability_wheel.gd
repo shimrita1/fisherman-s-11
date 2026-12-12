@@ -19,7 +19,6 @@ var locked_modulation = Color(0.09, 0.09, 0.09, 0.902)
 
 @onready var sfx_hover = 0
 
-
 @export var hover_sound_effect: AudioStream
 @onready var hover_audio_player := AudioStreamPlayer.new()
 
@@ -97,14 +96,14 @@ func _process(delta):
 			speed_segment.modulate = picked_modulation
 			if sfx_hover != 3: 
 				if global.sfx:
-					press_audio_player.play()
+					hover_audio_player.play()
 				sfx_hover = 3
 		else:
 			if global.ragelevel >= 4:
 				net_gun_segment.modulate = picked_modulation
 			if sfx_hover != 4: 
 				if global.sfx:
-					press_audio_player.play()
+					hover_audio_player.play()
 				sfx_hover = 4
 				
 

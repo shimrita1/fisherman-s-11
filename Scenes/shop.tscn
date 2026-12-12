@@ -42,10 +42,19 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 layout_direction = 2
-texture = ExtResource("1_fdj0q")
+texture = ExtResource("3_3ps1r")
 script = ExtResource("2_k6jq0")
 spriteFrames = SubResource("SpriteFrames_s8dlv")
 currentFrameIndex = 2
+
+[node name="money" type="Label" parent="." unique_id=2051237851]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 24.0
+offset_right = 304.0
+offset_bottom = 79.0
+theme_override_font_sizes/font_size = 40
+text = "money: 10000"
 
 [node name="upgrade speed" type="TextureButton" parent="." unique_id=2106408051]
 layout_mode = 0
@@ -63,14 +72,6 @@ offset_right = 1785.0
 offset_bottom = 984.0
 texture_normal = ExtResource("6_ymrm4")
 stretch_mode = 0
-
-[node name="Label" type="Label" parent="." unique_id=2051237851]
-layout_mode = 0
-offset_left = 83.0
-offset_top = 43.0
-offset_right = 252.0
-offset_bottom = 179.0
-theme_override_font_sizes/font_size = 40
 
 [node name="upgrade punch" type="TextureButton" parent="." unique_id=1712989447]
 layout_mode = 0

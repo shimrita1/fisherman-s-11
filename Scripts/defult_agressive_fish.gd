@@ -41,6 +41,9 @@ var bite_hitbox_base_rot: float = 0.0
 var bite_shape_base_y: float = 0.0
 var bite_shape_base_rot: float = 0.0
 
+@export var bite_sound_effect: AudioStream
+@onready var bite_audio_player := AudioStreamPlayer.new()
+
 func _ready():
 	if not player: player = get_tree().get_first_node_in_group("player")
 	last_pos = global_position
@@ -52,6 +55,9 @@ func _ready():
 	bite_hitbox_base_rot = bite_hitbox.rotation
 	bite_shape_base_y = bite_hitbox_shape.position.y
 	bite_shape_base_rot = bite_hitbox_shape.rotation
+	
+	add_child(bite_audio_player)
+	bite_audio_player.stream = bite_sound_effect
 
 	_update_flip_and_zones()
 
@@ -157,9 +163,9 @@ func takehit(from_position: Vector2, weapon: String):
 		return
 	hit_cooldown = 0.3
 	if weapon == "hand":
-		hearts -= 1 * 1.5 if global.is_raged else 1
+		hearts -= global.punch_damage * 1.5 if global.is_raged else global.punch_damage
 	if weapon == "gun":
-		hearts -= 1 * 1.5 if global.is_raged else 1
+		hearts -= global.uzi_damaga * 1.5 if global.is_raged else global.uzi_damaga
 
 	var knockbackdir = (global_position - from_position).normalized()
 	if knockbackdir == Vector2.ZERO:
@@ -197,6 +203,9 @@ func _on_bite_hitbox_body_entered(body):
 
 	if body.is_in_group("player"):
 		$AnimatedSprite2D.play("bite")
+		if global.sfx:
+			if not bite_audio_player.is_playing():
+				bite_audio_player.play()
 		body.takebite(global_position, bite_knockback, bite_damage)
 		await get_tree().create_timer(0.15).timeout
 		$AnimatedSprite2D.play("default")

@@ -28,6 +28,8 @@ func _ready():
 	net_cooldown_bar.max_value = global.net_cooldown_raged if global.is_raged else global.net_cooldown
 
 func _process(delta):
+	$"money this round".text = "Money earned this round: " + str(global.money_this_round)
+
 	var target_anim: String
 	if global.oxygen > fifth * 4.0:
 		target_anim = "nervous 1"

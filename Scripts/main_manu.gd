@@ -10,11 +10,17 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-
 func _on_play_pressed() -> void:
 	SceneTransition.change_scene("res://Scenes/main.tscn")
 
-
-
 func _on_exit_pressed() -> void:
 	get_tree().quit()
+
+func _on_sfx_pressed():
+	global.sfx = false if global.sfx else true
+
+func _on_music_pressed():
+	global.music = false if global.music else true
+
+func _on_credits_pressed():
+	SceneTransition.change_scene("res://Scenes/credits.tscn")

@@ -41,6 +41,12 @@ var base_net_offset = Vector2.ZERO
 var base_shoot_offset = Vector2.ZERO
 var base_shoot_img_offset = Vector2.ZERO
 
+@export var net_gun_sound_effect: AudioStream
+@onready var net_gun_audio_player := AudioStreamPlayer.new()
+
+@export var shoot_sound_effect: AudioStream
+@onready var shoot_audio_player := AudioStreamPlayer.new()
+
 
 func _ready() -> void:
 	SPEED = global.swim_speed
@@ -55,11 +61,15 @@ func _ready() -> void:
 	base_bang_offset = $Bang.position
 	base_punch_raged_offset = punch_area_raged.position
 	punch_area_raged.process_mode = Node.PROCESS_MODE_DISABLED
+	$"puch area2d".process_mode = $"puch area2d".PROCESS_MODE_DISABLED
 	net.process_mode = Node.PROCESS_MODE_DISABLED
 	shoot_anim.visible = false
 	net_gun_anim.visible = false
 	
-	$"puch area2d".process_mode = $"puch area2d".PROCESS_MODE_DISABLED
+	net_gun_audio_player.stream = net_gun_sound_effect
+	add_child(net_gun_audio_player)
+	shoot_audio_player.stream = shoot_sound_effect
+	add_child(shoot_audio_player)
 
 func _physics_process(delta):
 	if is_dead:
@@ -174,7 +184,7 @@ func _physics_process(delta):
 
 func punch() -> void:
 	is_punching = true
-	punch_cooldown = 0.3 if global.is_raged else 0.6
+	punch_cooldown = 0.3 if global.is_raged else global.punch_cooldown
 	var mousex = get_viewport().get_mouse_position().x
 	var screencenterx = get_viewport_rect().size.x / 2.0
 	sprite.flip_h = mousex < screencenterx
@@ -236,6 +246,8 @@ func shoot() -> void:
 
 	if shoot_cooldown <= 0.0:
 		shoot_cooldown = fire_rate
+		if global.sfx:
+			net_gun_audio_player.play()
 		raycast.force_raycast_update()
 
 		if raycast.is_colliding():
@@ -308,6 +320,8 @@ func shootnet() -> void:
 	net.process_mode = Node.PROCESS_MODE_INHERIT
 	net.visible = true
 	net.reset_physics_interpolation()
+	if global.sfx:
+		net_gun_audio_player.play()
 
 	var spin_speed = -12.0 if facing_left else 12.0
 	var tween = create_tween().set_parallel(true)

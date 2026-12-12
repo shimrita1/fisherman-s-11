@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://b6r3dn5km7lmu"]
+
+[ext_resource type="Texture2D" uid="uid://cap65fuxl3003" path="res://Assets/main menu3.png" id="1_1bamb"]
+[ext_resource type="Script" uid="uid://fl7i7e3ep65u" path="res://Scripts/AnimatedTextureRect.gd" id="2_xelri"]
+[ext_resource type="Texture2D" uid="uid://bhcl51x6whgti" path="res://Assets/main menu1.png" id="3_uah1q"]
+[ext_resource type="Texture2D" uid="uid://bcbcg2b700dqk" path="res://Assets/main menu2.png" id="4_7emq5"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_803yc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_uah1q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_7emq5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_1bamb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="credits" type="Control" unique_id=723055560]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 2
+
+[node name="AnimatedTextureRect" type="TextureRect" parent="." unique_id=127961373]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 2
+texture = ExtResource("1_1bamb")
+script = ExtResource("2_xelri")
+spriteFrames = SubResource("SpriteFrames_803yc")
+currentFrameIndex = 2
+
+[node name="Label" type="Label" parent="." unique_id=501602078]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -475.0
+offset_top = 264.0
+offset_right = 475.0
+offset_bottom = 459.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 70
+text = "this game was made by
+Geva Levi & Yiftah Betzalely "
+horizontal_alignment = 1

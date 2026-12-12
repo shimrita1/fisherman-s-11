@@ -19,14 +19,14 @@ func _ready() -> void:
 	add_child(hover_audio_player)
 
 func _on_button_pressed() -> void:
-	if button.disabled:
+	if button.disabled or not global.sfx:
 		return
 		
 	press_audio_player.stream = press_sound_effect
 	press_audio_player.play()
 
 func _on_mouse_hovered(hovered: bool) -> void:
-	if button.disabled:
+	if button.disabled or not global.sfx:
 		return
 		
 	if hovered:

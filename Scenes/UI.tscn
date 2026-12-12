@@ -2166,6 +2166,15 @@ fill_to = Vector2(0.95, 0.5)
 [node name="CanvasLayer" type="CanvasLayer" unique_id=633524724]
 script = ExtResource("1_nxvpl")
 
+[node name="money this round" type="Label" parent="." unique_id=1863671526]
+offset_left = 27.0
+offset_top = 31.0
+offset_right = 505.0
+offset_bottom = 86.0
+layout_direction = 2
+theme_override_font_sizes/font_size = 40
+text = "money this round: 10000"
+
 [node name="botoom left staff" type="Control" parent="." unique_id=1195239497]
 layout_mode = 3
 anchors_preset = 15
