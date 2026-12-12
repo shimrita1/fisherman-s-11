@@ -1,0 +1,535 @@
+[gd_scene format=3 uid="uid://cm2fbutyl4ob0"]
+
+[ext_resource type="Script" uid="uid://ptl57aq6hrxq" path="res://Scripts/canvas_layer.gd" id="1_nxvpl"]
+[ext_resource type="Texture2D" uid="uid://davnktqwxoyg3" path="res://Assets/selector1.png" id="2_5q4fb"]
+[ext_resource type="Script" uid="uid://cdfm12wl3arry" path="res://Scripts/ability_wheel.gd" id="3_b1goy"]
+[ext_resource type="Texture2D" uid="uid://yix3xixo11r1" path="res://Assets/wheel.png" id="3_dewlx"]
+[ext_resource type="Texture2D" uid="uid://dk2ktmterbuxw" path="res://Assets/selector2.png" id="3_mqm5i"]
+[ext_resource type="Texture2D" uid="uid://br62po5afvcjb" path="res://Assets/selector3.png" id="4_jnovg"]
+[ext_resource type="Texture2D" uid="uid://dnhug28ud3q0b" path="res://Assets/top_left.png" id="4_vqx31"]
+[ext_resource type="Texture2D" uid="uid://njp7kjtccp4f" path="res://Assets/hand_icon_wheel.png" id="5_b1goy"]
+[ext_resource type="Texture2D" uid="uid://b4yxorailjx4c" path="res://Assets/selector4.png" id="5_mqm5i"]
+[ext_resource type="Texture2D" uid="uid://ehsaxb6gmn8k" path="res://Assets/maybe ring.png" id="6_d1ul7"]
+[ext_resource type="Texture2D" uid="uid://coxx48ox43gkc" path="res://Assets/bottom_left.png" id="6_n04ve"]
+[ext_resource type="Texture2D" uid="uid://b4d2coqvplcvl" path="res://Assets/hand_icon.png" id="7_d1ul7"]
+[ext_resource type="Texture2D" uid="uid://hg6idii1ha8a" path="res://Assets/shoe_icon_wheel.png" id="7_wi7yl"]
+[ext_resource type="Texture2D" uid="uid://dq8r28jno844c" path="res://Assets/top_right.png" id="8_5q4fb"]
+[ext_resource type="Texture2D" uid="uid://nh23ry5ns02w" path="res://Assets/uzi_icon.png" id="8_pinj1"]
+[ext_resource type="Texture2D" uid="uid://duovobg1q7yao" path="res://Assets/shoe_icon.png" id="9_68ajo"]
+[ext_resource type="Texture2D" uid="uid://c2jk7ccnaop7k" path="res://Assets/uzi_icon_wheel.png" id="9_mqm5i"]
+[ext_resource type="Texture2D" uid="uid://67patyxhh4am" path="res://Assets/nett_icon.png" id="10_iufls"]
+[ext_resource type="Texture2D" uid="uid://bw8cx8npy8ejv" path="res://Assets/bottom_right.png" id="10_jnovg"]
+[ext_resource type="Texture2D" uid="uid://blq0pnq53od0v" path="res://Assets/nett_icon_wheel.png" id="11_13dyv"]
+[ext_resource type="Texture2D" uid="uid://cj58k2iuxqi2c" path="res://Assets/locked_icon.png" id="11_68ajo"]
+[ext_resource type="Texture2D" uid="uid://cwo016usscix5" path="res://Assets/locked_icon_wheel.png" id="21_pinj1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13dyv"]
+atlas = ExtResource("2_5q4fb")
+region = Rect2(0, 0, 44, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r71lk"]
+atlas = ExtResource("2_5q4fb")
+region = Rect2(44, 0, 44, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d1ul7"]
+atlas = ExtResource("2_5q4fb")
+region = Rect2(88, 0, 44, 33)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f38vv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_13dyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r71lk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d1ul7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8rtp"]
+atlas = ExtResource("4_jnovg")
+region = Rect2(0, 0, 36, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_612k1"]
+atlas = ExtResource("4_jnovg")
+region = Rect2(36, 0, 36, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_us6mg"]
+atlas = ExtResource("4_jnovg")
+region = Rect2(72, 0, 36, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7ourf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8rtp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_612k1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_us6mg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pinj1"]
+atlas = ExtResource("3_mqm5i")
+region = Rect2(0, 0, 41, 37)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_68ajo"]
+atlas = ExtResource("3_mqm5i")
+region = Rect2(41, 0, 41, 37)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iufls"]
+atlas = ExtResource("3_mqm5i")
+region = Rect2(82, 0, 41, 37)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1pysn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pinj1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_68ajo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iufls")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jnovg"]
+atlas = ExtResource("5_mqm5i")
+region = Rect2(0, 0, 33, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8blbl"]
+atlas = ExtResource("5_mqm5i")
+region = Rect2(33, 0, 33, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bb0on"]
+atlas = ExtResource("5_mqm5i")
+region = Rect2(66, 0, 33, 42)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vaxwt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jnovg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8blbl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bb0on")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_b3802"]
+interpolation_mode = 1
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_b3802"]
+gradient = SubResource("Gradient_b3802")
+width = 225
+height = 225
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.95, 0.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wijgc"]
+atlas = ExtResource("6_d1ul7")
+region = Rect2(0, 0, 122, 121)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yhvps"]
+atlas = ExtResource("6_d1ul7")
+region = Rect2(122, 0, 122, 121)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tb15e"]
+atlas = ExtResource("6_d1ul7")
+region = Rect2(244, 0, 122, 121)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pldf7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wijgc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yhvps")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tb15e")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=633524724]
+script = ExtResource("1_nxvpl")
+
+[node name="hp" type="Label" parent="." unique_id=951614845]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 33.0
+offset_top = -121.0
+offset_right = 124.0
+offset_bottom = -33.0
+grow_vertical = 0
+layout_direction = 2
+theme_override_font_sizes/font_size = 64
+text = "hp: "
+
+[node name="oxygen" type="Label" parent="." unique_id=1444552531]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 35.0
+offset_top = -202.0
+offset_right = 291.0
+offset_bottom = -109.0
+grow_vertical = 0
+layout_direction = 2
+theme_override_font_sizes/font_size = 64
+text = "oxygen: "
+
+[node name="bottom right staff" type="Control" parent="." unique_id=1407594306]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 2
+
+[node name="ability 1 pick" type="AnimatedSprite2D" parent="bottom right staff" unique_id=2005179146]
+position = Vector2(1630.5, 964)
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_f38vv")
+autoplay = "default"
+frame = 2
+frame_progress = 0.95844835
+
+[node name="ability 2 pick" type="AnimatedSprite2D" parent="bottom right staff" unique_id=1168839777]
+position = Vector2(1703, 820.25)
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_7ourf")
+autoplay = "default"
+frame_progress = 0.42472982
+
+[node name="ability 3 pick" type="AnimatedSprite2D" parent="bottom right staff" unique_id=1591293417]
+position = Vector2(1649.25, 881.5)
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_1pysn")
+autoplay = "default"
+frame = 1
+frame_progress = 0.47169876
+
+[node name="ability 4 pick" type="AnimatedSprite2D" parent="bottom right staff" unique_id=1698325386]
+position = Vector2(1781.75, 802.75)
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_vaxwt")
+autoplay = "default"
+frame_progress = 0.45229644
+
+[node name="rage bar" type="TextureProgressBar" parent="bottom right staff" unique_id=903681376]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -245.0
+offset_right = -25.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+layout_direction = 2
+step = 0.0
+fill_mode = 3
+texture_under = SubResource("GradientTexture2D_b3802")
+texture_progress = SubResource("GradientTexture2D_b3802")
+tint_under = Color(0.23392546, 0.23392546, 0.23392543, 0.49803922)
+tint_progress = Color(0.972549, 0.03137255, 0.15686275, 1)
+
+[node name="rage frame" type="AnimatedSprite2D" parent="bottom right staff/rage bar" unique_id=599543177]
+position = Vector2(73, 74)
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_pldf7")
+autoplay = "default"
+frame_progress = 0.21976545
+
+[node name="hand icon" type="TextureRect" parent="bottom right staff" unique_id=15234263]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -323.0
+offset_top = -140.00006
+offset_right = -304.0
+offset_bottom = -121.00006
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("7_d1ul7")
+
+[node name="uzi icon" type="TextureRect" parent="bottom right staff" unique_id=1862233823]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -243.0
+offset_top = -294.0
+offset_right = -227.0
+offset_bottom = -276.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("8_pinj1")
+
+[node name="speed icon" type="TextureRect" parent="bottom right staff" unique_id=1000573538]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -301.0
+offset_top = -230.0
+offset_right = -283.0
+offset_bottom = -212.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("9_68ajo")
+
+[node name="net gun icon" type="TextureRect" parent="bottom right staff" unique_id=1545986501]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -165.0
+offset_top = -313.99994
+offset_right = -144.0
+offset_bottom = -294.99994
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("10_iufls")
+
+[node name="uzi lock" type="TextureRect" parent="bottom right staff" unique_id=652926854]
+layout_mode = 0
+offset_left = 1679.0
+offset_top = 786.0
+offset_right = 1719.0
+offset_bottom = 826.0
+texture = ExtResource("11_68ajo")
+
+[node name="speed lock" type="TextureRect" parent="bottom right staff" unique_id=55204644]
+layout_mode = 0
+offset_left = 1622.0
+offset_top = 852.0
+offset_right = 1662.0
+offset_bottom = 892.0
+texture = ExtResource("11_68ajo")
+
+[node name="net gun lock" type="TextureRect" parent="bottom right staff" unique_id=2091819046]
+layout_mode = 0
+offset_left = 1762.0
+offset_top = 767.0
+offset_right = 1802.0
+offset_bottom = 807.0
+texture = ExtResource("11_68ajo")
+
+[node name="ability wheel" type="Control" parent="." unique_id=1722673851]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_b1goy")
+
+[node name="Panel" type="Panel" parent="ability wheel" unique_id=893550566]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 2
+
+[node name="ability wheel" type="TextureRect" parent="ability wheel/Panel" unique_id=1050732007]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -179.0
+offset_top = -183.50003
+offset_right = 179.0
+offset_bottom = 183.50003
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.5, 2.5)
+pivot_offset = Vector2(179, 183.5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+layout_direction = 2
+texture = ExtResource("3_dewlx")
+
+[node name="punch sagment" type="TextureRect" parent="ability wheel/Panel/ability wheel" unique_id=59859510]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.2
+offset_top = -162.80006
+offset_right = -0.19999695
+offset_bottom = -0.8000641
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_vqx31")
+
+[node name="speed sagment" type="TextureRect" parent="ability wheel/Panel/ability wheel" unique_id=914687165]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -164.59999
+offset_top = -0.80000305
+offset_right = -0.59999084
+offset_bottom = 161.2
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_n04ve")
+
+[node name="uzi sagment" type="TextureRect" parent="ability wheel/Panel/ability wheel" unique_id=1988487071]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.3998108
+offset_top = -162.19992
+offset_right = 163.60019
+offset_bottom = -1.1999054
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_5q4fb")
+
+[node name="net gun sagment" type="TextureRect" parent="ability wheel/Panel/ability wheel" unique_id=1210069855]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1.1994934
+offset_top = -1.199997
+offset_right = 163.80054
+offset_bottom = 161.8
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_jnovg")
+
+[node name="punch icon" type="TextureRect" parent="ability wheel/Panel/ability wheel" unique_id=10342469]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -279.0
+offset_top = -281.90002
+offset_right = -207.00002
+offset_bottom = -221.90002
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("5_b1goy")
+
+[node name="speed icon" type="TextureRect" parent="ability wheel/Panel/ability wheel" unique_id=1971249822]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -280.19995
+offset_top = 212.7
+offset_right = -208.19997
+offset_bottom = 277.7
+grow_horizontal = 0
+texture = ExtResource("7_wi7yl")
+
+[node name="net gun icon" type="TextureRect" parent="ability wheel/Panel/ability wheel" unique_id=115611568]
+layout_mode = 1
+offset_left = 201.8
+offset_top = 210.7
+offset_right = 285.80002
+offset_bottom = 279.69998
+texture = ExtResource("11_13dyv")
+
+[node name="uzi icon" type="TextureRect" parent="ability wheel/Panel/ability wheel" unique_id=1299726027]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 202.2
+offset_top = -283.50003
+offset_right = 286.2
+offset_bottom = -214.50003
+grow_vertical = 0
+texture = ExtResource("9_mqm5i")
+
+[node name="lock uzi" type="TextureRect" parent="ability wheel/Panel/ability wheel" unique_id=1138507875]
+layout_mode = 0
+offset_left = 218.2
+offset_top = 78.70001
+offset_right = 266.2
+offset_bottom = 141.70001
+texture = ExtResource("21_pinj1")
+
+[node name="lock speed" type="TextureRect" parent="ability wheel/Panel/ability wheel" unique_id=562081378]
+layout_mode = 0
+offset_left = 86.99999
+offset_top = 211.9
+offset_right = 135.0
+offset_bottom = 274.9
+texture = ExtResource("21_pinj1")
+
+[node name="lock net gun" type="TextureRect" parent="ability wheel/Panel/ability wheel" unique_id=1391948459]
+layout_mode = 0
+offset_left = 219.79996
+offset_top = 211.49997
+offset_right = 267.79996
+offset_bottom = 274.5
+texture = ExtResource("21_pinj1")

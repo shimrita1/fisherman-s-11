@@ -171,7 +171,8 @@ func takehit(from_position: Vector2):
 func die():
 	collision_layer = 0
 	isdead = true
-	global.rage += ragegain
+	if not global.is_raged:
+		global.rage += ragegain
 
 	$AnimatedSprite2D.play("death")
 	$AnimatedSprite2D.modulate = Color("434343")

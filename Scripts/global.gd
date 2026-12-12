@@ -2,10 +2,12 @@ extends Node
 
 var health_beginning = 100.0
 var oxygen_beginning = 120.0
-var rage = 50.0
+var rage = 0.0
 var ragelevel = 1
 var swim_speed: float = 400.0
+var speedaddon = 100
 var is_raged = false
+var ability = 1
 
 var health = health_beginning
 var oxygen = oxygen_beginning

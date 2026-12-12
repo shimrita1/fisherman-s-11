@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://gi5ipxtw7eyi"]
 
+[ext_resource type="Script" uid="uid://itniy0r07g2s" path="res://Scripts/defult_passive_fish.gd" id="1_2arni"]
 [ext_resource type="Texture2D" uid="uid://bnrgutqminhwn" path="res://Assets/wale_sheet.png" id="2_5ud7r"]
-[ext_resource type="Script" uid="uid://ct6okkn0mm4r6" path="res://Scripts/whale_passive_fish.gd" id="2_kwhk8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_opc7j"]
 atlas = ExtResource("2_5ud7r")
@@ -50,8 +50,8 @@ scale = Vector2(2.5, 2.5)
 motion_mode = 1
 wall_min_slide_angle = 0.5235988
 safe_margin = 0.2
-script = ExtResource("2_kwhk8")
-hearts = 15
+script = ExtResource("1_2arni")
+hearts = 15.0
 SPEED = 150
 flee_duration = 5.0
 knockbackforce = 100.0

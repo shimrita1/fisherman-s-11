@@ -7,6 +7,8 @@ var get_hit_cooldown = 0.0
 var is_punching = false
 var punch_cooldown = 0.6
 var is_dead: bool = false
+var SPEED = global.swim_speed
+var speedadded = false
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var col: CollisionShape2D = $CollisionShape2D
@@ -19,11 +21,15 @@ var base_punch_raged_offset = Vector2.ZERO
 var base_col_offset = Vector2.ZERO
 var base_sprite_offset = Vector2.ZERO
 var base_punch_offset = Vector2.ZERO
+var base_bang_offset = Vector2.ZERO
 
 func _ready() -> void:
+	SPEED = global.swim_speed
+	
 	base_col_offset = col.position
 	base_sprite_offset = sprite.position
 	base_punch_offset = punch_area.position
+	base_bang_offset = $Bang.position
 	base_punch_raged_offset = punch_area_raged.position
 	punch_area_raged.process_mode = Node.PROCESS_MODE_DISABLED
 	
@@ -46,16 +52,24 @@ func _physics_process(delta):
 		global.oxygen -= delta
 	deadcheck()
 	ragemode(delta)
+	
+	if global.ability == 1:
+		if Input.is_action_just_released("punch") and not is_punching and punch_cooldown <= 0:
+			punch()
 
-	if Input.is_action_just_released("punch") and not is_punching and punch_cooldown <= 0:
-		punch()
+	if global.ability == 3 and not speedadded:
+		SPEED += global.speedaddon
+		speedadded = true
+	if global.ability != 3:
+		SPEED = global.swim_speed
+		speedadded = false
 
 	if is_punching:
 		velocity = velocity.lerp(Vector2.ZERO, deceleration * delta)
 		target_rot = 0.0
 		target_col_rot = 0.0
 	elif input_direction != Vector2.ZERO:
-		var current_speed = global.swim_speed * (1.4 if global.is_raged else 1.0)
+		var current_speed = SPEED * (1.4 if global.is_raged else 1.0)
 		velocity = velocity.lerp(input_direction * current_speed, acceleration * delta)
 		if not global.is_raged:
 			sprite.play("swim")
@@ -114,6 +128,9 @@ func punch() -> void:
 	var mousex = get_viewport().get_mouse_position().x
 	var screencenterx = get_viewport_rect().size.x / 2.0
 	sprite.flip_h = mousex < screencenterx
+	$Bang.visible = true
+	$Bang.flip_h = mousex < screencenterx
+	$Bang.position.x = -base_bang_offset.x if mousex < screencenterx else base_bang_offset.x
 
 	var active_area = punch_area_raged if global.is_raged else punch_area
 	active_area.process_mode = Node.PROCESS_MODE_INHERIT
@@ -122,6 +139,8 @@ func punch() -> void:
 	punch_area.process_mode = Node.PROCESS_MODE_DISABLED
 	punch_area_raged.process_mode = Node.PROCESS_MODE_DISABLED
 	await get_tree().create_timer(0.25).timeout
+	$Bang.visible = false
+
 	is_punching = false
 
 func takebite(from_position: Vector2, knockback: float = 520.0, damage: float = 5):

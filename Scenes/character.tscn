@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bp6y8snfjypmi"]
 
 [ext_resource type="Script" uid="uid://cm760gvltvbyh" path="res://Scripts/player.gd" id="1_ushfy"]
+[ext_resource type="Texture2D" uid="uid://cwhm7rcg534rp" path="res://Assets/bang.png" id="2_nytcm"]
 [ext_resource type="Texture2D" uid="uid://jjqosg37tvyf" path="res://Assets/fisherman spritesheet.png" id="2_ushfy"]
 [ext_resource type="Texture2D" uid="uid://e7mqtqf74kle" path="res://Assets/muscles_fisherman_Sheet.png" id="3_owm7s"]
 
@@ -322,10 +323,10 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pldf7"]
-size = Vector2(61.437515, 70.55002)
+size = Vector2(67.45627, 74.80001)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f38vv"]
-size = Vector2(82.71901, 102.40002)
+size = Vector2(82.71901, 93.20001)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=962262040 groups=["player"]]
 scale = Vector2(2.5, 2.5)
@@ -344,16 +345,23 @@ position_smoothing_speed = 7.0
 position = Vector2(0, 1)
 shape = SubResource("CapsuleShape2D_ushfy")
 
+[node name="Bang" type="Sprite2D" parent="." unique_id=1362231764]
+visible = false
+position = Vector2(40.799995, -12.799997)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("2_nytcm")
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1677258674]
 position = Vector2(12.187499, 0)
 sprite_frames = SubResource("SpriteFrames_owm7s")
-animation = &"idle"
+animation = &"punch"
 autoplay = "idle"
 
 [node name="puch area2d" type="Area2D" parent="." unique_id=1755221422]
 position = Vector2(45.6625, -7.0875006)
 
 [node name="punch hit box" type="CollisionShape2D" parent="puch area2d" unique_id=797020073]
+position = Vector2(3.009369, -6.312499)
 scale = Vector2(0.99999976, 0.99999976)
 shape = SubResource("RectangleShape2D_pldf7")
 
@@ -361,6 +369,7 @@ shape = SubResource("RectangleShape2D_pldf7")
 position = Vector2(56.399963, -7.1999974)
 
 [node name="punch hit box raged" type="CollisionShape2D" parent="punch area raged" unique_id=2053219428]
+position = Vector2(0, -4.200002)
 scale = Vector2(0.99999976, 0.99999976)
 shape = SubResource("RectangleShape2D_f38vv")
 

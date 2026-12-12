@@ -13,11 +13,10 @@
 [ext_resource type="PackedScene" uid="uid://wfhaobu0m46v" path="res://Scenes/passive fishes/defult_passive_fish_3.tscn" id="7_fdnlq"]
 [ext_resource type="PackedScene" uid="uid://dlwlans3snipm" path="res://Scenes/passive fishes/defult_passive_fish_4.tscn" id="8_jkdf5"]
 [ext_resource type="PackedScene" uid="uid://dvyfewmx6x708" path="res://Scenes/agressive fishes/big_agressive_fish.tscn" id="9_h1bgf"]
-[ext_resource type="Script" uid="uid://ptl57aq6hrxq" path="res://Scripts/canvas_layer.gd" id="9_ynf5e"]
 [ext_resource type="PackedScene" uid="uid://gi5ipxtw7eyi" path="res://Scenes/passive fishes/whale_passive_fish.tscn" id="10_b3802"]
 [ext_resource type="PackedScene" uid="uid://cnoa3xe2uo8ig" path="res://Scenes/passive fishes/red_head_passive_fish.tscn" id="10_fdnlq"]
 [ext_resource type="PackedScene" uid="uid://ba55yam10btyr" path="res://Scenes/agressive fishes/medium_agressive_fish.tscn" id="10_wsu2k"]
-[ext_resource type="Texture2D" uid="uid://bgoj6b1k0l6og" path="res://Assets/ring.png" id="18_b3802"]
+[ext_resource type="PackedScene" uid="uid://cm2fbutyl4ob0" path="res://Scenes/UI.tscn" id="17_h1bgf"]
 
 [sub_resource type="Resource" id="Resource_kry3j"]
 script = ExtResource("3_21xkr")
@@ -300,47 +299,6 @@ shader_parameter/strength = 1.0
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pldf7"]
 bg_color = Color(0.007843138, 0.3019608, 0.7921569, 0.3019608)
 
-[sub_resource type="Gradient" id="Gradient_b3802"]
-interpolation_mode = 1
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_b3802"]
-gradient = SubResource("Gradient_b3802")
-width = 225
-height = 225
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.95, 0.5)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_b3802"]
-atlas = ExtResource("18_b3802")
-region = Rect2(0, 0, 122, 121)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fevyy"]
-atlas = ExtResource("18_b3802")
-region = Rect2(122, 0, 122, 121)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hibaj"]
-atlas = ExtResource("18_b3802")
-region = Rect2(244, 0, 122, 121)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_pldf7"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_b3802")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fevyy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hibaj")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 3.0
-}]
-
 [node name="Main" type="Node2D" unique_id=327002930]
 
 [node name="TileMapLayer" parent="." unique_id=779035515 instance=ExtResource("1_jjvhh")]
@@ -614,7 +572,6 @@ hearts = 3.0
 
 [node name="whale_passive_fish" parent="fishes" unique_id=1485257056 instance=ExtResource("10_b3802")]
 position = Vector2(-6877.0005, 6593.0005)
-hearts = 3.0
 
 [node name="whale_passive_fish2" parent="fishes" unique_id=1905173773 instance=ExtResource("10_b3802")]
 position = Vector2(-4835, 7659)
@@ -644,7 +601,6 @@ hearts = 3.0
 
 [node name="whale_passive_fish3" parent="fishes" unique_id=1722171848 instance=ExtResource("10_b3802")]
 position = Vector2(-4380, 5326)
-hearts = 3.0
 
 [node name="red_head_passive_fish6" parent="fishes" unique_id=1493566129 instance=ExtResource("10_fdnlq")]
 position = Vector2(-2906, 5743)
@@ -679,61 +635,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_pldf7")
 [node name="character" parent="." unique_id=1743987569 instance=ExtResource("1_jjgbg")]
 position = Vector2(-840.0001, 627)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1272971442]
-script = ExtResource("9_ynf5e")
-
-[node name="hp" type="Label" parent="CanvasLayer" unique_id=25380310]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 33.0
-offset_top = -121.0
-offset_right = 124.0
-offset_bottom = -33.0
-grow_vertical = 0
-layout_direction = 2
-theme_override_font_sizes/font_size = 64
-text = "hp: "
-
-[node name="oxygen" type="Label" parent="CanvasLayer" unique_id=262445346]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 35.0
-offset_top = -202.0
-offset_right = 291.0
-offset_bottom = -109.0
-grow_vertical = 0
-layout_direction = 2
-theme_override_font_sizes/font_size = 64
-text = "oxygen: "
-
-[node name="rage bar" type="TextureProgressBar" parent="CanvasLayer" unique_id=1294794495]
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -234.0
-offset_top = -230.0
-offset_right = -9.0
-offset_bottom = -5.0
-grow_horizontal = 0
-grow_vertical = 0
-layout_direction = 2
-step = 0.0
-fill_mode = 3
-texture_under = SubResource("GradientTexture2D_b3802")
-texture_progress = SubResource("GradientTexture2D_b3802")
-tint_under = Color(0.23392546, 0.23392546, 0.23392543, 0.49803922)
-tint_progress = Color(0.7529412, 0.11764706, 0, 1)
-
-[node name="rage frame" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1313914962]
-position = Vector2(1759, 924)
-scale = Vector2(2.5, 2.5)
-sprite_frames = SubResource("SpriteFrames_pldf7")
-autoplay = "default"
-frame_progress = 0.21976545
+[node name="CanvasLayer" parent="." unique_id=633524724 instance=ExtResource("17_h1bgf")]
 
 [editable path="roam zones/shallows 1"]
 [editable path="roam zones/shallows 2"]
