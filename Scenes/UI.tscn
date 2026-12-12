@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ptl57aq6hrxq" path="res://Scripts/canvas_layer.gd" id="1_nxvpl"]
 [ext_resource type="Texture2D" uid="uid://davnktqwxoyg3" path="res://Assets/selector1.png" id="2_5q4fb"]
 [ext_resource type="Texture2D" uid="uid://cgho5jvsoxncy" path="res://Assets/portrait_1.png" id="2_iufls"]
+[ext_resource type="FontFile" uid="uid://bgg0choqof1ol" path="res://others/Pepperoni-Regular-V2.otf" id="2_tb15e"]
 [ext_resource type="Texture2D" uid="uid://hx3e6mhcmomk" path="res://Assets/portrait_2.png" id="3_8blbl"]
 [ext_resource type="Script" uid="uid://cdfm12wl3arry" path="res://Scripts/ability_wheel.gd" id="3_b1goy"]
 [ext_resource type="Texture2D" uid="uid://yix3xixo11r1" path="res://Assets/wheel.png" id="3_dewlx"]
@@ -2168,12 +2169,13 @@ script = ExtResource("1_nxvpl")
 
 [node name="money this round" type="Label" parent="." unique_id=1863671526]
 offset_left = 27.0
-offset_top = 31.0
-offset_right = 505.0
-offset_bottom = 86.0
+offset_top = 15.0
+offset_right = 294.0
+offset_bottom = 96.0
 layout_direction = 2
-theme_override_font_sizes/font_size = 40
-text = "money this round: 10000"
+theme_override_fonts/font = ExtResource("2_tb15e")
+theme_override_font_sizes/font_size = 60
+text = "0$ this round"
 
 [node name="botoom left staff" type="Control" parent="." unique_id=1195239497]
 layout_mode = 3

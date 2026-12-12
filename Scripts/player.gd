@@ -23,7 +23,6 @@ var is_aiming_net = false
 @export var aim_line_offset: Vector2 = Vector2(0, -24)
 @export var net_line_offset: Vector2 = Vector2(0, -10)
 @export var aim_line_length: float = 700.0
-@export var fire_rate: float = 0.2
 @export var rage_drain_rate: float = 10.0 # 100 / 10 so its 10 seconds
 @onready var punch_area_raged: Area2D = $"punch area raged"
 @onready var net: Area2D = $net
@@ -40,6 +39,7 @@ var base_net_offset = Vector2.ZERO
 @export var shoulder_pivot: Vector2 = Vector2(-8, -2)
 var base_shoot_offset = Vector2.ZERO
 var base_shoot_img_offset = Vector2.ZERO
+var fire_rate: float = global.uzi_fire_rate
 
 @export var net_gun_sound_effect: AudioStream
 @onready var net_gun_audio_player := AudioStreamPlayer.new()
@@ -72,6 +72,7 @@ func _ready() -> void:
 	add_child(shoot_audio_player)
 
 func _physics_process(delta):
+	print_debug(global.punch_damage)
 	if is_dead:
 		return
 	var target_rot = 0.0
@@ -205,7 +206,7 @@ func punch() -> void:
 
 func shoot() -> void:
 	rotation = 0.0
-	fire_rate = 0.1 if global.is_raged else 0.2
+	var current_fire_rate = 0.05 if global.is_raged else fire_rate
 
 	# animations
 	var mouse_pos = get_global_mouse_position()
@@ -245,17 +246,20 @@ func shoot() -> void:
 	raycast.target_position = raycast.to_local(target_world)
 
 	if shoot_cooldown <= 0.0:
-		shoot_cooldown = fire_rate
+		shoot_cooldown = current_fire_rate
 		if global.sfx:
-			net_gun_audio_player.play()
+			shoot_audio_player.play()
 		raycast.force_raycast_update()
 
+		var end_pos = target_world
 		if raycast.is_colliding():
 			var collider = raycast.get_collider()
-			var hit_point = raycast.get_collision_point()
+			end_pos = raycast.get_collision_point()
 
 			if collider and collider.is_in_group("fish"):
 				collider.takehit(global_position, "gun")
+
+		spawn_bullet_tracer(raycast.global_position, end_pos)
 
 func aimnet():
 	rotation = 0.0
@@ -312,7 +316,7 @@ func shootnet() -> void:
 	var target_pos = hit.position if hit else ray_end
 
 	var travel_time = start_world.distance_to(target_pos) / 900.0
-	global.net_gun_cooldownfr = travel_time + (global.net_cooldown_raged if global.is_raged else global.net_cooldown)
+	global.net_gun_cooldownfr = travel_time + ((global.net_cooldown - 5) if global.is_raged else global.net_cooldown)
 
 	net.top_level = true
 	net.global_position = start_world
@@ -329,7 +333,7 @@ func shootnet() -> void:
 	tween.tween_property(net, "rotation", net.rotation + travel_time * spin_speed, travel_time)
 	await tween.finished
 
-	await get_tree().create_timer(10.0 if global.is_raged else 5.0).timeout
+	await get_tree().create_timer((global.net_time_staying + 5) if global.is_raged else global.net_time_staying).timeout
 	for body in net.get_overlapping_bodies():
 		_on_net_body_exited(body)
 
@@ -408,6 +412,29 @@ func _draw() -> void:
 
 	draw_dashed_line(start_local, top_end, limit_color if at_top_limit else normal_color, 1.0, 6.0)
 	draw_dashed_line(start_local, bot_end, limit_color if at_bot_limit else normal_color, 1.0, 6.0)
+
+func spawn_bullet_tracer(from_pos: Vector2, to_pos: Vector2) -> void:
+	var dist := from_pos.distance_to(to_pos)
+	if dist < 2.0:
+		return
+
+	var bullet := Line2D.new()
+	bullet.width = 4.0
+	bullet.default_color = Color(1.0, 0.85, 0.3, 1.0) # bright yellow-orange bullet
+	bullet.begin_cap_mode = Line2D.LINE_CAP_ROUND
+	bullet.end_cap_mode = Line2D.LINE_CAP_ROUND
+
+	var dir := (to_pos - from_pos).normalized()
+	var streak_len := minf(35.0, dist)
+	bullet.points = PackedVector2Array([Vector2.ZERO, dir * streak_len])
+	bullet.global_position = from_pos
+
+	get_tree().current_scene.add_child(bullet)
+
+	var travel_time := dist / 1800.0
+	var tween := bullet.create_tween()
+	tween.tween_property(bullet, "global_position", to_pos - dir * streak_len, travel_time)
+	tween.tween_callback(bullet.queue_free)
 
 func _on_puch_area_2d_body_entered(body):
 	if body.is_in_group("fish"):

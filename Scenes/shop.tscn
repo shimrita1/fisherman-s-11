@@ -1,23 +1,43 @@
 [gd_scene format=3 uid="uid://br0d7k878a3r5"]
 
 [ext_resource type="Script" uid="uid://t5c4ry0rc0p7" path="res://Scripts/shop.gd" id="1_3ps1r"]
-[ext_resource type="Texture2D" uid="uid://cap65fuxl3003" path="res://Assets/main menu3.png" id="1_fdj0q"]
+[ext_resource type="Texture2D" uid="uid://c6wvnub3m5x4d" path="res://Assets/shop_bg1.png" id="2_3ps1r"]
 [ext_resource type="Script" uid="uid://fl7i7e3ep65u" path="res://Scripts/AnimatedTextureRect.gd" id="2_k6jq0"]
-[ext_resource type="Texture2D" uid="uid://bhcl51x6whgti" path="res://Assets/main menu1.png" id="3_3ps1r"]
-[ext_resource type="Texture2D" uid="uid://bcbcg2b700dqk" path="res://Assets/main menu2.png" id="4_ymrm4"]
-[ext_resource type="Texture2D" uid="uid://ddv8a3jyruoii" path="res://Assets/temps/icon.svg" id="6_ymrm4"]
+[ext_resource type="Texture2D" uid="uid://c5ml0dyfu43x4" path="res://Assets/shop_bg2.png" id="4_ymrm4"]
+[ext_resource type="Texture2D" uid="uid://cc0ehdaqohogp" path="res://Assets/shop_bg3.png" id="5_s8dlv"]
+[ext_resource type="FontFile" uid="uid://bgg0choqof1ol" path="res://others/Pepperoni-Regular-V2.otf" id="6_1shhe"]
+[ext_resource type="Texture2D" uid="uid://cjs4xg0pw7mc0" path="res://Assets/SHOP_BUTTONS/shop_button_shoe1.png" id="6_6rctg"]
+[ext_resource type="Texture2D" uid="uid://brmxonuumcop7" path="res://Assets/SHOP_BUTTONS/shop_button_shoe2.png" id="7_1shhe"]
+[ext_resource type="Texture2D" uid="uid://brn32vlvswtym" path="res://Assets/dive_button.png" id="7_s8dlv"]
+[ext_resource type="Texture2D" uid="uid://ncr00yieg5jk" path="res://Assets/SHOP_BUTTONS/shop_button_shoe3.png" id="8_n1qjt"]
+[ext_resource type="Texture2D" uid="uid://rmuhaxfxsh7w" path="res://Assets/dive_button_hover.png" id="8_tyrku"]
+[ext_resource type="Texture2D" uid="uid://kry437nl5w6g" path="res://Assets/SHOP_BUTTONS/shop_button_hand1.png" id="9_ik0jt"]
+[ext_resource type="Texture2D" uid="uid://musrgw1a2qac" path="res://Assets/SHOP_BUTTONS/shop_button_hand2.png" id="10_lkkvn"]
+[ext_resource type="Texture2D" uid="uid://bsxv0viya7hu4" path="res://Assets/SHOP_BUTTONS/shop_button_hand3.png" id="11_xv2t3"]
+[ext_resource type="Texture2D" uid="uid://bhbijxlpyn2qg" path="res://Assets/SHOP_BUTTONS/shop_button_uzi1.png" id="12_0icju"]
+[ext_resource type="Texture2D" uid="uid://0w1t14symd8e" path="res://Assets/SHOP_BUTTONS/shop_button_uzi2.png" id="13_ihrg5"]
+[ext_resource type="Texture2D" uid="uid://datjmoli8hca0" path="res://Assets/SHOP_BUTTONS/shop_button_uzi3.png" id="14_ig322"]
+[ext_resource type="Texture2D" uid="uid://bk2mhddejf5rk" path="res://Assets/SHOP_BUTTONS/shop_button_net1.png" id="15_gugvk"]
+[ext_resource type="Texture2D" uid="uid://hxhjnxayasml" path="res://Assets/SHOP_BUTTONS/shop_button_net2.png" id="16_t7de3"]
+[ext_resource type="Texture2D" uid="uid://hthj78ntrija" path="res://Assets/SHOP_BUTTONS/shop_button_net3.png" id="17_hvvn1"]
+[ext_resource type="Texture2D" uid="uid://c5vrmsturreru" path="res://Assets/SHOP_BUTTONS/shop_button_air1.png" id="18_1bx8h"]
+[ext_resource type="Texture2D" uid="uid://0y81yjdryt8d" path="res://Assets/SHOP_BUTTONS/shop_button_air2.png" id="19_bd3tj"]
+[ext_resource type="Texture2D" uid="uid://k7327fsaq1cn" path="res://Assets/SHOP_BUTTONS/shop_button_air3.png" id="20_3ujtm"]
+[ext_resource type="Texture2D" uid="uid://c8bh5e26ssl3w" path="res://Assets/SHOP_BUTTONS/shop_button_heart1.png" id="21_ecslm"]
+[ext_resource type="Texture2D" uid="uid://bpb8b8n32f0as" path="res://Assets/SHOP_BUTTONS/shop_button_heart2.png" id="22_wdw6i"]
+[ext_resource type="Texture2D" uid="uid://cfgeyqurn7ikc" path="res://Assets/SHOP_BUTTONS/shop_button_heart3.png" id="23_8crsr"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_s8dlv"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_3ps1r")
+"texture": ExtResource("2_3ps1r")
 }, {
 "duration": 1.0,
 "texture": ExtResource("4_ymrm4")
 }, {
 "duration": 1.0,
-"texture": ExtResource("1_fdj0q")
+"texture": ExtResource("5_s8dlv")
 }],
 "loop": 1,
 "name": &"default",
@@ -34,7 +54,7 @@ grow_vertical = 2
 layout_direction = 2
 script = ExtResource("1_3ps1r")
 
-[node name="AnimatedTextureRect" type="TextureRect" parent="." unique_id=361657105]
+[node name="backround" type="TextureRect" parent="." unique_id=361657105]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -42,45 +62,102 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 layout_direction = 2
-texture = ExtResource("3_3ps1r")
+texture = ExtResource("2_3ps1r")
 script = ExtResource("2_k6jq0")
 spriteFrames = SubResource("SpriteFrames_s8dlv")
 currentFrameIndex = 2
 
 [node name="money" type="Label" parent="." unique_id=2051237851]
 layout_mode = 0
-offset_left = 36.0
-offset_top = 24.0
-offset_right = 304.0
-offset_bottom = 79.0
+offset_left = 1184.0
+offset_top = 101.0
+offset_right = 1224.0
+offset_bottom = 156.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_1shhe")
 theme_override_font_sizes/font_size = 40
-text = "money: 10000"
+text = "0$"
 
 [node name="upgrade speed" type="TextureButton" parent="." unique_id=2106408051]
 layout_mode = 0
-offset_left = 1085.0
-offset_top = 211.0
-offset_right = 1213.0
-offset_bottom = 339.0
-texture_normal = ExtResource("6_ymrm4")
-
-[node name="dive button" type="TextureButton" parent="." unique_id=1103400433]
-layout_mode = 0
-offset_left = 920.0
-offset_top = 856.0
-offset_right = 1785.0
-offset_bottom = 984.0
-texture_normal = ExtResource("6_ymrm4")
-stretch_mode = 0
+offset_left = 1255.0
+offset_top = 545.00006
+offset_right = 1433.0
+offset_bottom = 569.00006
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("6_6rctg")
+texture_hover = ExtResource("7_1shhe")
+texture_disabled = ExtResource("8_n1qjt")
 
 [node name="upgrade punch" type="TextureButton" parent="." unique_id=1712989447]
 layout_mode = 0
-offset_left = 1449.0
-offset_top = 214.0
-offset_right = 1577.0
-offset_bottom = 342.0
-texture_normal = ExtResource("6_ymrm4")
+offset_left = 1258.0001
+offset_top = 462.00003
+offset_right = 1441.0001
+offset_bottom = 485.00003
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("9_ik0jt")
+texture_hover = ExtResource("10_lkkvn")
+texture_disabled = ExtResource("11_xv2t3")
+
+[node name="upgrade uzi" type="TextureButton" parent="." unique_id=1557556582]
+layout_mode = 0
+offset_left = 1264.0
+offset_top = 633.0
+offset_right = 1435.0
+offset_bottom = 652.0
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("12_0icju")
+texture_hover = ExtResource("13_ihrg5")
+texture_disabled = ExtResource("14_ig322")
+
+[node name="upgrade net gun" type="TextureButton" parent="." unique_id=498674571]
+layout_mode = 0
+offset_left = 1260.0
+offset_top = 719.0
+offset_right = 1447.0
+offset_bottom = 745.0
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("15_gugvk")
+texture_hover = ExtResource("16_t7de3")
+texture_disabled = ExtResource("17_hvvn1")
+
+[node name="upgrade oxygen" type="TextureButton" parent="." unique_id=549175997]
+layout_mode = 0
+offset_left = 1262.0
+offset_top = 385.00003
+offset_right = 1436.0
+offset_bottom = 403.00003
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("18_1bx8h")
+texture_hover = ExtResource("19_bd3tj")
+texture_disabled = ExtResource("20_3ujtm")
+
+[node name="upgrade health" type="TextureButton" parent="." unique_id=582599620]
+layout_mode = 0
+offset_left = 1251.0001
+offset_top = 296.0
+offset_right = 1432.0001
+offset_bottom = 324.0
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("21_ecslm")
+texture_hover = ExtResource("22_wdw6i")
+texture_disabled = ExtResource("23_8crsr")
+
+[node name="dive button" type="TextureButton" parent="." unique_id=1103400433]
+layout_mode = 0
+offset_left = 1156.0
+offset_top = 799.0
+offset_right = 1361.0
+offset_bottom = 864.0
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("7_s8dlv")
+texture_hover = ExtResource("8_tyrku")
 
 [connection signal="pressed" from="upgrade speed" to="." method="_on_upgrade_speed_pressed"]
-[connection signal="pressed" from="dive button" to="." method="_on_dive_button_pressed"]
 [connection signal="pressed" from="upgrade punch" to="." method="_on_upgrade_punch_pressed"]
+[connection signal="pressed" from="upgrade uzi" to="." method="_on_upgrade_uzi_pressed"]
+[connection signal="pressed" from="upgrade net gun" to="." method="_on_upgrade_net_gun_pressed"]
+[connection signal="pressed" from="upgrade oxygen" to="." method="_on_upgrade_oxygen_pressed"]
+[connection signal="pressed" from="upgrade health" to="." method="_on_upgrade_health_pressed"]
+[connection signal="pressed" from="dive button" to="." method="_on_dive_button_pressed"]

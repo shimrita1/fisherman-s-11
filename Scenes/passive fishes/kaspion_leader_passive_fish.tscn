@@ -52,9 +52,10 @@ wall_min_slide_angle = 0.5235988
 safe_margin = 0.2
 script = ExtResource("2_vsusm")
 sub_fish_scene = ExtResource("2_ji0vq")
+hearts = 2.0
 flee_duration = 3.0
-ragegain = 0.1
-moneygain = 1
+ragegain = 0.3
+moneygain = 0.5
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1429358305]
 sprite_frames = SubResource("SpriteFrames_cxh6y")

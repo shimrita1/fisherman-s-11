@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dxd1pcq6uansc"]
 
 [ext_resource type="Script" uid="uid://hslu4l0ox3gj" path="res://Scripts/main_manu.gd" id="1_ujyyl"]
-[ext_resource type="Texture2D" uid="uid://bhcl51x6whgti" path="res://Assets/main menu1.png" id="2_mkpwh"]
+[ext_resource type="Texture2D" uid="uid://bk2ldcspfen0t" path="res://Assets/bg1.png" id="2_4nkqq"]
 [ext_resource type="Script" uid="uid://fl7i7e3ep65u" path="res://Scripts/AnimatedTextureRect.gd" id="3_4nkqq"]
-[ext_resource type="Texture2D" uid="uid://bcbcg2b700dqk" path="res://Assets/main menu2.png" id="4_ehtkc"]
-[ext_resource type="Texture2D" uid="uid://cap65fuxl3003" path="res://Assets/main menu3.png" id="5_6dk6o"]
+[ext_resource type="Texture2D" uid="uid://b1djokn3apmnj" path="res://Assets/bg2.png" id="4_ehtkc"]
+[ext_resource type="Texture2D" uid="uid://bmt7ktg5r6kiu" path="res://Assets/bg3.png" id="5_6dk6o"]
 [ext_resource type="Texture2D" uid="uid://coaad8q2g4xvr" path="res://Assets/play.png" id="6_jr6u5"]
 [ext_resource type="Texture2D" uid="uid://dt757ybydfrig" path="res://Assets/play2.png" id="7_6m47u"]
 [ext_resource type="Script" uid="uid://def0qseru4vy6" path="res://Scripts/button_effects.gd" id="8_84iac"]
@@ -25,7 +25,7 @@
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_mkpwh")
+"texture": ExtResource("2_4nkqq")
 }, {
 "duration": 1.0,
 "texture": ExtResource("4_ehtkc")
@@ -43,13 +43,13 @@ script = ExtResource("1_ujyyl")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=940724509]
 
-[node name="AnimatedTextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1431865578]
+[node name="backround" type="TextureRect" parent="CanvasLayer" unique_id=1431865578]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_mkpwh")
+texture = ExtResource("2_4nkqq")
 script = ExtResource("3_4nkqq")
 spriteFrames = SubResource("SpriteFrames_nckiu")
 currentFrameIndex = 2

@@ -161,7 +161,7 @@ func makepath() -> void:
 func takehit(from_position: Vector2, weapon: String):
 	if hit_cooldown > 0.0:
 		return
-	hit_cooldown = 0.3
+	hit_cooldown = 0.15
 	if weapon == "hand":
 		hearts -= global.punch_damage * 1.5 if global.is_raged else global.punch_damage
 	if weapon == "gun":

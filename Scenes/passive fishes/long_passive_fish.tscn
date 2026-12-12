@@ -51,7 +51,7 @@ motion_mode = 1
 wall_min_slide_angle = 0.5235988
 safe_margin = 0.2
 script = ExtResource("2_jy2ho")
-ragegain = 7.0
+ragegain = 10.0
 moneygain = 30
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1429358305]

@@ -305,7 +305,7 @@ bg_color = Color(0.007843138, 0.3019608, 0.7921569, 0.3019608)
 [node name="TileMapLayer" parent="." unique_id=779035515 instance=ExtResource("1_jjvhh")]
 
 [node name="rope up" parent="." unique_id=1388349814 instance=ExtResource("2_b3802")]
-position = Vector2(-1086, 257)
+position = Vector2(-1086, 296.00003)
 
 [node name="roam zones" type="Node2D" parent="." unique_id=1722796029]
 visible = false
@@ -390,6 +390,7 @@ polygon = PackedVector2Array(494.93127, 42.986694, 447.10797, -26.545578, -189.2
 
 [node name="kaspion_leader_passive_fish" parent="fishes" unique_id=1763518422 instance=ExtResource("4_hptm8")]
 position = Vector2(-2563, 487)
+moneygain = 5.0
 
 [node name="defult_passive_fish 1" parent="fishes" unique_id=595622124 instance=ExtResource("4_kry3j")]
 position = Vector2(-2248, 1156)
@@ -414,9 +415,11 @@ position = Vector2(-3075, 199)
 
 [node name="kaspion_leader_passive_fish2" parent="fishes" unique_id=1434975531 instance=ExtResource("4_hptm8")]
 position = Vector2(2042, 812)
+moneygain = 5.0
 
 [node name="kaspion_leader_passive_fish3" parent="fishes" unique_id=1414977844 instance=ExtResource("4_hptm8")]
 position = Vector2(558, 445)
+moneygain = 5.0
 
 [node name="defult_passive_fish 8" parent="fishes" unique_id=2145269338 instance=ExtResource("4_kry3j")]
 position = Vector2(856, 1208)
@@ -444,7 +447,7 @@ position = Vector2(2406, 2035)
 
 [node name="red_head_passive_fish" parent="fishes" unique_id=2095737300 instance=ExtResource("10_fdnlq")]
 position = Vector2(724, 2439)
-hearts = 3.0
+moneygain = 5.0
 
 [node name="defult_passive_fish 14" parent="fishes" unique_id=248427865 instance=ExtResource("4_kry3j")]
 position = Vector2(1155, 2479)
@@ -472,13 +475,15 @@ position = Vector2(-2424, 3145)
 
 [node name="red_head_passive_fish2" parent="fishes" unique_id=146312125 instance=ExtResource("10_fdnlq")]
 position = Vector2(-944, 1773)
-hearts = 3.0
+moneygain = 5.0
 
 [node name="long_passive_fish" parent="fishes" unique_id=1983642383 instance=ExtResource("5_344ge")]
 position = Vector2(-1328, 3165)
+moneygain = 5.0
 
 [node name="long_passive_fish2" parent="fishes" unique_id=1461561994 instance=ExtResource("5_344ge")]
 position = Vector2(-3151, 3616)
+moneygain = 5.0
 
 [node name="defult_passive_fish 19" parent="fishes" unique_id=1635807832 instance=ExtResource("6_6iyac")]
 position = Vector2(-3662, 3340)
@@ -506,16 +511,19 @@ position = Vector2(514, 4064)
 
 [node name="long_passive_fish3" parent="fishes" unique_id=96181862 instance=ExtResource("5_344ge")]
 position = Vector2(177, 3257)
+moneygain = 5.0
 
 [node name="long_passive_fish4" parent="fishes" unique_id=721251665 instance=ExtResource("5_344ge")]
 position = Vector2(1281, 3916)
+moneygain = 5.0
 
 [node name="long_passive_fish5" parent="fishes" unique_id=1217845255 instance=ExtResource("5_344ge")]
 position = Vector2(2741, 3903)
+moneygain = 5.0
 
 [node name="red_head_passive_fish3" parent="fishes" unique_id=1334780824 instance=ExtResource("10_fdnlq")]
 position = Vector2(2028, 3983)
-hearts = 3.0
+moneygain = 5.0
 
 [node name="defult_passive_fish 23" parent="fishes" unique_id=730393699 instance=ExtResource("7_fdnlq")]
 position = Vector2(763, 3546)
@@ -531,14 +539,15 @@ position = Vector2(4140, 3701)
 
 [node name="kaspion_leader_passive_fish4" parent="fishes" unique_id=1030965838 instance=ExtResource("4_hptm8")]
 position = Vector2(-236, 6143)
+moneygain = 5.0
 
 [node name="red_head_passive_fish4" parent="fishes" unique_id=235765632 instance=ExtResource("10_fdnlq")]
 position = Vector2(-1250, 5903.0005)
-hearts = 3.0
+moneygain = 5.0
 
 [node name="red_head_passive_fish5" parent="fishes" unique_id=1228864448 instance=ExtResource("10_fdnlq")]
 position = Vector2(1410, 6050)
-hearts = 3.0
+moneygain = 5.0
 
 [node name="small_agressive_fish8" parent="fishes" unique_id=639573489 instance=ExtResource("2_bo1nx")]
 position = Vector2(-1451, 6246)
@@ -566,15 +575,18 @@ position = Vector2(726, 6195)
 
 [node name="whale_passive_fish" parent="fishes" unique_id=1485257056 instance=ExtResource("10_b3802")]
 position = Vector2(-6877.0005, 6593.0005)
+moneygain = 5.0
 
 [node name="whale_passive_fish2" parent="fishes" unique_id=1905173773 instance=ExtResource("10_b3802")]
 position = Vector2(-4835, 7659)
+moneygain = 5.0
 
 [node name="big_agressive_fish" parent="fishes" unique_id=685842448 instance=ExtResource("9_h1bgf")]
 position = Vector2(-3498, 6521)
 
 [node name="long_passive_fish7" parent="fishes" unique_id=2027511010 instance=ExtResource("5_344ge")]
 position = Vector2(-2354, 6501)
+moneygain = 5.0
 
 [node name="defult_passive_fish 33" parent="fishes" unique_id=813114761 instance=ExtResource("4_kry3j")]
 position = Vector2(-4239, 7133)
@@ -596,14 +608,15 @@ position = Vector2(-6348, 5465)
 
 [node name="whale_passive_fish3" parent="fishes" unique_id=1722171848 instance=ExtResource("10_b3802")]
 position = Vector2(-4380, 5326)
+moneygain = 5.0
 
 [node name="red_head_passive_fish6" parent="fishes" unique_id=1493566129 instance=ExtResource("10_fdnlq")]
 position = Vector2(-2906, 5743)
-hearts = 3.0
+moneygain = 5.0
 
 [node name="red_head_passive_fish7" parent="fishes" unique_id=1003355414 instance=ExtResource("10_fdnlq")]
 position = Vector2(-6848, 5793)
-hearts = 3.0
+moneygain = 5.0
 
 [node name="defult_passive_fish 36" parent="fishes" unique_id=1188360429 instance=ExtResource("7_fdnlq")]
 position = Vector2(-5920, 5059)

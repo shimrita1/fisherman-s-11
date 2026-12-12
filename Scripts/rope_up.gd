@@ -9,7 +9,9 @@ func _process(delta):
 			SceneTransition.change_scene("res://Scenes/shop.tscn")
 
 func _on_collision_rope_body_entered(body):
-	is_in_hitbox = true
+	if body.is_in_group("player"):
+		is_in_hitbox = true
 
 func _on_collision_rope_body_exited(body):
-	is_in_hitbox = false
+	if body.is_in_group("player"):
+		is_in_hitbox = false

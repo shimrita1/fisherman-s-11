@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bacnsn75ri14i"]
 
-[ext_resource type="Texture2D" uid="uid://ddv8a3jyruoii" path="res://Assets/temps/icon.svg" id="1_lwt3p"]
 [ext_resource type="Script" uid="uid://cr5mubflb3t2g" path="res://Scripts/rope_up.gd" id="1_qt8vd"]
+[ext_resource type="Texture2D" uid="uid://ddcow6tfhscc0" path="res://Assets/ladder.png" id="2_qt8vd"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pldf7"]
 radius = 71.99999
@@ -12,8 +12,7 @@ scale = Vector2(2.5, 2.5)
 script = ExtResource("1_qt8vd")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=525766932]
-scale = Vector2(0.46648198, 2.203125)
-texture = ExtResource("1_lwt3p")
+texture = ExtResource("2_qt8vd")
 
 [node name="collision rope" type="Area2D" parent="." unique_id=1401515320]
 visible = false
