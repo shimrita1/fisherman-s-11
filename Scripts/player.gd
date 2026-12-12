@@ -9,8 +9,10 @@ var punch_cooldown = 0.6
 var is_dead: bool = false
 var SPEED = global.swim_speed
 var speedadded = false
+var is_shooting = false
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var shoot_anim: AnimatedSprite2D = $"animation shoot"
 @onready var col: CollisionShape2D = $CollisionShape2D
 @onready var punch_area: Area2D = $"puch area2d"
 
@@ -23,15 +25,23 @@ var base_sprite_offset = Vector2.ZERO
 var base_punch_offset = Vector2.ZERO
 var base_bang_offset = Vector2.ZERO
 
+@export var max_aim_angle_deg: float = 15.0
+@export var shoulder_pivot: Vector2 = Vector2(-8, -2)
+var base_shoot_offset = Vector2.ZERO
+var base_shoot_img_offset = Vector2.ZERO
+
 func _ready() -> void:
 	SPEED = global.swim_speed
 	
 	base_col_offset = col.position
 	base_sprite_offset = sprite.position
 	base_punch_offset = punch_area.position
+	base_shoot_offset = shoot_anim.position
+	base_shoot_img_offset = shoot_anim.offset
 	base_bang_offset = $Bang.position
 	base_punch_raged_offset = punch_area_raged.position
 	punch_area_raged.process_mode = Node.PROCESS_MODE_DISABLED
+	shoot_anim.visible = false
 	
 	$"puch area2d".process_mode = $"puch area2d".PROCESS_MODE_DISABLED
 
@@ -64,7 +74,15 @@ func _physics_process(delta):
 		SPEED = global.swim_speed
 		speedadded = false
 
-	if is_punching:
+	if global.ability == 2:
+		if Input.is_action_pressed("punch"):
+			is_shooting = true
+			shoot()
+		else:
+			is_shooting = false
+			shoot_anim.visible = false
+
+	if is_punching or is_shooting:
 		velocity = velocity.lerp(Vector2.ZERO, deceleration * delta)
 		target_rot = 0.0
 		target_col_rot = 0.0
@@ -142,6 +160,33 @@ func punch() -> void:
 	$Bang.visible = false
 
 	is_punching = false
+
+func shoot():
+#	abimation
+	var aim_dir = get_global_mouse_position() - global_position
+	var facing_left = aim_dir.x < 0.0
+	var max_rad = deg_to_rad(max_aim_angle_deg)
+	var raw_angle = wrapf(aim_dir.angle() - PI, -PI, PI) if facing_left else aim_dir.angle()
+	var aim_rot = clamp(raw_angle, -max_rad, max_rad)
+
+	if sprite.flip_h != facing_left:
+		sprite.flip_h = facing_left
+		sprite.reset_physics_interpolation()
+
+	var flipped_or_hidden = shoot_anim.flip_h != facing_left or not shoot_anim.visible
+	var pivot = Vector2(-shoulder_pivot.x if facing_left else shoulder_pivot.x, shoulder_pivot.y)
+	var arm_offset = base_shoot_offset - shoulder_pivot
+	if facing_left:
+		arm_offset.x = -arm_offset.x
+	shoot_anim.flip_h = facing_left
+	shoot_anim.position = pivot + arm_offset.rotated(aim_rot)
+	shoot_anim.rotation = aim_rot
+	shoot_anim.visible = true
+	if flipped_or_hidden:
+		shoot_anim.reset_physics_interpolation()
+	sprite.play("shoot rage" if global.is_raged else "shoot")
+
+# shooting
 
 func takebite(from_position: Vector2, knockback: float = 520.0, damage: float = 5):
 	if global.is_raged:

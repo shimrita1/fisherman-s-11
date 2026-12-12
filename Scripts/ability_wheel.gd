@@ -87,4 +87,3 @@ func _process(delta):
 		else:
 			if global.ragelevel >= 4:
 				global.ability = 4
-		print_debug(global.ability)
