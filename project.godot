@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Fisherman's 11"
-run/main_scene="uid://f4wdsvtqavav"
+run/main_scene="uid://dxd1pcq6uansc"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://Assets/temps/icon.svg"
 
