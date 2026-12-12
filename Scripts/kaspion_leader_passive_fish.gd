@@ -1,7 +1,7 @@
 extends PassiveFish
 
 @export var sub_fish_scene: PackedScene
-@export var sub_fish_count: int = 20
+@export var sub_fish_count: int = 19
 var spawn_margin = 150
 
 var school: Array = []

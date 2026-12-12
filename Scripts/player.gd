@@ -5,7 +5,6 @@ extends CharacterBody2D
 
 var get_hit_cooldown = 0.0
 var shoot_cooldown: float = 0.0
-var net_gun_cooldown = 0.0
 var is_punching = false
 var punch_cooldown = 0.6
 var is_dead: bool = false
@@ -78,8 +77,8 @@ func _physics_process(delta):
 	if shoot_cooldown > 0.0:
 		shoot_cooldown -= delta
 	
-	if net_gun_cooldown > 0.0:
-		net_gun_cooldown -= delta
+	if global.net_gun_cooldownfr > 0.0:
+		global.net_gun_cooldownfr -= delta
 
 	if global.oxygen >= 0.0:
 		global.oxygen -= delta
@@ -105,7 +104,7 @@ func _physics_process(delta):
 			is_shooting = false
 			shoot_anim.visible = false
 	
-	if global.ability == 4 and net_gun_cooldown <= 0.0:
+	if global.ability == 4 and global.net_gun_cooldownfr <= 0.0:
 		if Input.is_action_pressed("punch"):
 			is_aiming_net = true
 			aimnet()
@@ -301,7 +300,7 @@ func shootnet() -> void:
 	var target_pos = hit.position if hit else ray_end
 
 	var travel_time = start_world.distance_to(target_pos) / 900.0
-	net_gun_cooldown = travel_time + global.net_cooldown_raged if global.is_raged else global.net_cooldown
+	global.net_gun_cooldownfr = travel_time + (global.net_cooldown_raged if global.is_raged else global.net_cooldown)
 
 	net.top_level = true
 	net.global_position = start_world
@@ -310,8 +309,10 @@ func shootnet() -> void:
 	net.visible = true
 	net.reset_physics_interpolation()
 
-	var tween = create_tween()
+	var spin_speed = -12.0 if facing_left else 12.0
+	var tween = create_tween().set_parallel(true)
 	tween.tween_property(net, "global_position", target_pos, travel_time)
+	tween.tween_property(net, "rotation", net.rotation + travel_time * spin_speed, travel_time)
 	await tween.finished
 
 	await get_tree().create_timer(10.0 if global.is_raged else 5.0).timeout

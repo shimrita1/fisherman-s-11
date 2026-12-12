@@ -25,7 +25,7 @@ func _ready():
 	fifth = global.oxygen_beginning / 5.0
 	oxygen_bar.max_value = global.oxygen_beginning
 	health_bar.max_value = global.health_beginning
-	net_cooldown_bar.max_value = global.net_cooldown
+	net_cooldown_bar.max_value = global.net_cooldown_raged if global.is_raged else global.net_cooldown
 
 func _process(delta):
 	var target_anim: String
@@ -45,7 +45,7 @@ func _process(delta):
 	health_bar.value = global.health
 	oxygen_bar.value = global.oxygen
 	rage_bar.value = global.rage
-	net_cooldown_bar.value = global.net_cooldown
+	net_cooldown_bar.value = global.net_gun_cooldownfr
 
 	ability_picked_1.visible = false
 	ability_picked_2.visible = false
