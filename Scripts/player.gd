@@ -4,6 +4,7 @@ extends CharacterBody2D
 @export var deceleration: float = 4.0
 
 var get_hit_cooldown = 0.0
+var shoot_cooldown: float = 0.0
 var is_punching = false
 var punch_cooldown = 0.6
 var is_dead: bool = false
@@ -15,20 +16,26 @@ var is_shooting = false
 @onready var shoot_anim: AnimatedSprite2D = $"animation shoot"
 @onready var col: CollisionShape2D = $CollisionShape2D
 @onready var punch_area: Area2D = $"puch area2d"
+@onready var raycast: RayCast2D = $"animation shoot/RayCast2D"
 
+@export var aim_line_offset: Vector2 = Vector2(0, -24)
+@export var aim_line_length: float = 700.0
+@export var fire_rate: float = 0.2
 @export var rage_drain_rate: float = 10.0 # 100 / 10 so its 10 seconds
 @onready var punch_area_raged: Area2D = $"punch area raged"
-var base_punch_raged_offset = Vector2.ZERO
 
+var base_punch_raged_offset = Vector2.ZERO
 var base_col_offset = Vector2.ZERO
 var base_sprite_offset = Vector2.ZERO
 var base_punch_offset = Vector2.ZERO
 var base_bang_offset = Vector2.ZERO
+var base_raycast_offset = Vector2.ZERO
 
-@export var max_aim_angle_deg: float = 15.0
+@export var max_aim_angle_deg: float = 20.0
 @export var shoulder_pivot: Vector2 = Vector2(-8, -2)
 var base_shoot_offset = Vector2.ZERO
 var base_shoot_img_offset = Vector2.ZERO
+
 
 func _ready() -> void:
 	SPEED = global.swim_speed
@@ -38,6 +45,7 @@ func _ready() -> void:
 	base_punch_offset = punch_area.position
 	base_shoot_offset = shoot_anim.position
 	base_shoot_img_offset = shoot_anim.offset
+	base_raycast_offset = raycast.position
 	base_bang_offset = $Bang.position
 	base_punch_raged_offset = punch_area_raged.position
 	punch_area_raged.process_mode = Node.PROCESS_MODE_DISABLED
@@ -57,7 +65,10 @@ func _physics_process(delta):
 
 	if punch_cooldown > 0.0:
 		punch_cooldown -= delta
-	
+
+	if shoot_cooldown > 0.0:
+		shoot_cooldown -= delta
+
 	if global.oxygen >= 0.0:
 		global.oxygen -= delta
 	deadcheck()
@@ -81,6 +92,8 @@ func _physics_process(delta):
 		else:
 			is_shooting = false
 			shoot_anim.visible = false
+
+	queue_redraw()
 
 	if is_punching or is_shooting:
 		velocity = velocity.lerp(Vector2.ZERO, deceleration * delta)
@@ -161,9 +174,13 @@ func punch() -> void:
 
 	is_punching = false
 
-func shoot():
-#	abimation
-	var aim_dir = get_global_mouse_position() - global_position
+func shoot() -> void:
+	rotation = 0.0
+	fire_rate = 0.1 if global.is_raged else 0.2
+
+	# animations
+	var mouse_pos = get_global_mouse_position()
+	var aim_dir = mouse_pos - global_position
 	var facing_left = aim_dir.x < 0.0
 	var max_rad = deg_to_rad(max_aim_angle_deg)
 	var raw_angle = wrapf(aim_dir.angle() - PI, -PI, PI) if facing_left else aim_dir.angle()
@@ -181,12 +198,33 @@ func shoot():
 	shoot_anim.flip_h = facing_left
 	shoot_anim.position = pivot + arm_offset.rotated(aim_rot)
 	shoot_anim.rotation = aim_rot
+	shoot_anim.sprite_frames.set_animation_speed("default", 3 / fire_rate)
 	shoot_anim.visible = true
 	if flipped_or_hidden:
 		shoot_anim.reset_physics_interpolation()
 	sprite.play("shoot rage" if global.is_raged else "shoot")
 
-# shooting
+#	shooting
+	raycast.position.x = -base_raycast_offset.x if facing_left else base_raycast_offset.x
+
+	var gun_to_mouse = mouse_pos - raycast.global_position
+	var gun_raw_angle = wrapf(gun_to_mouse.angle() - PI, -PI, PI) if facing_left else gun_to_mouse.angle()
+	var gun_clamped_angle = clamp(gun_raw_angle, -max_rad, max_rad)
+	var ray_dir = Vector2.LEFT.rotated(gun_clamped_angle) if facing_left else Vector2.RIGHT.rotated(gun_clamped_angle)
+
+	var target_world = raycast.global_position + ray_dir * gun_to_mouse.length()
+	raycast.target_position = raycast.to_local(target_world)
+
+	if shoot_cooldown <= 0.0:
+		shoot_cooldown = fire_rate
+		raycast.force_raycast_update()
+
+		if raycast.is_colliding():
+			var collider = raycast.get_collider()
+			var hit_point = raycast.get_collision_point()
+
+			if collider and collider.is_in_group("fish"):
+				collider.takehit(global_position, "gun")
 
 func takebite(from_position: Vector2, knockback: float = 520.0, damage: float = 5):
 	if global.is_raged:
@@ -228,10 +266,37 @@ func ragemode(delta: float) -> void:
 			global.rage = 0.0
 			global.is_raged = false
 
+func _draw() -> void:
+	if not is_shooting:
+		return
+
+	var mouse_pos = get_global_mouse_position()
+	var facing_left = mouse_pos.x < global_position.x
+	var max_rad = deg_to_rad(max_aim_angle_deg)
+	var gun_to_mouse = mouse_pos - raycast.global_position
+	var gun_raw_angle = wrapf(gun_to_mouse.angle() - PI, -PI, PI) if facing_left else gun_to_mouse.angle()
+	var base_dir = Vector2.LEFT if facing_left else Vector2.RIGHT
+	var top_dir = base_dir.rotated(max_rad if facing_left else -max_rad)
+	var bot_dir = base_dir.rotated(-max_rad if facing_left else max_rad)
+
+	var at_top_limit = (gun_raw_angle >= max_rad) if facing_left else (gun_raw_angle <= -max_rad)
+	var at_bot_limit = (gun_raw_angle <= -max_rad) if facing_left else (gun_raw_angle >= max_rad)
+
+	var normal_color = Color(1, 1, 1, 0.35)
+	var limit_color = Color(1, 0.35, 0.25, 0.85)
+
+	var start_local = Vector2((-shoulder_pivot.x - aim_line_offset.x) if facing_left else (shoulder_pivot.x + aim_line_offset.x),shoulder_pivot.y + aim_line_offset.y)
+	var start_world = to_global(start_local)
+	var top_end = to_local(start_world + top_dir * aim_line_length)
+	var bot_end = to_local(start_world + bot_dir * aim_line_length)
+
+	draw_dashed_line(start_local, top_end, limit_color if at_top_limit else normal_color, 1.0, 6.0)
+	draw_dashed_line(start_local, bot_end, limit_color if at_bot_limit else normal_color, 1.0, 6.0)
+
 func _on_puch_area_2d_body_entered(body):
 	if body.is_in_group("fish"):
-		body.takehit(global_position)
+		body.takehit(global_position, "hand")
 
 func _on_punch_area_raged_body_entered(body):
 	if body.is_in_group("fish"):
-		body.takehit(global_position)
+		body.takehit(global_position, "hand")

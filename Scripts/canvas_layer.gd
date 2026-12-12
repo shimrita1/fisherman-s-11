@@ -1,6 +1,8 @@
 extends CanvasLayer
 
 @onready var rage_bar: TextureProgressBar = $"bottom right staff/rage bar"
+@onready var oxygen_bar: TextureProgressBar = $"botoom left staff/oxygen bar"
+@onready var health_bar: TextureProgressBar = $"botoom left staff/health bar"
 
 @onready var ability_picked_1: AnimatedSprite2D = $"bottom right staff/ability 1 pick"
 @onready var ability_picked_2: AnimatedSprite2D = $"bottom right staff/ability 2 pick"
@@ -15,9 +17,31 @@ extends CanvasLayer
 @onready var uzi_lock: TextureRect = $"bottom right staff/uzi lock"
 @onready var net_gun_lock: TextureRect = $"bottom right staff/net gun lock"
 
+@onready var portrait: AnimatedSprite2D = $"botoom left staff/portrait"
+var fifth: float = 0.0
+
+func _ready():
+	fifth = global.oxygen_beginning / 5.0
+	oxygen_bar.max_value = global.oxygen_beginning
+	health_bar.max_value = global.health_beginning
+
 func _process(delta):
-	$hp.text = "hp: " + str(global.health)
-	$oxygen.text = "oxygen: " + str(int(global.oxygen))
+	var target_anim: String
+	if global.oxygen > fifth * 4.0:
+		target_anim = "nervous 1"
+	elif global.oxygen > fifth * 3.0:
+		target_anim = "nervous 2"
+	elif global.oxygen > fifth * 2.0:
+		target_anim = "nervous 3"
+	elif global.oxygen > fifth:
+		target_anim = "nervous 4"
+	else:
+		target_anim = "nervous 5"
+	if portrait.animation != target_anim:
+		portrait.play(target_anim)
+
+	health_bar.value = global.health
+	oxygen_bar.value = global.oxygen
 	rage_bar.value = global.rage
 
 	ability_picked_1.visible = false

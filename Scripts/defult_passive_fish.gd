@@ -161,16 +161,19 @@ func makepath() -> void:
 			nav_agent.target_position = NavigationServer2D.map_get_closest_point(map, target)
 			stuckFlag = false
 
-func takehit(from_position: Vector2):
+func takehit(from_position: Vector2, weapon: String):
 	if hit_cooldown > 0.0:
 		return
 	hit_cooldown = 0.3
-	hearts -= 1 * 1.5 if global.is_raged else 1
+	if weapon == "hand":
+		hearts -= 1 * 1.5 if global.is_raged else 1
+	if weapon == "gun":
+		hearts -= 1 * 1.5 if global.is_raged else 1
 
 	var knockbackdir = (global_position - from_position).normalized()
 	if knockbackdir == Vector2.ZERO:
 		knockbackdir = Vector2.UP
-	velocity = knockbackdir * knockbackforce
+	velocity = (knockbackdir * knockbackforce) if weapon == "hand" else (knockbackdir * (knockbackforce - 90))
 	
 	if hearts <= 0:
 		die()

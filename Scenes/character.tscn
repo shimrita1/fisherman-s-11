@@ -542,7 +542,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 5.0
+"speed": 12.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pldf7"]
@@ -585,8 +585,11 @@ position = Vector2(35.2, -11.2)
 scale = Vector2(0.99999976, 0.99999976)
 sprite_frames = SubResource("SpriteFrames_pldf7")
 autoplay = "default"
-frame = 4
-frame_progress = 0.6571518
+
+[node name="RayCast2D" type="RayCast2D" parent="animation shoot" unique_id=375861802]
+visible = false
+position = Vector2(22.800003, -13.600004)
+target_position = Vector2(40.40001, -0.39999962)
 
 [node name="puch area2d" type="Area2D" parent="." unique_id=1755221422]
 visible = false

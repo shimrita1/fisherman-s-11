@@ -16,12 +16,12 @@ func _physics_process(delta: float) -> void:
 		is_camo = should_hide
 		_fade_to(0.02 if is_camo else 1.0)
 
-func takehit(from_position: Vector2):
+func takehit(from_position: Vector2, weapon: String):
 	if hit_cooldown > 0.0 or isdead:
 		return
 	if camo_tween:
 		camo_tween.kill()
-	await super(from_position)
+	await super(from_position, weapon)
 	if not isdead and is_camo:
 		_fade_to(0.02)
 

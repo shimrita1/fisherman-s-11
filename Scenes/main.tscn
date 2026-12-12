@@ -371,7 +371,7 @@ offscreen_margin = 100.0
 
 [node name="CollisionPolygon2D" parent="roam zones/below and before" index="0" unique_id=1812772389]
 position = Vector2(-1, 19)
-polygon = PackedVector2Array(-1476, 6526, 67, 6564, 2138, 6551, 1624, 6000, 265, 5766, -915, 5976, -2223, 6046)
+polygon = PackedVector2Array(-1476, 6526, 67, 6564, 2138, 6551, 1590, 5682, 378, 5489, -1589, 5606, -2223, 6046)
 
 [node name="sub shallow" parent="roam zones" unique_id=991250431 instance=ExtResource("2_21xkr")]
 fish_spawns = Array[ExtResource("3_21xkr")]([SubResource("Resource_gt3je"), SubResource("Resource_3pmx8"), SubResource("Resource_u50mg"), SubResource("Resource_cbgmd"), SubResource("Resource_1w6v2"), SubResource("Resource_ueoa1")])
@@ -535,11 +535,11 @@ position = Vector2(-236, 6143)
 hearts = 3.0
 
 [node name="red_head_passive_fish4" parent="fishes" unique_id=235765632 instance=ExtResource("10_fdnlq")]
-position = Vector2(-1211, 6168)
+position = Vector2(-1250, 5903.0005)
 hearts = 3.0
 
 [node name="red_head_passive_fish5" parent="fishes" unique_id=1228864448 instance=ExtResource("10_fdnlq")]
-position = Vector2(1406, 6179.0005)
+position = Vector2(1410, 6050)
 hearts = 3.0
 
 [node name="small_agressive_fish8" parent="fishes" unique_id=639573489 instance=ExtResource("2_bo1nx")]
@@ -552,16 +552,16 @@ position = Vector2(1587, 6332)
 position = Vector2(-1009, 6266)
 
 [node name="defult_passive_fish 28" parent="fishes" unique_id=382438496 instance=ExtResource("6_6iyac")]
-position = Vector2(-590, 6200)
+position = Vector2(-594, 6020)
 
 [node name="defult_passive_fish 29" parent="fishes" unique_id=1327927005 instance=ExtResource("6_6iyac")]
 position = Vector2(994, 6121)
 
 [node name="defult_passive_fish 30" parent="fishes" unique_id=466768892 instance=ExtResource("7_fdnlq")]
-position = Vector2(326, 5947)
+position = Vector2(322.00003, 5793)
 
 [node name="defult_passive_fish 31" parent="fishes" unique_id=256428191 instance=ExtResource("8_jkdf5")]
-position = Vector2(124, 6078)
+position = Vector2(-119.999985, 5877.0005)
 
 [node name="defult_passive_fish 32" parent="fishes" unique_id=241078900 instance=ExtResource("8_jkdf5")]
 position = Vector2(726, 6195)
