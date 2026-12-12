@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ptl57aq6hrxq" path="res://Scripts/canvas_layer.gd" id="1_nxvpl"]
 [ext_resource type="Texture2D" uid="uid://davnktqwxoyg3" path="res://Assets/selector1.png" id="2_5q4fb"]
 [ext_resource type="Texture2D" uid="uid://cgho5jvsoxncy" path="res://Assets/portrait_1.png" id="2_iufls"]
+[ext_resource type="Texture2D" uid="uid://owbcniw0nj6w" path="res://Assets/money_bg.png" id="2_qvwwb"]
 [ext_resource type="FontFile" uid="uid://bgg0choqof1ol" path="res://others/Pepperoni-Regular-V2.otf" id="2_tb15e"]
 [ext_resource type="Texture2D" uid="uid://hx3e6mhcmomk" path="res://Assets/portrait_2.png" id="3_8blbl"]
 [ext_resource type="Script" uid="uid://cdfm12wl3arry" path="res://Scripts/ability_wheel.gd" id="3_b1goy"]
@@ -2167,15 +2168,25 @@ fill_to = Vector2(0.95, 0.5)
 [node name="CanvasLayer" type="CanvasLayer" unique_id=633524724]
 script = ExtResource("1_nxvpl")
 
+[node name="money bg" type="TextureRect" parent="." unique_id=505054862]
+offset_left = 26.999998
+offset_top = 22.999996
+offset_right = 139.0
+offset_bottom = 74.0
+scale = Vector2(2.5, 2.5)
+layout_direction = 2
+texture = ExtResource("2_qvwwb")
+
 [node name="money this round" type="Label" parent="." unique_id=1863671526]
-offset_left = 27.0
-offset_top = 15.0
-offset_right = 294.0
-offset_bottom = 96.0
+offset_left = 137.5
+offset_top = 38.5
+offset_right = 196.5
+offset_bottom = 119.5
 layout_direction = 2
 theme_override_fonts/font = ExtResource("2_tb15e")
 theme_override_font_sizes/font_size = 60
-text = "0$ this round"
+text = "0$"
+horizontal_alignment = 1
 
 [node name="botoom left staff" type="Control" parent="." unique_id=1195239497]
 layout_mode = 3

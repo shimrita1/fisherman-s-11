@@ -1,10 +1,31 @@
 [gd_scene format=3 uid="uid://di8exclhgpmxq"]
 
-[ext_resource type="Texture2D" uid="uid://cc52h0mx5ab6m" path="res://Assets/temps/Sprite-0007.png" id="1_8hps1"]
+[ext_resource type="Texture2D" uid="uid://bbemgwibd2ile" path="res://Assets/death_screen1.png" id="1_dmfwj"]
 [ext_resource type="Script" uid="uid://dn411nrwy75a2" path="res://Scripts/death_note.gd" id="2_amiou"]
-[ext_resource type="Texture2D" uid="uid://ddv8a3jyruoii" path="res://Assets/temps/icon.svg" id="2_tseak"]
+[ext_resource type="Script" uid="uid://fl7i7e3ep65u" path="res://Scripts/AnimatedTextureRect.gd" id="2_r1r1s"]
 [ext_resource type="FontFile" uid="uid://bgg0choqof1ol" path="res://others/Pepperoni-Regular-V2.otf" id="2_vb6s7"]
 [ext_resource type="Script" uid="uid://b05syhq18y355" path="res://Scripts/buttons.gd" id="3_amiou"]
+[ext_resource type="Texture2D" uid="uid://bfn0p4ot6plmv" path="res://Assets/death_screen2.png" id="3_avkmx"]
+[ext_resource type="Texture2D" uid="uid://bx0wp6kfjtq2f" path="res://Assets/death_screen3.png" id="4_kcryb"]
+[ext_resource type="Texture2D" uid="uid://cpd5aouil4g1e" path="res://Assets/back_button.png" id="7_r1r1s"]
+[ext_resource type="Texture2D" uid="uid://vcjlep5s7a85" path="res://Assets/back_button_hover.png" id="8_avkmx"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pldf7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_dmfwj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_avkmx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_kcryb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="death screen" type="Control" unique_id=1795946654]
 layout_mode = 3
@@ -15,14 +36,17 @@ grow_horizontal = 2
 grow_vertical = 2
 layout_direction = 2
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=75419042]
+[node name="bg" type="TextureRect" parent="." unique_id=810844647]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_8hps1")
+texture = ExtResource("1_dmfwj")
+script = ExtResource("2_r1r1s")
+spriteFrames = SubResource("SpriteFrames_pldf7")
+metadata/_custom_type_script = "uid://fl7i7e3ep65u"
 
 [node name="Label" type="Label" parent="." unique_id=1124226136]
 layout_mode = 1
@@ -41,15 +65,21 @@ script = ExtResource("2_amiou")
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=1934230436]
 layout_mode = 1
-anchors_preset = 2
+anchors_preset = 3
+anchor_left = 1.0
 anchor_top = 1.0
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 253.0
-offset_top = -280.0
-offset_right = 381.0
-offset_bottom = -152.0
+offset_left = -250.99988
+offset_top = -153.99988
+offset_right = -157.99988
+offset_bottom = -98.99988
+grow_horizontal = 0
 grow_vertical = 0
-texture_normal = ExtResource("2_tseak")
+scale = Vector2(2.5, 2.5)
+layout_direction = 2
+texture_normal = ExtResource("7_r1r1s")
+texture_hover = ExtResource("8_avkmx")
 script = ExtResource("3_amiou")
 
 [connection signal="pressed" from="TextureButton" to="TextureButton" method="_on_back_to_shop_pressed"]

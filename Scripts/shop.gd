@@ -13,12 +13,19 @@ func _ready():
 func _process(delta):
 	$money.text = str(global.money) + "$"
 
-	$"upgrade speed".disabled = true if global.money < speed_upgrade_costs[global.speed_level] else false
-	$"upgrade punch".disabled = true if global.money < punch_upgrade_costs[global.punch_level] else false
-	$"upgrade uzi".disabled = true if global.money < uzi_upgrade_costs[global.uzi_level] else false
-	$"upgrade net gun".disabled = true if global.money < net_gun_upgrade_costs[global.net_gun_level] else false
-	$"upgrade oxygen".disabled = true if global.money < oxygen_upgrade_costs[global.oxygen_level] else false
-	$"upgrade health".disabled = true if global.money < health_upgrade_costs[global.health_level] else false
+	$"upgrade speed".disabled = global.speed_level >= speed_upgrade_costs.size() or global.money < speed_upgrade_costs[global.speed_level]
+	$"upgrade punch".disabled = global.punch_level >= punch_upgrade_costs.size() or global.money < punch_upgrade_costs[global.punch_level]
+	$"upgrade uzi".disabled = global.uzi_level >= uzi_upgrade_costs.size() or global.money < uzi_upgrade_costs[global.uzi_level]
+	$"upgrade net gun".disabled = global.net_gun_level >= net_gun_upgrade_costs.size() or global.money < net_gun_upgrade_costs[global.net_gun_level]
+	$"upgrade oxygen".disabled = global.oxygen_level >= oxygen_upgrade_costs.size() or global.money < oxygen_upgrade_costs[global.oxygen_level]
+	$"upgrade health".disabled = global.health_level >= health_upgrade_costs.size() or global.money < health_upgrade_costs[global.health_level]
+
+	$"speed cost".text = str(speed_upgrade_costs[global.speed_level]) + "$"
+	$"punch cost".text = str(punch_upgrade_costs[global.punch_level]) + "$"
+	$"uzi cost".text = str(uzi_upgrade_costs[global.uzi_level]) + "$"
+	$"net gun cost".text = str(net_gun_upgrade_costs[global.net_gun_level]) + "$"
+	$"oxygen cost".text = str(oxygen_upgrade_costs[global.oxygen_level]) + "$"
+	$"health cost".text = str(health_upgrade_costs[global.health_level]) + "$"
 
 #	speed upgrades
 	if global.speed_level == 0:
@@ -101,31 +108,31 @@ func _on_dive_button_pressed():
 	SceneTransition.change_scene("res://Scenes/main.tscn")
 
 func _on_upgrade_speed_pressed():
-	if global.speed_level < 3 and global.money > speed_upgrade_costs[global.speed_level]:
+	if global.speed_level < 3 and global.money >= speed_upgrade_costs[global.speed_level]:
 		global.money -= speed_upgrade_costs[global.speed_level]
 		global.speed_level += 1
 
 func _on_upgrade_punch_pressed():
-	if global.punch_level < 5 and global.money > punch_upgrade_costs[global.punch_level]:
+	if global.punch_level < 5 and global.money >= punch_upgrade_costs[global.punch_level]:
 		global.money -= punch_upgrade_costs[global.punch_level]
 		global.punch_level += 1
 
 func _on_upgrade_uzi_pressed():
-	if global.uzi_level < 5 and global.money > uzi_upgrade_costs[global.uzi_level]:
+	if global.uzi_level < 5 and global.money >= uzi_upgrade_costs[global.uzi_level]:
 		global.money -= uzi_upgrade_costs[global.uzi_level]
 		global.uzi_level += 1
 
 func _on_upgrade_net_gun_pressed():
-	if global.net_gun_level < 3 and global.money > net_gun_upgrade_costs[global.net_gun_level]:
+	if global.net_gun_level < 3 and global.money >= net_gun_upgrade_costs[global.net_gun_level]:
 		global.money -= net_gun_upgrade_costs[global.net_gun_level]
 		global.net_gun_level += 1
 
 func _on_upgrade_oxygen_pressed():
-	if global.oxygen_level < 3 and global.money > oxygen_upgrade_costs[global.oxygen_level]:
+	if global.oxygen_level < 3 and global.money >= oxygen_upgrade_costs[global.oxygen_level]:
 		global.money -= oxygen_upgrade_costs[global.oxygen_level]
 		global.oxygen_level += 1
 
 func _on_upgrade_health_pressed():
-	if global.health_level < 3 and global.money > health_upgrade_costs[global.health_level]:
+	if global.health_level < 3 and global.money >= health_upgrade_costs[global.health_level]:
 		global.money -= health_upgrade_costs[global.health_level]
 		global.health_level += 1

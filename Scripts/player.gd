@@ -47,6 +47,9 @@ var fire_rate: float = global.uzi_fire_rate
 @export var shoot_sound_effect: AudioStream
 @onready var shoot_audio_player := AudioStreamPlayer.new()
 
+@export var punch_sound_effect: AudioStream
+@onready var punch_audio_player := AudioStreamPlayer.new()
+
 
 func _ready() -> void:
 	SPEED = global.swim_speed
@@ -70,9 +73,10 @@ func _ready() -> void:
 	add_child(net_gun_audio_player)
 	shoot_audio_player.stream = shoot_sound_effect
 	add_child(shoot_audio_player)
+	punch_audio_player.stream = punch_sound_effect
+	add_child(punch_audio_player)
 
 func _physics_process(delta):
-	print_debug(global.punch_damage)
 	if is_dead:
 		return
 	var target_rot = 0.0
@@ -192,6 +196,9 @@ func punch() -> void:
 	$Bang.visible = true
 	$Bang.flip_h = mousex < screencenterx
 	$Bang.position.x = -base_bang_offset.x if mousex < screencenterx else base_bang_offset.x
+
+	if global.sfx:
+		punch_audio_player.play()
 
 	var active_area = punch_area_raged if global.is_raged else punch_area
 	active_area.process_mode = Node.PROCESS_MODE_INHERIT
