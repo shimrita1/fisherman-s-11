@@ -1,3 +1,132 @@
 [gd_scene format=3 uid="uid://dxd1pcq6uansc"]
 
+[ext_resource type="Script" uid="uid://hslu4l0ox3gj" path="res://Scripts/main_manu.gd" id="1_cwkf0"]
+[ext_resource type="Texture2D" uid="uid://bhcl51x6whgti" path="res://Assets/main menu1.png" id="1_xo5pf"]
+[ext_resource type="Texture2D" uid="uid://bcbcg2b700dqk" path="res://Assets/main menu2.png" id="2_2eirw"]
+[ext_resource type="Script" uid="uid://fl7i7e3ep65u" path="res://Scripts/AnimatedTextureRect.gd" id="2_41rxh"]
+[ext_resource type="Texture2D" uid="uid://cap65fuxl3003" path="res://Assets/main menu3.png" id="3_41rxh"]
+[ext_resource type="Texture2D" uid="uid://coaad8q2g4xvr" path="res://Assets/play.png" id="5_qk8dy"]
+[ext_resource type="Texture2D" uid="uid://dt757ybydfrig" path="res://Assets/play2.png" id="6_pst2a"]
+[ext_resource type="Script" uid="uid://def0qseru4vy6" path="res://Scripts/button_effects.gd" id="7_80frj"]
+[ext_resource type="Texture2D" uid="uid://nbopilkea1mp" path="res://Assets/credits_button.png" id="7_e2hjr"]
+[ext_resource type="Texture2D" uid="uid://cdaugbrtpi1eh" path="res://Assets/credits_button2.png" id="8_5sx2e"]
+[ext_resource type="Texture2D" uid="uid://c1di5lym0cvpq" path="res://Assets/exit_button.png" id="9_05ymr"]
+[ext_resource type="Texture2D" uid="uid://cloh4yqba84wm" path="res://Assets/exit_button2.png" id="10_yf0bv"]
+[ext_resource type="Texture2D" uid="uid://llaji6mwe8iv" path="res://Assets/music_button.png" id="11_80frj"]
+[ext_resource type="Texture2D" uid="uid://beuu2dyw6hhvw" path="res://Assets/sfx_button.png" id="11_yf0bv"]
+[ext_resource type="Texture2D" uid="uid://5xtdlhaof0qu" path="res://Assets/sfx_button3.png" id="12_80frj"]
+[ext_resource type="Texture2D" uid="uid://b07wvh1nggsoa" path="res://Assets/music_button3.png" id="12_cwkf0"]
+[ext_resource type="Texture2D" uid="uid://bbsp8eoyulya2" path="res://Assets/sfx_button2.png" id="13_cwkf0"]
+[ext_resource type="Texture2D" uid="uid://bpn2tjgb8081k" path="res://Assets/music_button2.png" id="13_vyald"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nckiu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_xo5pf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_2eirw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_41rxh")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="main manu" type="Node2D" unique_id=1773591359]
+script = ExtResource("1_cwkf0")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=940724509]
+
+[node name="AnimatedTextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1431865578]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_41rxh")
+script = ExtResource("2_41rxh")
+spriteFrames = SubResource("SpriteFrames_nckiu")
+currentFrameIndex = 2
+
+[node name="Play" type="TextureButton" parent="CanvasLayer" unique_id=1175707473]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -823.0
+offset_top = -205.0
+offset_right = -560.0
+offset_bottom = -70.0
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(2.5, 2.5)
+size_flags_horizontal = 8
+size_flags_vertical = 4
+layout_direction = 2
+texture_normal = ExtResource("5_qk8dy")
+texture_hover = ExtResource("6_pst2a")
+stretch_mode = 4
+
+[node name="ButtonEffects" type="Node" parent="CanvasLayer/Play" unique_id=700173457]
+script = ExtResource("7_80frj")
+metadata/_custom_type_script = "uid://def0qseru4vy6"
+
+[node name="Credits" type="TextureButton" parent="CanvasLayer" unique_id=1080584824]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -808.0001
+offset_top = 150.0
+offset_right = -574.0001
+offset_bottom = 198.0
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(2.5, 2.5)
+size_flags_vertical = 4
+layout_direction = 2
+texture_normal = ExtResource("7_e2hjr")
+texture_hover = ExtResource("8_5sx2e")
+
+[node name="Exit" type="TextureButton" parent="CanvasLayer" unique_id=2137600272]
+offset_left = 1223.9998
+offset_top = 827.00006
+offset_right = 1371.9998
+offset_bottom = 896.00006
+scale = Vector2(2.5, 2.5)
+size_flags_vertical = 4
+layout_direction = 2
+texture_normal = ExtResource("9_05ymr")
+texture_hover = ExtResource("10_yf0bv")
+
+[node name="Music" type="TextureButton" parent="CanvasLayer" unique_id=2071381947]
+offset_left = 1426.9998
+offset_top = 116.0
+offset_right = 1531.9998
+offset_bottom = 208.0
+scale = Vector2(2.5, 2.5)
+layout_direction = 2
+texture_normal = ExtResource("11_yf0bv")
+texture_pressed = ExtResource("12_80frj")
+texture_hover = ExtResource("13_cwkf0")
+
+[node name="Sfx" type="TextureButton" parent="CanvasLayer" unique_id=1054995263]
+offset_left = 1138.9999
+offset_top = 112.0
+offset_right = 1227.9999
+offset_bottom = 194.0
+scale = Vector2(2.5, 2.5)
+layout_direction = 2
+toggle_mode = true
+texture_normal = ExtResource("11_80frj")
+texture_pressed = ExtResource("12_cwkf0")
+texture_hover = ExtResource("13_vyald")
+
+[connection signal="pressed" from="CanvasLayer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="CanvasLayer/Exit" to="." method="_on_exit_pressed"]
