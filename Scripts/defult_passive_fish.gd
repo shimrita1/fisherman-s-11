@@ -9,6 +9,7 @@ var isdead = false
 @export var roam_speed: float = 100.0
 @export var flee_duration: float = 1.5
 @export var ragegain = 5
+@export var moneygain = 5
 var speedFake = 100
 var isInLOS = false
 var is_chasing = false
@@ -190,6 +191,7 @@ func die():
 	isdead = true
 	if not global.is_raged:
 		global.rage += ragegain
+	global.money_this_round += moneygain
 
 	$AnimatedSprite2D.play("death")
 	$AnimatedSprite2D.modulate = Color("434343")

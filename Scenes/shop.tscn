@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://br0d7k878a3r5"]
+
+[ext_resource type="Script" uid="uid://t5c4ry0rc0p7" path="res://Scripts/shop.gd" id="1_3ps1r"]
+[ext_resource type="Texture2D" uid="uid://cap65fuxl3003" path="res://Assets/main menu3.png" id="1_fdj0q"]
+[ext_resource type="Script" uid="uid://fl7i7e3ep65u" path="res://Scripts/AnimatedTextureRect.gd" id="2_k6jq0"]
+[ext_resource type="Texture2D" uid="uid://bhcl51x6whgti" path="res://Assets/main menu1.png" id="3_3ps1r"]
+[ext_resource type="Texture2D" uid="uid://bcbcg2b700dqk" path="res://Assets/main menu2.png" id="4_ymrm4"]
+[ext_resource type="Texture2D" uid="uid://ddv8a3jyruoii" path="res://Assets/temps/icon.svg" id="6_ymrm4"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s8dlv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_3ps1r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ymrm4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_fdj0q")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="shop" type="Control" unique_id=1615910581]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 2
+script = ExtResource("1_3ps1r")
+
+[node name="AnimatedTextureRect" type="TextureRect" parent="." unique_id=361657105]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 2
+texture = ExtResource("1_fdj0q")
+script = ExtResource("2_k6jq0")
+spriteFrames = SubResource("SpriteFrames_s8dlv")
+currentFrameIndex = 2
+
+[node name="upgrade speed" type="TextureButton" parent="." unique_id=2106408051]
+layout_mode = 0
+offset_left = 1085.0
+offset_top = 211.0
+offset_right = 1213.0
+offset_bottom = 339.0
+texture_normal = ExtResource("6_ymrm4")
+
+[node name="dive button" type="TextureButton" parent="." unique_id=1103400433]
+layout_mode = 0
+offset_left = 920.0
+offset_top = 856.0
+offset_right = 1785.0
+offset_bottom = 984.0
+texture_normal = ExtResource("6_ymrm4")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="." unique_id=2051237851]
+layout_mode = 0
+offset_left = 83.0
+offset_top = 43.0
+offset_right = 252.0
+offset_bottom = 179.0
+theme_override_font_sizes/font_size = 40
+
+[node name="upgrade punch" type="TextureButton" parent="." unique_id=1712989447]
+layout_mode = 0
+offset_left = 1449.0
+offset_top = 214.0
+offset_right = 1577.0
+offset_bottom = 342.0
+texture_normal = ExtResource("6_ymrm4")
+
+[connection signal="pressed" from="upgrade speed" to="." method="_on_upgrade_speed_pressed"]
+[connection signal="pressed" from="dive button" to="." method="_on_dive_button_pressed"]
+[connection signal="pressed" from="upgrade punch" to="." method="_on_upgrade_punch_pressed"]

@@ -5,6 +5,7 @@ extends CharacterBody2D
 @export var bite_damage: float = 5
 @export var bite_knockback: float = 520.0
 @export var ragegain = 10
+@export var moneygain = 5
 var isdead = false
 
 #chasing and roaming stuff
@@ -178,6 +179,7 @@ func die():
 	isdead = true
 	if not global.is_raged:
 		global.rage += ragegain
+	global.money_this_round += moneygain
 
 	$AnimatedSprite2D.play("death")
 	$AnimatedSprite2D.modulate = Color("434343")

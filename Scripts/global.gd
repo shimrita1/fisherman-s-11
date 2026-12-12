@@ -11,6 +11,8 @@ var ability = 1
 var net_cooldown = 15
 var net_cooldown_raged = 10
 var net_gun_cooldownfr = 0.0
+var money_this_round = 0
+var money = 2000
 
 var health = health_beginning
 var oxygen = oxygen_beginning
@@ -21,3 +23,5 @@ func resetgame():
 	ragelevel = 1
 	rage = 0.0
 	is_raged = false
+	money_this_round = 0
+	ability = 1
