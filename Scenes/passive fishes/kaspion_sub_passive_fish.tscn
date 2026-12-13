@@ -52,7 +52,7 @@ safe_margin = 0.2
 script = ExtResource("1_b33tw")
 hearts = 2
 flee_duration = 3.0
-ragegain = 0.3
+ragegain = 0.75
 moneygain = 0.5
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1429358305]

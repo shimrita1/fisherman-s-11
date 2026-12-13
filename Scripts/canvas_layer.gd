@@ -25,7 +25,6 @@ func _ready():
 	fifth = global.oxygen_beginning / 5.0
 	oxygen_bar.max_value = global.oxygen_beginning
 	health_bar.max_value = global.health_beginning
-	net_cooldown_bar.max_value = global.net_cooldown_raged if global.is_raged else global.net_cooldown
 
 func _process(delta):
 	$"money this round".text = str(global.money_this_round) + "$"
@@ -43,6 +42,10 @@ func _process(delta):
 		target_anim = "nervous 5"
 	if portrait.animation != target_anim:
 		portrait.play(target_anim)
+
+	var requirement = global.rage_requiermentlvl1 if global.ragelevel == 1 else global.rage_requiermentother
+	rage_bar.max_value = requirement
+	net_cooldown_bar.max_value = global.net_cooldown_raged if global.is_raged else global.net_cooldown
 
 	health_bar.value = global.health
 	oxygen_bar.value = global.oxygen

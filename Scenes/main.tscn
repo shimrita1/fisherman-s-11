@@ -426,7 +426,7 @@ position = Vector2(856, 1208)
 position = Vector2(3475, 974)
 
 [node name="defult_passive_fish 10" parent="fishes" unique_id=715963315 instance=ExtResource("6_6iyac")]
-position = Vector2(1697, 1024)
+position = Vector2(1592.0001, 1245.0001)
 
 [node name="defult_passive_fish 11" parent="fishes" unique_id=137326166 instance=ExtResource("7_fdnlq")]
 position = Vector2(4004, 1079)
@@ -607,23 +607,22 @@ position = Vector2(-5920, 5059)
 position = Vector2(-4763, 4786)
 
 [node name="Panel" type="Panel" parent="." unique_id=1589018115]
-visible = false
 material = SubResource("ShaderMaterial_6bp64")
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -12194.0
-offset_top = -1779.0
-offset_right = 10750.0
-offset_bottom = 10626.0
+offset_left = -9690.0
+offset_top = -1161.0
+offset_right = 8772.0
+offset_bottom = 9513.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_pldf7")
 
 [node name="character" parent="." unique_id=1743987569 instance=ExtResource("1_jjgbg")]
-position = Vector2(-790, 614.00006)
+position = Vector2(-790, 614)
 
 [node name="CanvasLayer" parent="." unique_id=633524724 instance=ExtResource("17_h1bgf")]
 

@@ -54,7 +54,7 @@ script = ExtResource("2_vsusm")
 sub_fish_scene = ExtResource("2_ji0vq")
 hearts = 2.0
 flee_duration = 3.0
-ragegain = 0.3
+ragegain = 0.75
 moneygain = 0.5
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1429358305]

@@ -107,9 +107,11 @@ func _physics_process(delta):
 	if global.ability == 3 and not speedadded:
 		SPEED += global.speedaddon
 		speedadded = true
+		sprite.sprite_frames.set_animation_speed("swim", 15.0 if global.is_raged else 11.0)
 	if global.ability != 3:
 		SPEED = global.swim_speed
 		speedadded = false
+		sprite.sprite_frames.set_animation_speed("swim", 11.0 if global.is_raged else 7.0)
 
 	if global.ability == 2:
 		if Input.is_action_pressed("punch"):
@@ -377,7 +379,8 @@ func deadcheck():
 		SceneTransition.change_scene("res://Scenes/death_screen.tscn")
 
 func ragemode(delta: float) -> void:
-	if not global.is_raged and global.rage >= 100.0:
+	var requirement = global.rage_requiermentlvl1 if global.ragelevel == 1 else global.rage_requiermentother
+	if not global.is_raged and global.rage >= requirement:
 		global.is_raged = true
 		global.rage = 100.0
 		global.ragelevel += 1

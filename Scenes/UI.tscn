@@ -2123,7 +2123,7 @@ animations = [{
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_b3802"]
 gradient = SubResource("Gradient_b3802")
 width = 225
-height = 225
+height = 210
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.95, 0.5)
@@ -2218,7 +2218,7 @@ step = 0.0
 texture_under = SubResource("GradientTexture2D_bb0on")
 texture_progress = SubResource("GradientTexture2D_bb0on")
 tint_under = Color(0.23529412, 0.23529412, 0.23529412, 0.49803922)
-tint_progress = Color(0.6171345, 0.99939305, 0.99999994, 1)
+tint_progress = Color(0.59607846, 0.8627451, 1, 1)
 
 [node name="health bar" type="TextureProgressBar" parent="botoom left staff" unique_id=1330719138]
 layout_mode = 1
@@ -2234,7 +2234,7 @@ step = 0.0
 texture_under = SubResource("GradientTexture2D_wijgc")
 texture_progress = SubResource("GradientTexture2D_wijgc")
 tint_under = Color(0.23529412, 0.23529412, 0.23529412, 0.49803922)
-tint_progress = Color(0.91225624, 0.24544686, 0, 1)
+tint_progress = Color(0.972549, 0.03137255, 0.15686275, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="botoom left staff" unique_id=815628214]
 position = Vector2(231.25002, 1013.7301)
@@ -2288,9 +2288,9 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -250.0
-offset_top = -245.0
+offset_top = -239.0
 offset_right = -25.0
-offset_bottom = -20.0
+offset_bottom = -29.0
 grow_horizontal = 0
 grow_vertical = 0
 layout_direction = 2
@@ -2302,11 +2302,11 @@ tint_under = Color(0.23392546, 0.23392546, 0.23392543, 0.49803922)
 tint_progress = Color(0.972549, 0.03137255, 0.15686275, 1)
 
 [node name="rage frame" type="AnimatedSprite2D" parent="bottom right staff/rage bar" unique_id=599543177]
-position = Vector2(73, 74)
+position = Vector2(73, 68)
 scale = Vector2(2.5, 2.5)
 sprite_frames = SubResource("SpriteFrames_pldf7")
 autoplay = "default"
-frame_progress = 0.21976545
+frame_progress = 0.7765902
 
 [node name="hand icon" type="TextureRect" parent="bottom right staff" unique_id=15234263]
 layout_mode = 1

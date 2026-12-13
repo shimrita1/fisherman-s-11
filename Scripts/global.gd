@@ -26,6 +26,8 @@ var uzi_level = 0
 var net_gun_level = 0
 var health_level = 0
 var oxygen_level = 0
+var rage_requiermentlvl1 = 50
+var rage_requiermentother = 100
 
 var health = health_beginning
 var oxygen = oxygen_beginning

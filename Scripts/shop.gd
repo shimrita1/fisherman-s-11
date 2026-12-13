@@ -1,11 +1,11 @@
 extends Control
 
 var speed_upgrade_costs = [10, 200, 800]
-var punch_upgrade_costs = [20, 30, 90, 400, 1500]
+var punch_upgrade_costs = [50, 70, 300, 800, 2200]
 var uzi_upgrade_costs = [40, 100, 250, 700, 2000]
 var net_gun_upgrade_costs = [50, 400, 1500]
 var oxygen_upgrade_costs = [50, 400, 1500]
-var health_upgrade_costs = [100, 200, 300]
+var health_upgrade_costs = [30, 200, 300]
 
 func _ready():
 	pass
@@ -20,12 +20,12 @@ func _process(delta):
 	$"upgrade oxygen".disabled = global.oxygen_level >= oxygen_upgrade_costs.size() or global.money < oxygen_upgrade_costs[global.oxygen_level]
 	$"upgrade health".disabled = global.health_level >= health_upgrade_costs.size() or global.money < health_upgrade_costs[global.health_level]
 
-	$"speed cost".text = str(speed_upgrade_costs[global.speed_level]) + "$"
-	$"punch cost".text = str(punch_upgrade_costs[global.punch_level]) + "$"
-	$"uzi cost".text = str(uzi_upgrade_costs[global.uzi_level]) + "$"
-	$"net gun cost".text = str(net_gun_upgrade_costs[global.net_gun_level]) + "$"
-	$"oxygen cost".text = str(oxygen_upgrade_costs[global.oxygen_level]) + "$"
-	$"health cost".text = str(health_upgrade_costs[global.health_level]) + "$"
+	$"speed cost".text = "MAX" if global.speed_level >= speed_upgrade_costs.size() else str(speed_upgrade_costs[global.speed_level]) + "$"
+	$"punch cost".text = "MAX" if global.punch_level >= punch_upgrade_costs.size() else str(punch_upgrade_costs[global.punch_level]) + "$"
+	$"uzi cost".text = "MAX" if global.uzi_level >= uzi_upgrade_costs.size() else str(uzi_upgrade_costs[global.uzi_level]) + "$"
+	$"net gun cost".text = "MAX" if global.net_gun_level >= net_gun_upgrade_costs.size() else str(net_gun_upgrade_costs[global.net_gun_level]) + "$"
+	$"oxygen cost".text = "MAX" if global.oxygen_level >= oxygen_upgrade_costs.size() else str(oxygen_upgrade_costs[global.oxygen_level]) + "$"
+	$"health cost".text = "MAX" if global.health_level >= health_upgrade_costs.size() else str(health_upgrade_costs[global.health_level]) + "$"
 
 #	speed upgrades
 	if global.speed_level == 0:

@@ -55,7 +55,7 @@ hearts = 20.0
 SPEED = 80
 roam_speed = 70.0
 flee_duration = 5.0
-ragegain = 25.0
+ragegain = 20.0
 moneygain = 350
 knockbackforce = 100.0
 

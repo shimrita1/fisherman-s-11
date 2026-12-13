@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dxd1pcq6uansc"]
 
 [ext_resource type="Script" uid="uid://hslu4l0ox3gj" path="res://Scripts/main_manu.gd" id="1_ujyyl"]
-[ext_resource type="Texture2D" uid="uid://bk2ldcspfen0t" path="res://Assets/bg1.png" id="2_4nkqq"]
+[ext_resource type="Texture2D" uid="uid://lfahgpj5lrn8" path="res://Assets/back_ground_fr_fr1.png" id="2_4nkqq"]
 [ext_resource type="Script" uid="uid://fl7i7e3ep65u" path="res://Scripts/AnimatedTextureRect.gd" id="3_4nkqq"]
-[ext_resource type="Texture2D" uid="uid://b1djokn3apmnj" path="res://Assets/bg2.png" id="4_ehtkc"]
-[ext_resource type="Texture2D" uid="uid://bmt7ktg5r6kiu" path="res://Assets/bg3.png" id="5_6dk6o"]
+[ext_resource type="Texture2D" uid="uid://dyejx4rvolwup" path="res://Assets/back_ground_fr_fr2.png" id="4_ehtkc"]
+[ext_resource type="Texture2D" uid="uid://b221bxrk07t1e" path="res://Assets/back_ground_fr_fr3.png" id="5_6dk6o"]
 [ext_resource type="Texture2D" uid="uid://coaad8q2g4xvr" path="res://Assets/play.png" id="6_jr6u5"]
 [ext_resource type="Texture2D" uid="uid://dt757ybydfrig" path="res://Assets/play2.png" id="7_6m47u"]
 [ext_resource type="Script" uid="uid://def0qseru4vy6" path="res://Scripts/button_effects.gd" id="8_84iac"]
