@@ -2179,10 +2179,11 @@ texture = ExtResource("2_qvwwb")
 
 [node name="money this round" type="Label" parent="." unique_id=1863671526]
 offset_left = 137.5
-offset_top = 38.5
+offset_top = 51.5
 offset_right = 196.5
-offset_bottom = 119.5
+offset_bottom = 111.5
 layout_direction = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_tb15e")
 theme_override_font_sizes/font_size = 60
 text = "0$"
