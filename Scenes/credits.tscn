@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cxfwm6vtjl1o6" path="res://Assets/credits2.png" id="4_1wbrc"]
 [ext_resource type="Texture2D" uid="uid://3vwmtdfv07l2" path="res://Assets/credits3.png" id="5_j6nef"]
 [ext_resource type="FontFile" uid="uid://bgg0choqof1ol" path="res://others/Pepperoni-Regular-V2.otf" id="5_xelri"]
-[ext_resource type="Texture2D" uid="uid://cpd5aouil4g1e" path="res://Assets/back_button.png" id="7_803yc"]
+[ext_resource type="Texture2D" uid="uid://3cbgadgodpe6" path="res://Assets/back_button.png" id="7_803yc"]
 [ext_resource type="Texture2D" uid="uid://vcjlep5s7a85" path="res://Assets/back_button_hover.png" id="8_1wbrc"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_803yc"]
@@ -55,9 +55,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = 146.0
-offset_top = 300.0
+offset_top = 282.0
 offset_right = 863.0
-offset_bottom = 550.0
+offset_bottom = 595.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("5_xelri")

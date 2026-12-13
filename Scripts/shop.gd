@@ -4,7 +4,7 @@ var speed_upgrade_costs = [10, 200, 800]
 var punch_upgrade_costs = [50, 70, 300, 800, 2200]
 var uzi_upgrade_costs = [40, 100, 250, 700, 2000]
 var net_gun_upgrade_costs = [50, 400, 1500]
-var oxygen_upgrade_costs = [50, 400, 1500]
+var oxygen_upgrade_costs = [30, 400, 1000]
 var health_upgrade_costs = [30, 200, 300]
 
 func _ready():
@@ -54,22 +54,22 @@ func _process(delta):
 
 #	uzi upgrades
 	if global.uzi_level == 0:
-		global.uzi_fire_rate = 0.4
-		global.uzi_damaga = 0.8
-	elif global.uzi_level == 1:
 		global.uzi_fire_rate = 0.3
+		global.uzi_damaga = 0.6
+	elif global.uzi_level == 1:
+		global.uzi_fire_rate = 0.2
 		global.uzi_damaga = 0.8
 	elif global.uzi_level == 2:
 		global.uzi_fire_rate = 0.2
-		global.uzi_damaga = 0.8
-	elif global.uzi_level == 3:
 		global.uzi_damaga = 1
-		global.uzi_fire_rate = 0.2
+	elif global.uzi_level == 3:
+		global.uzi_damaga = 1.2
+		global.uzi_fire_rate = 0.1
 	elif global.uzi_level == 4:
 		global.uzi_fire_rate = 0.1
-		global.uzi_damaga = 1
-	else:
 		global.uzi_damaga = 1.5
+	else:
+		global.uzi_damaga = 2
 		global.uzi_fire_rate = 0.1
 	
 #	net gun upgrades
@@ -85,13 +85,13 @@ func _process(delta):
 
 #	oxygen upgrades
 	if global.oxygen_level == 0:
-		global.oxygen_beginning = 60
+		global.oxygen_beginning = 120.0
 	elif global.oxygen_level == 1:
-		global.oxygen_beginning = 120
+		global.oxygen_beginning = 160.0
 	elif global.oxygen_level == 2:
-		global.oxygen_beginning = 180
+		global.oxygen_beginning = 180.0
 	else:
-		global.oxygen_beginning = 300
+		global.oxygen_beginning = 300.0
 
 #	health upgrades
 	if global.health_level == 0:

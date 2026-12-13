@@ -390,7 +390,6 @@ polygon = PackedVector2Array(494.93127, 42.986694, 447.10797, -26.545578, -189.2
 
 [node name="kaspion_leader_passive_fish" parent="fishes" unique_id=1763518422 instance=ExtResource("4_hptm8")]
 position = Vector2(-2563, 487)
-moneygain = 5.0
 
 [node name="defult_passive_fish 1" parent="fishes" unique_id=595622124 instance=ExtResource("4_kry3j")]
 position = Vector2(-2248, 1156)

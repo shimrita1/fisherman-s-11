@@ -50,6 +50,7 @@ motion_mode = 1
 wall_min_slide_angle = 0.5235988
 safe_margin = 0.2
 script = ExtResource("1_l6pnc")
+ragegain = 7.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1429358305]
 sprite_frames = SubResource("SpriteFrames_pldf7")
