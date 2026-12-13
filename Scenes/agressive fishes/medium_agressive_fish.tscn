@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://mp4edm6ivksf" path="res://Scripts/defult_agressive_fish.gd" id="1_65jqs"]
 [ext_resource type="Texture2D" uid="uid://boj0x1ydojsct" path="res://Assets/angry_mid_fish_sheet.png" id="2_65jqs"]
-[ext_resource type="AudioStream" uid="uid://c23tfwhdtxi05" path="res://sounds/sfx/meduim_bite.mp3" id="2_wtl6i"]
+[ext_resource type="AudioStream" uid="uid://bmriex5pstsua" path="res://sounds/sfx/sinisound.mp3" id="2_wtl6i"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wtl6i"]
 atlas = ExtResource("2_65jqs")
@@ -69,11 +69,11 @@ script = ExtResource("1_65jqs")
 hearts = 5
 bite_damage = 7.5
 bite_knockback = 700.0
-ragegain = 15
+ragegain = 20
 moneygain = 55
 SPEED = 300
 roam_speed = 150.0
-knockback_taken = 350.0
+knockback_taken = 150.0
 bite_sound_effect = ExtResource("2_wtl6i")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=166114444]

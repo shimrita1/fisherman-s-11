@@ -45,7 +45,7 @@ func _process(delta):
 
 	var requirement = global.rage_requiermentlvl1 if global.ragelevel == 1 else global.rage_requiermentother
 	rage_bar.max_value = requirement
-	net_cooldown_bar.max_value = global.net_cooldown_raged if global.is_raged else global.net_cooldown
+	net_cooldown_bar.max_value = global.net_cooldown - 5 if global.is_raged else global.net_cooldown
 
 	health_bar.value = global.health
 	oxygen_bar.value = global.oxygen
